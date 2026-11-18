@@ -1,0 +1,1 @@
+https://github.com/FireRedTeam/FireRed-OpenStoryline (.storyline/skills/subtitle_imitation_skill)

@@ -1,0 +1,1 @@
+https://github.com/FireRedTeam/FireRed-OpenStoryline (.storyline/skills/create_profile_style_skill)

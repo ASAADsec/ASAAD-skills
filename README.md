@@ -7,6 +7,8 @@ yangi skill qo'shilsa, keyingi sinxronlashda shu yerga tushadi. Bu yerda qo'lda 
 
 O'rnatish: kerakli papkani `~/.claude/skills/` ichiga ko'chiring.
 
+`_plugins/<plagin>`: o'rnatilgan plaginlar skilllarining nusxasi (boshqa mualliflarniki).
+Video, rasm, audio, shrift va 1 MB dan katta fayllar kirmaydi: to'liq versiyasi uchun plaginni o'rnating.
+
 Kirmaganlar:
 - `gstack`: alohida repo, https://github.com/garrytan/gstack
-- plagin skilllari (plagin orqali o'rnatiladi)

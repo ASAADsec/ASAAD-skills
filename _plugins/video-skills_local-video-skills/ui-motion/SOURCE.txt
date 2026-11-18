@@ -1,0 +1,1 @@
+https://github.com/edotheDev/claude-video-kit (.claude/skills/ui-motion)

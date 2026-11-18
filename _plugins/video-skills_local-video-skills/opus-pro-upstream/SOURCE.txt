@@ -1,0 +1,1 @@
+https://github.com/opus-pro/opusclip-video-tools (plugins/opus-video-studio/helpers/human-realism/upstream)

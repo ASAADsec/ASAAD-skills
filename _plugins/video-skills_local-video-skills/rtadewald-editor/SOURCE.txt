@@ -1,0 +1,1 @@
+https://github.com/rtadewald/agent-video-editor (.claude/skills/editor)

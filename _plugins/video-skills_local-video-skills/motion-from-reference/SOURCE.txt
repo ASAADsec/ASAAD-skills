@@ -1,0 +1,1 @@
+https://github.com/motalim-ai/motion-starter-kit (.agents/skills/motion-from-reference)

@@ -1,0 +1,1 @@
+https://github.com/haxzie/genmotion (examples/three-starter/.agents/skills/genmotion)

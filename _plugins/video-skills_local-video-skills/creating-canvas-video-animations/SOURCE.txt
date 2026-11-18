@@ -1,0 +1,1 @@
+https://github.com/siegerts/skill-canvas-video (creating-canvas-video-animations)

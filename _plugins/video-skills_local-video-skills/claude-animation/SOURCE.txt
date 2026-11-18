@@ -1,0 +1,1 @@
+https://github.com/buildwithhanif/claude-animation-skill (plugins/claude-animation/skills/claude-animation)

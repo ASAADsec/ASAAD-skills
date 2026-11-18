@@ -1,0 +1,18 @@
+# Build outputs
+out/
+
+# Local audio artifacts
+*_voice_48k.wav
+*_voice_raw.wav
+*_temp_voice.wav
+concat_list.txt
+
+# Node / Python
+node_modules/
+__pycache__/
+*.pyc
+
+# OS junk
+.DS_Store
+Thumbs.db
+*.log

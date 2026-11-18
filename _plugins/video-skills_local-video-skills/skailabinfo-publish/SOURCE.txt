@@ -1,0 +1,1 @@
+https://github.com/skailabinfo/claude-video-harness (.claude/skills/publish)

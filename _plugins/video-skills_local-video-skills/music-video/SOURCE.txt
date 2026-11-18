@@ -1,0 +1,1 @@
+https://github.com/TheMarco/claude-music-video (plugins/music-video-generator/skills/music-video)

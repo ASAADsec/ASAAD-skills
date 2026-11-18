@@ -1,0 +1,1 @@
+https://github.com/EverMind-AI/Raven (demos/skill_retrieval/skills/image-gen)

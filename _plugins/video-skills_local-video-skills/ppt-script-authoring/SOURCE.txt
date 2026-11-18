@@ -1,0 +1,1 @@
+https://github.com/EverMind-AI/Raven (plugins-dist/ppt-engine/raven_ppt/skill/ppt-script-authoring)

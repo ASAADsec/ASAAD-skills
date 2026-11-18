@@ -1,0 +1,1 @@
+https://github.com/farming-labs/product-film-skill (plugins/product-film/skills/product-film)

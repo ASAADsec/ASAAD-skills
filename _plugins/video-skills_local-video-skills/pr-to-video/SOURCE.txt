@@ -1,0 +1,1 @@
+https://github.com/haxzie/genmotion (packages/hyperframes/plugin/skills/pr-to-video)

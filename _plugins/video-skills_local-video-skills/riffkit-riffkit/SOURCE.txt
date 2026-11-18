@@ -1,0 +1,1 @@
+https://github.com/riffkit/skill (plugins/riffkit/skills/riffkit)

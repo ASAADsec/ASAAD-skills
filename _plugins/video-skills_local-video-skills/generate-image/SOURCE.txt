@@ -1,0 +1,1 @@
+https://github.com/LetMeHappyCode/auto-video-agent (plugins/seedream-image-gen-simple/skills/generate-image)
