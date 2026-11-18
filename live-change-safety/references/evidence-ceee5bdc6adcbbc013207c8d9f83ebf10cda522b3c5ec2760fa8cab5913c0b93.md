@@ -1,0 +1,1 @@
+Telegram'da clipboard'ga boshqa matn tushib qoldi; guruhga noto'g'ri matn ketmasligi uchun to'xtatdim; «MS Report» guruhida test xabar keldi, keyin asosiy guruhga ulash.

@@ -21,3 +21,9 @@ Before changing or disabling anything live, read its current state, test where t
 - List every rule, trigger and message the old automation carries. Confirm each one runs in the new place. Only then disable the old one.
 - If any part cannot be read (locked settings, a protected window, a missing export), leave it enabled, name the unreadable part, and ask the owner for it. Do not disable on the assumption that the rest is covered.
 - Report four counts: rules moved, rules verified running, rules unknown, and what stays enabled and why.
+
+## Sending to a live group or chat through the GUI
+
+- Before pressing send, read back the exact text in the input field with a zoomed screenshot. A clipboard paste can carry other content from earlier in the session.
+- If the field shows anything other than the intended message, clear it and retype or re-paste, then re-check. Do not send and fix afterwards: a live group cannot take a message back.
+- Send one test message to a test chat or test topic first. Confirm the real destination before sending to the live one.
