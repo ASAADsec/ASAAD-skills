@@ -30,6 +30,14 @@ When the user approves an offered step, or takes a step onto themselves, carry o
 - Still stop for money-spending or irreversible actions, live publishing or deploys not explicitly offered, and anything that bypasses a protection gate.
 - Report only what was observed: "staged" or "pushed" is not "working". Verify live state before claiming a feature works.
 
+## A permission check blocks an action
+
+- When the auto-mode classifier denies a step (for example adding a Startup shortcut), do not retry it through another tool or route. Give the user the exact manual steps in a few lines, keep the rest of the task going, and say the step is theirs.
+
+## Your own waits stay in the turn
+
+- When the result you need is a background job, a log still filling, or a deploy you started, keep polling in the same turn (sleep, read, check) until it finishes or a decision is needed. Do not end with "I'll continue when it lands"; the user then has to write "davom et" to get the work moving.
+
 ## Set up a bot or server yourself
 
 Carry the setup through (install, configure, deploy, start, verify). Ask only for the secret, at the point it is needed, and say in one line which value is missing and why.
