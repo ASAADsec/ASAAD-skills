@@ -1,0 +1,1 @@
+{"action": "create", "reason": "A slide deck in HTML had to become a PDF in two languages, and the PDF page renderer was missing, so the PDF could not be checked visually. The workaround (headless Chrome print plus a screenshot check) is reusable across projects.", "evidence": "references/evidence-a7e8f5be078d2cf1fdb92f7be71b47266ccafce70b5af34acad69fd6ac8196d4.md"}

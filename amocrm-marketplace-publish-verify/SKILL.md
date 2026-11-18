@@ -28,6 +28,11 @@ Moderation is a separate yes. A request to publish, verify or ship the widget do
 - The agent has no amoCRM UI access. Give the user the steps: open the integration upload page, press «Опубликовать», and check that the listing appears on amoMarket.
 - Wait for the user's confirmation before verifying anything.
 
+## Activation defaults
+
+- A newly activated account starts with every module off. Enable a module only when the owner picks it.
+- A module the owner did not pick stays off after install or activation. Turn it on later, by hand, when the owner asks.
+
 ## Verify after install (server logs)
 
 - `journalctl -u amo_report2 --since "<time>" --no-pager | grep -v OPTIONS | grep plat` — look for the install line with the account id, then `GET /amo/plat/me` and `/amo/plat/kb` returning 200.

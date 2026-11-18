@@ -12,6 +12,7 @@ Before changing or disabling anything live, read its current state, test where t
 
 - Do not change a live account's settings to test a rule. Use a dedicated test user, test record or sandbox. If none exists, ask the owner before any change.
 - If a change cannot be avoided: record the exact current value, make the single change, run the check and capture the result, restore the original and re-read it, then report the change and the restore.
+- Restoring a whole backup file overwrites every change made since the backup. Restore only the fields you changed, after re-reading the live state.
 - Admin accounts bypass deny rules, so a test run as an admin can pass for the wrong reason. Test as a non-admin, or switch the admin exemption off for the test and restore it afterwards: read, change, test, restore, re-read.
 - Server-side rules can act after a delay. A test record moved against a rule may snap back about a minute later, so re-read it before concluding.
 - Do not disable or delete another widget or rule until its rules have been read and copied into your own module. If they cannot be read, leave it on and report that.

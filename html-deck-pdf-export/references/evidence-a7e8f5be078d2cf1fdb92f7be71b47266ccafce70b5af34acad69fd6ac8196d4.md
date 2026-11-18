@@ -1,0 +1,1 @@
+tool result: "pdftoppm is not installed. Install poppler-utils (e.g. `brew install poppler` or `apt-get install poppler-utils`) to enable PDF page rendering." — tool result: "ru pages: 11\r\nuz pages: 11\r\n(480, 2970)"

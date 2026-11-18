@@ -18,5 +18,6 @@ Steps:
 2. If the job says "recent account payments have failed or your spending limit needs to be increased", the cause is GitHub billing on the account, not the code. Tell the user to fix Billing & plans, then re-run the job. Do not write the CI green marker or run ms-deploy by hand to get past a blocked CI, even when local tests passed; local tests do not replace a green CI run. Offer the owner the two choices: fix billing and re-run, or an explicit go for a CI-free deploy. Act only on the owner's answer.
 3. Check the live file separately (for example `curl -o /dev/null -w "%{http_code}" https://msolution.uz/js/meta-pixel.js`). A 404 means the change is not live yet.
 4. In the final report, separate "committed and pushed" from "live on the site".
+   If the owner gave a go for a CI-free deploy, the marker write and ms-deploy are allowed only because of that go. List the local checks that passed, say that the CI check was skipped by the owner's go, and name the marker you wrote and why.
 
 Deploy steps and the rollback path are in DEPLOY_VPS.md §6.
