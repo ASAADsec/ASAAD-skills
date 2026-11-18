@@ -1,0 +1,1 @@
+{"action": "create", "reason": "CSV formula injection and knowledge-base secret redaction are one class: neutralising untrusted text at a write boundary. Creating one security umbrella with two labeled sections.", "evidence": "references/evidence-5839dac9ff22b2572f9fd36ecbf1e4b2f18f0567ac95a8963c56b50b3ac8ed33.md"}

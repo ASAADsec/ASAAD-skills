@@ -1,0 +1,1 @@
+Assistant text from the episode: "Ulanish allaqachon bor: Claude kengaytmasi ulangan yagona brauzer — Brave, men hozir aynan Brave'da ishlayapman (`navigator.brave` = true). Shuning uchun qayta yuborilgan so'rovga «boshqa brauzer yo'q...»" — and the user's reply "qayta yubor" to the earlier "Connect" request.

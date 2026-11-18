@@ -1,0 +1,1 @@
+claude-code-bash-allow-rules [global]: Use when adding a permanent Claude Code Bash allow rule.

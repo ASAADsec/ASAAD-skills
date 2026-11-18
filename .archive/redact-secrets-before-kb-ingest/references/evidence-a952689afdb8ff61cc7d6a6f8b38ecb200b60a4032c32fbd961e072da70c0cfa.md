@@ -1,0 +1,1 @@
+The topic export carried three passwords. The archived copy showed "[YASHIRILDI]" in their place, while logins were kept. The test asserted: assert "Tohir" in log and "Secret777" not in log and "BITO narxlari 2026" in log. Summary: "Topic'dagi uchta parol ... bazaga `[YASHIRILDI]` bo'lib tushdi. Login'lar qoldi."

@@ -1,0 +1,1 @@
+move-user-folder-to-junction [global]: Use when moving .claude or .local to another drive. | redirect-package-caches-to-other-drive [global]: Use when C: is full and package caches must move drives. | npm-native-binary-install-recovery [global]: Use when npm skipped an Electron or native binary install.

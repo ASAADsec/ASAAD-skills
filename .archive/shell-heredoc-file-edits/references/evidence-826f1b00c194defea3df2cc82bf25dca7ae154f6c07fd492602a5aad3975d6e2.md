@@ -1,0 +1,1 @@
+"E   File \"...tests\\test_bot.py\", line 29 / E   SyntaxError: unterminated string literal (detected at line 29)" followed by a second failed rerun with "ERROR tests/test_bot.py ... 1 error during collection", then the Edit-tool fix and "37 passed".

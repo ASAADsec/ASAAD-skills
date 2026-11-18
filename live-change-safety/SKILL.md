@@ -1,0 +1,23 @@
+---
+name: live-change-safety
+description: Use when testing on a live account or retiring a bot.
+category: change-safety
+---
+
+# Change live systems only after reading, testing safely, and proving the replacement
+
+Before changing or disabling anything live, read its current state, test where the test cannot hurt, and confirm the replacement runs. If any part cannot be read, leave the old thing on.
+
+## Testing a rule on a live account or record
+
+- Do not change a live account's settings to test a rule. Use a dedicated test user, test record or sandbox. If none exists, ask the owner before any change.
+- If a change cannot be avoided: record the exact current value, make the single change, run the check and capture the result, restore the original and re-read it, then report the change and the restore.
+- Admin accounts bypass deny rules, so a test run as an admin can pass for the wrong reason. Test as a non-admin, or switch the admin exemption off for the test and restore it afterwards: read, change, test, restore, re-read.
+- Server-side rules can act after a delay. A test record moved against a rule may snap back about a minute later, so re-read it before concluding.
+- Do not disable or delete another widget or rule until its rules have been read and copied into your own module. If they cannot be read, leave it on and report that.
+
+## Retiring an old bot, notifier or widget
+
+- List every rule, trigger and message the old automation carries. Confirm each one runs in the new place. Only then disable the old one.
+- If any part cannot be read (locked settings, a protected window, a missing export), leave it enabled, name the unreadable part, and ask the owner for it. Do not disable on the assumption that the rest is covered.
+- Report four counts: rules moved, rules verified running, rules unknown, and what stays enabled and why.

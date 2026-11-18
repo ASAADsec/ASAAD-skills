@@ -1,0 +1,36 @@
+---
+name: amocrm-marketplace-publish-verify
+description: Use when publishing or verifying the amoCRM widget build.
+category: deployment
+---
+
+# amoCRM marketplace widget: publish and verify
+
+Never assume which build is in moderation or live. Confirm it from the project history and the archive, then tell the user what was checked.
+
+Moderation is a separate yes. A request to publish, verify or ship the widget does not authorize sending it to amoMarket moderation. Stop before «Отправить на проверку» and ask for an explicit yes that names the version. The owner has stopped a moderation submission with «yoq moderatsiyaga meni ruxsatimsiz chiqarma» (do not send me to moderation without my permission), so the yes must come from the current conversation.
+
+## Which build went to moderation
+
+- Grep `HISTORY.md` for the submission entries (`amoMarket version`, `moderat`, `withdraw`) and open the card the submission used in `docs/amomarket/card_platforma_<ver>.md`.
+- Read the archive actually built: `unzip -p dist/platform/public-ru/widget.zip manifest.json | grep '"version"'`.
+- If the archive version differs from the version the submission names, stop and ask the owner before publishing. Publishing ships the moderated archive, not the newest build.
+- Fixes made after the moderated version need a new moderation round. Say so explicitly.
+
+## Card text before a moderation yes
+
+- Before asking for the yes, check that the listing card (`docs/amomarket/card_platforma_<ver>.md`, plus its screenshots) matches the archive you are about to submit. Module counts, feature lists and the version are the usual drift.
+- Example: a 2.0.0 build had 34 modules while the card still said 31. Update the card, or flag it as a required step, before naming the version to the owner.
+- Report the mismatch to the owner. Do not submit the stale card.
+
+## Publishing
+
+- The agent has no amoCRM UI access. Give the user the steps: open the integration upload page, press «Опубликовать», and check that the listing appears on amoMarket.
+- Wait for the user's confirmation before verifying anything.
+
+## Verify after install (server logs)
+
+- `journalctl -u amo_report2 --since "<time>" --no-pager | grep -v OPTIONS | grep plat` — look for the install line with the account id, then `GET /amo/plat/me` and `/amo/plat/kb` returning 200.
+- If the install line exists but no `/amo/plat/` requests follow, the open amoCRM tab is probably running the old widget. Ask the user to hard-reload (Ctrl+F5) or reopen amoCRM, then re-check the logs.
+- The left menu item is drawn by amoCRM itself, so its presence does not prove the widget loaded. Only the server requests do.
+- Until the public listing is live, each client gets a private integration in its own amoCRM (see the 2026-11-14 entry in HISTORY.md).

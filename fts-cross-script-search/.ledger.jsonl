@@ -1,0 +1,1 @@
+{"action": "create", "reason": "A keyword search over Uzbek text missed documents stored in Cyrillic when queried in Latin. The fix belongs at index time with query-side transliteration, and no existing skill owns it.", "evidence": "references/evidence-a94cdec782d75012e31a0f5bd1bf6207d081ef9b73f8ace4ef05f4b52bf67493.md"}

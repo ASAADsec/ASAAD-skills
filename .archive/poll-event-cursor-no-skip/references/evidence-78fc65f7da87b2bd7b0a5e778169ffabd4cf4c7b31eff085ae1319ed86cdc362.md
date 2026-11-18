@@ -1,0 +1,1 @@
+Subagent hand-back in the episode: "«Check the whole base» stops silently at 50 000 records (amo.py MAX_PAGES=200) yet reports done → continue across ticks with a cursor until the end, and report progress/«qisman» honestly in state".

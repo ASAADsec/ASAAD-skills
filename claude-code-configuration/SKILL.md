@@ -1,0 +1,36 @@
+---
+name: claude-code-configuration
+description: Use when adding a Claude Code allow rule or second account.
+category: setup
+---
+
+# Claude Code local configuration: permission rules and extra accounts
+
+Change one setting at a time: back the file up first, then read it back. Never widen a permission beyond the exact command the user named.
+
+## Permanent Bash allow rules
+
+1. Read the user's rules first. If they say where `allowedTools` lives, follow that. In one session the rule that worked was `permissions.allow` in `~/.claude/settings.json`.
+2. Copy the file to a `.bak` name before editing.
+3. Add one `Bash(...)` entry per exact command prefix, for example `Bash(npm test)`. Skip entries already present. Write the JSON with indent 2 and `ensure_ascii=False`.
+4. Read the file back and print the allow list.
+5. Confirm with the next matching command. A PreToolUse hook returning `{"permission":"allow"}` with decision source `user_permanent` means the rule is live. A classifier can still block; report that and do not retry through another route.
+6. A rule removes only the permission prompt. It does not replace an owner-approval gate the project's own skill sets. Never use the dangerously-skip-permissions flag.
+7. A classifier-blocked gate (for example marking unverified CI commits green, or bypassing a required check) is not cleared by the user's word alone. Ask the user to approve that exact command, add a narrow rule for that one command, rerun it, and name it in the reply.
+
+## Second account via CLAUDE_CONFIG_DIR
+
+Rule: one config folder per account. Point the session at the folder, then log in. Never log a second account into the default folder.
+
+1. Create a dedicated folder, for example `.claude-second` under the user profile: `New-Item -ItemType Directory -Force` on that path.
+2. Set the variable for this session, single-quoted and with the full path: `$env:CLAUDE_CONFIG_DIR = '...'`.
+3. Echo the variable and check the path before logging in.
+4. Run `claude auth login`, finish in the browser, and check that the account email in the output is the one you meant.
+5. Plugins are per account. In the same window, with the variable set, run `claude plugin marketplace add owner/repo`, then `claude plugin install plugin@marketplace`. For the default account, run `Remove-Item Env:CLAUDE_CONFIG_DIR` first.
+6. To give the second account the same MCP servers, copy only the server list into its config after backing it up. Never copy account data.
+
+Pitfalls:
+
+- Commands copied from chat can garble. A pasted variable line set nothing useful and logged into the wrong folder. Retype it by hand and echo it.
+- If install says the plugin is not found in the marketplace and the local copy may be stale, run `claude plugin marketplace update MARKETPLACE` in that same folder, then install again. The fault was the stale copy, not the name.
+- Run plugin setup from a normal PowerShell window, not from a chat tool. Restart the Claude app fully afterward so each account picks up its plugins.

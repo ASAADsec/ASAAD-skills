@@ -1,0 +1,32 @@
+---
+name: git-index-and-shared-worktree
+description: Use when git fails with index.lock File exists errors, or to commit only your own hunk in a shared worktree.
+category: git-workflow
+---
+
+# Git index locks and shared-worktree commits
+
+Never clear a git lock while a git process is alive, and never `git add` a file that holds another session's uncommitted hunks.
+
+Staged files are not private: the index is shared by every session on the worktree, so another session's plain `git commit` sweeps everything staged into its own commit. Stage, check `git diff --cached --stat`, and commit in one step, or commit with explicit paths (`git commit -- <paths>`). If a staged file has already been swept into someone else's commit, tell that session and the owner; do not rewrite the shared history to undo it. Before any commit, run `git status`: if any path shows `UU`, `AA` or `DD`, stop. Another session's merge is half-finished, and a plain commit completes that merge and pushes it. Wait for that session or tell the owner.
+
+## Stale index.lock
+
+1. Check for a live git process: `Get-Process git -ErrorAction SilentlyContinue` in PowerShell, or `pgrep -a git` in bash. If one runs, wait for it. Do not touch the lock.
+2. Check the lock's age: `(Get-Item .git/index.lock).LastWriteTime` in PowerShell, or `ls -l .git/index.lock` in bash. A lock from an ended session is stale; a lock written moments ago while a process runs is not.
+3. With no live process, remove it: `Remove-Item .git/index.lock` or `rm .git/index.lock`, then retry the failed command.
+4. If the retry reports `You have unstaged changes`, commit or stash those first. The lock was not the only blocker.
+5. In the report, name the lock removed and its age.
+
+## Commit only your own hunk in a shared worktree
+
+1. Build the new content from `git show HEAD:<file>` plus your insertion, written to a scratch file.
+2. `git hash-object -w --stdin` on that content, then `git update-index --cacheinfo <mode>,<hash>,<file>`.
+3. Check `git diff --cached --stat` lists only your lines, then commit.
+4. Confirm the other session's edits are still unstaged in the working copy.
+
+## Never stash to sync a shared worktree
+
+`git stash` takes every session's uncommitted edits, not only yours. Do not use `git stash; git pull; git stash pop` on a worktree another session may be using. Instead, pull into a separate worktree or branch, or commit your own paths first. Never append `2>/dev/null` to `git stash pop`: a failed pop must be seen. After any stash, check `git stash list` and `git status` and confirm the other session's files are back before you report.
+
+Full recipe, including how to get the current mode: references/partial-commit-recipe.md.

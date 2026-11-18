@@ -1,0 +1,22 @@
+---
+name: chrome-extension-live-check
+description: Use when Claude in Chrome is not connected, or when a browser screenshot times out (CDP Page.captureScreenshot) during a live check.
+category: browser-automation
+---
+
+# When the Chrome extension is not connected
+
+A live browser check cannot run while no browser is paired. Do not report it as passed.
+
+0. First check whether the one listed browser is the one you are already driving. Run javascript_tool with `navigator.userAgent` and `navigator.brave`. If the listed browser matches, it is connected and the fault is elsewhere. Do not ask the owner to click Connect again.
+1. Call the browser-list tool once more after a short pause; a transient failure clears up on retry.
+2. If it still returns no browsers, check the account: the extension and the app must be signed in with the same account. A mismatch looks like a paired-but-empty list.
+3. Tell the user the exact fix: sign out in the extension, sign in with the app's account, open the side panel once, then ask to retry.
+4. Continue with code-level checks in the meantime and label them as code-only. List every live check still outstanding.
+5. If a screenshot times out (CDP `Page.captureScreenshot`), first open a fresh tab with tabs_create_mcp and screenshot there: the old tab can be frozen while the window is fine. Close the frozen tab afterwards. Only if a fresh tab also times out is the window in the background or minimized: ask the owner to bring the Chrome window forward and leave it alone, and verify through DOM text (innerText) in the meantime. Do not retry the same tab in a loop. When two browsers are paired, a screenshot works only in the browser that owns the active tab; check which one that is. If the screenshot shows a different app's window (for example a Tex SMS page), the owner's browser is behind it: select that browser and have the owner bring its window forward, because the screenshot captures only the foreground window. Call list_connected_browsers, then select_browser for the browser the owner has open (in this episode the owner's Brave, not Chrome), then tabs_context_mcp and screenshot there. A screenshot that fails in one browser can succeed in the other; do not conclude the window is backgrounded until the selected browser has also failed.
+6. After the fix is given, poll the browser list at most once per owner reply. When the owner says it is connected or asks to recheck, run the list once and continue; do not re-diagnose or re-poll between replies. The owner's signal is the trigger, not a timer.
+7. For structured data in a logged-in single-page app, read it from the tab instead of screenshots: javascript_tool with a same-origin `fetch` to the app's own JSON endpoints, sent with the header the app itself uses (for amoCRM: `X-Requested-With: XMLHttpRequest`), then `.json()`. Element refs that report `(off-screen)` must be scrolled into view (`scroll_to`) before `left_click`; a click on an off-screen ref can silently miss.
+8. browser_batch has no `key` action. A batch step `{"name":"key","input":{"action":"key","text":"Escape"}}` fails with `unknown tool "key"` and aborts the rest of the batch. To press Escape or any key, dispatch the event from javascript_tool instead: `document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',keyCode:27,bubbles:true}))`.
+9. A navigate that lands on a `/login` URL (or a login form) means the controlled browser profile is not signed in to that site, even when the browser itself is connected. Do not conclude the site is down or that the check failed. Tell the owner that this browser needs a login to that site, ask them to sign in there, then navigate again once they reply. Do not type credentials yourself.
+10. When a page reads a modal-driven flow in one pass (for example a popup that stays open after each item), the readings bleed into each other. Reload or re-open the page for each item and read it alone before moving to the next.
+11. When tabs_context_mcp or browser_batch returns `Claude in Chrome is not connected` with `toolCallFailureCause: no_extension_selected`, the extension is paired to a browser other than the one the owner is using (for example Brave, not Chrome). Do not keep calling browser tools in a loop. Ask the owner to open their browser and connect the extension there, then wait for their reply. After the reply, call tabs_context_mcp once with `{"createIfEmpty": true}`; a returned `availableTabs` list means the connection is live.

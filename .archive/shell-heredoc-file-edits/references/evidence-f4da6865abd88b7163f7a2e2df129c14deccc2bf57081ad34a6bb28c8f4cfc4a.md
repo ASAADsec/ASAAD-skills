@@ -1,0 +1,1 @@
+shell-heredoc-file-edits [global]: Use when editing files with heredocs in Windows shells.
