@@ -14,9 +14,9 @@ When the owner says "serverga tegma" (do not touch the server), commit and push 
 
 Steps:
 0. Before pushing, grep the changed tracked files for conflict markers (`<<<<<<<`, `=======`, `>>>>>>>`). A concurrent session in the same worktree can commit its own hunks and leave markers in shared files such as HISTORY.md. Resolve them before the push.
-1. After pushing, find the run with `gh run list --limit 2` and wait with `gh run watch <id> --exit-status`.
+1. After pushing, find the run with `gh run list --limit 2` and wait with `gh run watch <id> --exit-status`. Do this before any server command, including writing the ci-green marker or running ms-deploy from a standing deploy command. A one-line push-and-deploy chain skips the CI gate.
 2. If the job says "recent account payments have failed or your spending limit needs to be increased", the cause is GitHub billing on the account, not the code. Tell the user to fix Billing & plans, then re-run the job. Do not write the CI green marker or run ms-deploy by hand to get past a blocked CI, even when local tests passed; local tests do not replace a green CI run. Offer the owner the two choices: fix billing and re-run, or an explicit go for a CI-free deploy. Act only on the owner's answer.
-3. Check the live file separately (for example `curl -o /dev/null -w "%{http_code}" https://msolution.uz/js/meta-pixel.js`). A 404 means the change is not live yet.
+3. Check the live file separately (for example `curl -o /dev/null -w "%{http_code}" https://msolution.uz/js/meta-pixel.js`). A 404 means the change is not live yet. Admin-only assets (for example boss-panel files under `?f=`) return no match to curl, so check those on the server with `grep -c` on the deployed file and report it as a server check, not a live check.
 4. In the final report, separate "committed and pushed" from "live on the site".
    If the owner gave a go for a CI-free deploy, the marker write and ms-deploy are allowed only because of that go. List the local checks that passed, say that the CI check was skipped by the owner's go, and name the marker you wrote and why.
 
