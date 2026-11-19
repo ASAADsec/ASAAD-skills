@@ -1,0 +1,1 @@
+Assistant registered Voicebox with `claude mcp add --scope user --transport http voicebox http://127.0.0.1:17493/mcp`, and the status changed from "× Failed to connect ... ECONNREFUSED" to "√ Connected" once the app was running.

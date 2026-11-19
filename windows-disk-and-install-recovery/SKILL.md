@@ -8,6 +8,12 @@ category: dev-setup
 
 Fix the cause before the next install: put caches and user folders on another drive, and judge a repaired install by running the binary, never by exit code.
 
+## Choose what moves to the other drive first
+
+- Keep on the SSD what a tool reads at every start: the CLI binary, its config, plugin, skill, agent and rule folders. For Claude Code that is `~/.local` and `~/.claude` minus history. A session that ran with its hot folders on the HDD was slow, and moving them back to C: fixed it.
+- Move only cold, large data to the big drive: chat or project history, downloads, runtime caches (`.bun`, `.t3`), model files and installers. Link each one back with a junction so programs still find it.
+- When the user says "install it on D", install the app there and point its own model folder there too. A silent NSIS installer takes `/S /D=<dir>`; set the app's model-dir variable (for example `VOICEBOX_MODELS_DIR`) so downloads do not default to C:.
+
 ## Move a user folder and leave a junction
 
 1. Stop background services that launch the same program (for example a server that starts `claude` processes). Then run the busy-check. Checking first and stopping second makes the check fail forever.
@@ -15,6 +21,13 @@ Fix the cause before the next install: put caches and user folders on another dr
 3. Copy with `robocopy $src $dst /E /MOVE /COPY:DAT /XJ /R:2 /W:2`. `/XJ` excludes existing junctions so the copy does not follow links.
 4. Recreate the old path as a junction: `New-Item -ItemType Junction -Path $src -Target $dst`.
 5. Parse-check the script with `[System.Management.Automation.Language.Parser]::ParseFile`. Compare free space before and after, and start the app to confirm it reads through the junction.
+
+## Move scripts: dry-run before any link is removed
+
+- Never name a variable `$args`; PowerShell reserves it. A call written as `@args` instead of `@rcArgs` ran robocopy with no parameters after the old junctions were already deleted, leaving 6 links broken.
+- For each folder, run robocopy in list-only mode (`/L`) against a probe path first. Abort that folder if the exit code is 8 or higher. Robocopy exit 1 means files were copied, not an error.
+- Only after the dry run passes, remove the old junction with `cmd /c rmdir` and run the real copy. If a run already removed links, recreate every one from its Target before anything else.
+- `$LASTEXITCODE` at the end of a PowerShell script reports the last native command, not the checks before it. Print an explicit yes or no for each check.
 
 ## Point package caches at another drive
 
@@ -31,3 +44,9 @@ Exit code 0 proves nothing. Check the binary itself.
 2. Electron's installer exits early when `dist/version` and `path.txt` match and `dist/electron.exe` exists. A partial `dist/` holding only the license file makes it exit 0 with nothing installed. Delete `node_modules/electron/dist` and rerun `node node_modules/electron/install.js`.
 3. A corrupt cached zip is reused ("Cache hit") and produces no binary. Download the Electron zip for the exact version from its GitHub release, compare its sha256 with `node_modules/electron/checksums.json`, unzip into `dist/`, write `electron.exe` to `path.txt`, and check `dist/version`.
 4. Verify by running it: `electron.exe --version` must print the version.
+
+## Verify a downloaded installer before running it
+
+- Compare the file's sha256 with the published digest: the GitHub REST `releases/tags/<tag>` response lists `assets[].digest` as `sha256:<hex>`. A match confirms you have the published file.
+- `Get-AuthenticodeSignature` returning `NotSigned` alone is not a failure for an open-source tool. Report it and rely on the digest match.
+- After a silent install, check the install directory for the `.exe` and the Start Menu shortcut, not only the exit code.

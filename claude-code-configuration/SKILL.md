@@ -1,6 +1,6 @@
 ---
 name: claude-code-configuration
-description: Use when adding a Claude Code allow rule or second account.
+description: Use when adding a Claude Code allow rule, a second account, or a local HTTP MCP server such as one served by a desktop app.
 category: setup
 ---
 
@@ -34,3 +34,10 @@ Pitfalls:
 - Commands copied from chat can garble. A pasted variable line set nothing useful and logged into the wrong folder. Retype it by hand and echo it.
 - If install says the plugin is not found in the marketplace and the local copy may be stale, run `claude plugin marketplace update MARKETPLACE` in that same folder, then install again. The fault was the stale copy, not the name.
 - Run plugin setup from a normal PowerShell window, not from a chat tool. Restart the Claude app fully afterward so each account picks up its plugins.
+
+## Register a local HTTP MCP server
+
+1. Start the app that serves the MCP first; the server only listens while the app runs.
+2. Register at user scope so every project sees it: `claude mcp add --scope user --transport http NAME URL --header "X-Client-Id: ..."`, then check with `claude mcp get NAME`.
+3. `× Failed to connect` with `ECONNREFUSED` means nothing is listening on that port. Start the app, confirm the port with `Test-NetConnection 127.0.0.1 -Port <port>`, then run `claude mcp get` again.
+4. Its tools appear only in new conversations. An open conversation keeps the tool list it started with, so tell the user to start a new one.
