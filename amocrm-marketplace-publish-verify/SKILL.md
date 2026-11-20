@@ -32,10 +32,21 @@ Moderation is a separate yes. A request to publish, verify or ship the widget do
 - Banner images that still show the old module count are not changed by a text update. List them as open items in the report.
 - Wait for the user's confirmation before verifying anything.
 
+## Server deploy does not update clients
+
+- A widget change pushed to the server does not reach amoCRM customers. Customers load `script.js` from the zip listed on amoMarket, so a fix reaches them only after a new archive is published and moderated.
+- In the report, separate the two: server deployed (true) and clients updated (false until the archive is published). Do not claim a fix reached customers because the server shows it.
+
 ## Activation defaults
 
 - A newly activated account starts with every module off. Enable a module only when the owner picks it.
 - A module the owner did not pick stays off after install or activation. Turn it on later, by hand, when the owner asks.
+
+## Browser cache hides a new widget build
+
+- The browser caches the widget script by its `?v=` query string. After a change, bump the version in the manifest and rebuild. A reload at the same version keeps running the old file.
+- After loading the live install window, read the browser console filtered to the script (`onlyErrors`, pattern `script\.js`). A `ReferenceError` names the version in the URL, which confirms the new file is the one running.
+- `node --check` and the unit tests passed while the live widget threw `ReferenceError: $box is not defined`. A syntax check does not catch undefined names; only the loaded page does.
 
 ## Verify after install (server logs)
 
