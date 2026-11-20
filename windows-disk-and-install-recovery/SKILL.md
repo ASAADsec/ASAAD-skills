@@ -14,6 +14,14 @@ Fix the cause before the next install: put caches and user folders on another dr
 - Move only cold, large data to the big drive: chat or project history, downloads, runtime caches (`.bun`, `.t3`), model files and installers. Link each one back with a junction so programs still find it.
 - When the user says "install it on D", install the app there and point its own model folder there too. A silent NSIS installer takes `/S /D=<dir>`; set the app's model-dir variable (for example `VOICEBOX_MODELS_DIR`) so downloads do not default to C:.
 
+## Do not junction an app's install-time data folder
+
+A junction under `%APPDATA%` or `%LOCALAPPDATA%` that points at another drive breaks elevated (RunAs) installers and updaters even when the normal app still runs. Seen with Zona: `Can't create file ... LastErrorCode #183`, then `No acceptable JVMs were found`, and the write test failed with `... mount point which resolves to a volume to which the specified device object is not attached` (Win32 649). Telegram Desktop's junction passed normal use but failed the same write test, so a working app is not proof the link is safe.
+
+- Before moving an app's data folder, check whether its installer or updater writes there. If so, keep that folder on C: and move only cold files the app reads at runtime.
+- Test a write through the junction from a normal shell. If an install already failed, remove the junction and move the data back before reinstalling.
+- Reinstall with the install directory on the other drive (`/S /D=<dir>`), not the AppData folder.
+
 ## Move a user folder and leave a junction
 
 1. Stop background services that launch the same program (for example a server that starts `claude` processes). Then run the busy-check. Checking first and stopping second makes the check fail forever.
