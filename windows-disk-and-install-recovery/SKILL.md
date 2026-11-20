@@ -30,6 +30,14 @@ A junction under `%APPDATA%` or `%LOCALAPPDATA%` that points at another drive br
 4. Recreate the old path as a junction: `New-Item -ItemType Junction -Path $src -Target $dst`.
 5. Parse-check the script with `[System.Management.Automation.Language.Parser]::ParseFile`. Compare free space before and after, and start the app to confirm it reads through the junction.
 
+## After moving a program folder, fix its shortcuts
+
+Moving the program folder (not only its data) to another drive leaves every shortcut pointing at the old C: path: Start menu entries, taskbar pins, the desktop icon, and the uninstall entry. The junction keeps the app launching, so the stale shortcuts look fine until they are used.
+
+- List `.lnk` files under `%APPDATA%\Microsoft\Windows\Start Menu`, `%USERPROFILE%\Desktop`, and `%APPDATA%\Microsoft\Internet Explorer\Quick Launch\User Pinned\TaskBar`, and match them by the old target.
+- Rewrite each `TargetPath` (and `WorkingDirectory`) with `WScript.Shell` `CreateShortcut`, then save. Taskbar pins follow the rewritten link.
+- Check the uninstall entry's `UninstallString` separately in the registry.
+
 ## Move scripts: dry-run before any link is removed
 
 - Never name a variable `$args`; PowerShell reserves it. A call written as `@args` instead of `@rcArgs` ran robocopy with no parameters after the old junctions were already deleted, leaving 6 links broken.
@@ -40,7 +48,7 @@ A junction under `%APPDATA%` or `%LOCALAPPDATA%` that points at another drive br
 ## Point package caches at another drive
 
 1. Set persistent per-user variables that point into a folder on the other drive: `PIP_CACHE_DIR`, `npm_config_cache`, `UV_CACHE_DIR`, `UV_PYTHON_INSTALL_DIR`, `BUN_INSTALL_CACHE_DIR`, `PLAYWRIGHT_BROWSERS_PATH`, using `[Environment]::SetEnvironmentVariable(name, value, 'User')`.
-2. Open a new terminal and echo each variable. A shell that was already running does not see new user variables.
+2. Open a new terminal and echo each variable. A shell that was already running does not see new user variables. A GUI app that was already open (Claude Desktop, an IDE, a tray-resident tool) keeps its old environment too: quit it fully, including the tray icon, and relaunch before the variable works inside it.
 3. Inside an MSIX-packaged desktop app, writes under AppData can fail or be virtualized. Test a write from that app's shell with the new variables.
 4. Delete the old caches on the system drive only after the new variable works, then recheck free space with `Get-PSDrive C`.
 
