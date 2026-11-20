@@ -1,0 +1,1 @@
+{"action": "create", "reason": "A Bash call of the form \"sleep 30; du ...\" was blocked, and the agent had to reroute the wait. The rule is not in any live skill, and it will recur on every download or long build.", "evidence": "references/evidence-eae7fd00a173888b5f1662d2b51ce23a4d70ab727aff9e2374b725fffa70d019.md"}
