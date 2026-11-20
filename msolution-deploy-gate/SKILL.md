@@ -10,7 +10,7 @@ A push to `master` is not a deploy. The live site updates only when the GitHub A
 
 Exception: when the owner has granted a standing deploy command for a specific repo and that repo's own rules record it, that grant counts as the explicit ask for that repo only. After the push, run the recorded command, then verify on the server: the service reports active, the journal shows no new error or traceback lines since the restart, and the live endpoint returns the new version. Report each check separately.
 
-When the owner says "serverga tegma" (do not touch the server), commit and push to GitHub are still fine, but nothing touches the server: no deploy, no SSH, no file copy. Say so in the final report and list the deploy as pending until the owner gives an explicit go ("serverga chiqar").
+When the owner says "serverga tegma" (do not touch the server), commit and push to GitHub are still fine, but nothing touches the server: no deploy, no SSH, no file copy. Say so in the final report and list the deploy as pending until the owner gives an explicit go ("serverga chiqar"). Before asking for that go, say what the deploy changes for live clients (which modules switch on, which prices change, which users see it) and ask in those words. A "chiqar" given without that statement is not an informed go; state the effect first, then wait for the answer.
 
 Steps:
 0. Before pushing, grep the changed tracked files for conflict markers (`<<<<<<<`, `=======`, `>>>>>>>`). A concurrent session in the same worktree can commit its own hunks and leave markers in shared files such as HISTORY.md. Resolve them before the push.
