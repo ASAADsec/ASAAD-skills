@@ -24,6 +24,12 @@ Before changing or disabling anything live, read its current state, test where t
 - If any part cannot be read (locked settings, a protected window, a missing export), leave it enabled, name the unreadable part, and ask the owner for it. Do not disable on the assumption that the rest is covered.
 - Report four counts: rules moved, rules verified running, rules unknown, and what stays enabled and why.
 
+## Proving a rule change against live data without writing
+
+- Before deploying a rule change, run the old rule and the new rule side by side over every live record in read-only mode (GET calls or a copy of the data). Write nothing to live records.
+- Report counts across the full set, not a sample: records that give the same result under both rules, records that change, and each change the owner did not expect. Name the accounts that were read.
+- Deploy only after the owner has seen those counts and agrees with the changes.
+
 ## Sending to a live group or chat through the GUI
 
 - Before pressing send, read back the exact text in the input field with a zoomed screenshot. A clipboard paste can carry other content from earlier in the session.

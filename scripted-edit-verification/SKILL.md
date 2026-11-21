@@ -1,0 +1,19 @@
+---
+name: scripted-edit-verification
+description: Use when a script edits files before a commit or deploy.
+category: git-workflow
+---
+
+# Check a scripted edit landed before committing it
+
+An in-place edit script can print a traceback and still let the shell chain continue. A failing `assert` inside `python - <<EOF` exits non-zero, but a following `;` or `git add` still runs, so the commit can carry only the version bump and none of the code.
+
+Rule: confirm the change by its content, then commit.
+
+1. Make the script fail hard: `set -e`, or chain the steps with `&&`. Give every `assert` a message that names the anchor it could not find.
+2. After the edit, grep the file for the exact new symbol or line and check the count you expect. Do not trust the script's own `print('ok')`.
+3. Only then run the checks and stage the files. Use `&&` so a failed grep stops the commit.
+4. After committing, `git show --stat HEAD` must list the code file, not only the version or changelog file. A version-only commit means the edit failed.
+5. If a wrong commit was made, fix it with a second commit and say so. Do not rewrite pushed history without asking.
+
+Stage files by name. Never `git add -A` in a shared worktree.

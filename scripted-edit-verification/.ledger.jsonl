@@ -1,0 +1,1 @@
+{"action": "create", "reason": "A scripted in-place edit can fail while the shell chain keeps going, so a commit can ship with only the version bump and none of the code change. Global technique: verify the edit by content before committing, in any repo.", "evidence": "references/evidence-194daef386711a314c3d0e71d1ee603c1a31489ab0869db95b777e254b0bb26d.md"}
