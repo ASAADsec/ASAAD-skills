@@ -12,6 +12,8 @@ Exception: when the owner has granted a standing deploy command for a specific r
 
 When the owner says "serverga tegma" (do not touch the server), commit and push to GitHub are still fine, but nothing touches the server: no deploy, no SSH, no file copy. Say so in the final report and list the deploy as pending until the owner gives an explicit go ("serverga chiqar"). Before asking for that go, say what the deploy changes for live clients (which modules switch on, which prices change, which users see it) and ask in those words. A "chiqar" given without that statement is not an informed go; state the effect first, then wait for the answer.
 
+Test gates before any commit or push: `cmd | tail -1 && next` reports tail's exit status, so a failing suite still lets the build and the commit run. Save the exit code (`pytest ...; rc=$?`) or set `set -o pipefail`, and stop the chain on a non-zero code. A run that printed `1 failed, 2151 passed` was followed by the widget build in the same chain.
+
 Steps:
 0. Before pushing, grep the changed tracked files for conflict markers (`<<<<<<<`, `=======`, `>>>>>>>`). A concurrent session in the same worktree can commit its own hunks and leave markers in shared files such as HISTORY.md. Resolve them before the push.
 1. After pushing, find the run with `gh run list --limit 2` and wait with `gh run watch <id> --exit-status`. Do this before any server command, including writing the ci-green marker or running ms-deploy from a standing deploy command. A one-line push-and-deploy chain skips the CI gate. The ci-green marker is a list of SHAs that CI verified: append a SHA only after its run shows success. Never append the new commit because the previous entry was green, and never append it before the run finishes.

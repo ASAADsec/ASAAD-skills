@@ -1,0 +1,1 @@
+Bo'lim tugmalari har safar qayta chiziladi, shuning uchun qolgan bo'limlarga to'g'ridan-to'g'ri manzil orqali o'taman. — assistant text; Bildirishnomalar tugmasini bosib yubordim. Uni yopib, menyuni o'sha bandgacha aylantiraman. — assistant text

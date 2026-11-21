@@ -12,3 +12,5 @@ A `element.click()` from javascript_tool can report success and still do nothing
 - If `.click()` reports ok but the UI does not change, do not retry it in a loop. Click with the computer tool at the element's coordinates, then read the page again.
 - Give the click a moment to take effect, then confirm the result from the page text, not from the click call.
 - Before any submit or destructive control, run one read-only check of what the click would act on.
+- Refs go stale when the page re-renders (a tab bar redraws on each section change). Run `find` again right before each click. For a section already visited, navigate to its URL rather than clicking the tab again.
+- Keep each browser `wait` at 10 seconds or less per action; split a longer wait into several actions.
