@@ -29,6 +29,7 @@ Before changing or disabling anything live, read its current state, test where t
 - Before deploying a rule change, run the old rule and the new rule side by side over every live record in read-only mode (GET calls or a copy of the data). Write nothing to live records.
 - Report counts across the full set, not a sample: records that give the same result under both rules, records that change, and each change the owner did not expect. Name the accounts that were read.
 - Deploy only after the owner has seen those counts and agrees with the changes.
+- A new settings shape (for example a new scheme or group of rules) can be tested on live data in memory: pass it as an argument to the compute function, leave the saved settings untouched, then GET the saved settings again and confirm they did not change. Report the in-memory result as a test, not as saved configuration.
 
 ## Sending to a live group or chat through the GUI
 

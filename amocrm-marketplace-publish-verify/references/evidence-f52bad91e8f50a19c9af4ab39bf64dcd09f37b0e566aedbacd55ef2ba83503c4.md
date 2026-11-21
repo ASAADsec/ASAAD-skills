@@ -1,0 +1,1 @@
+find result: `ref_310 file-input label "Загрузить" in "Загрузить Архив с пользовательским кодом" (hidden)`; tool result: `Uploaded 1 file(s) to file input: widget-2.4.0.zip (654 KB total)`; assistant: "tex'da hozir ikkita platforma vidjeti o'rnatilgan".

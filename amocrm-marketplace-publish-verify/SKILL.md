@@ -31,6 +31,7 @@ Moderation is a separate yes. A request to publish, verify or ship the widget do
 - Confirm an uploaded archive by byte size and by unzipping, not by searching its bytes. Version strings sit inside deflated data, so a grep over the raw zip returns false even for the right build. Compare the byte count with the local file and run `testzip` on the local copy.
 - After «Отправить на проверку», the card should show «На проверке <date>» with an «Отозвать» button, and «Что нового» should hold the text. Do not reload between filling the fields and submitting; re-check after the page reloads.
 - Banner images that still show the old module count are not changed by a text update. List them as open items in the report.
+- Uploading an archive to the test account's private integration (the custom-code field of the install form) is not amoMarket publishing. It needs no moderation yes, but name the account in the report and keep it marked as a test until the owner moves it.
 - Wait for the user's confirmation before verifying anything.
 
 ## Server deploy does not update clients
