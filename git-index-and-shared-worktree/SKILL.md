@@ -1,6 +1,6 @@
 ---
 name: git-index-and-shared-worktree
-description: Use when git fails with index.lock File exists errors, or to commit only your own hunk in a shared worktree.
+description: Use when git fails with index.lock File exists errors, when a git stash, pull --rebase, cherry-pick, worktree remove or branch delete runs in a shared worktree, or to commit only your own hunk in a shared worktree.
 category: git-workflow
 ---
 
@@ -27,6 +27,6 @@ Staged files are not private: the index is shared by every session on the worktr
 
 ## Never stash to sync a shared worktree
 
-`git stash` takes every session's uncommitted edits, not only yours. Do not use `git stash; git pull; git stash pop` on a worktree another session may be using. Instead, pull into a separate worktree or branch, or commit your own paths first. Never append `2>/dev/null` to `git stash pop`: a failed pop must be seen. After any stash, check `git stash list` and `git status` and confirm the other session's files are back before you report.
+`git stash` takes every session's uncommitted edits, not only yours. Do not use `git stash; git pull; git stash pop` on a worktree another session may be using. Instead, pull into a separate worktree or branch, or commit your own paths first. Never append `2>/dev/null` to `git stash pop`: a failed pop must be seen. The same holds for `cherry-pick` and `worktree remove`: `>/dev/null 2>&1` hides conflicts and failures. Read the exit status, then `git status --short` for `UU` or `AA`, before the next step. After any stash, check `git stash list` and `git status` and confirm the other session's files are back before you report.
 
 Full recipe, including how to get the current mode: references/partial-commit-recipe.md.
