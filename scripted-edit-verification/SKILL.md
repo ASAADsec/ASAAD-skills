@@ -12,6 +12,7 @@ Rule: confirm the change by its content, then commit.
 
 1. Make the script fail hard: `set -e`, or chain the steps with `&&`. Give every `assert` a message that names the anchor it could not find.
 2. After the edit, grep the file for the exact new symbol or line and check the count you expect. Do not trust the script's own `print('ok')`.
+   A pattern-based removal can take its neighbour with it. After deleting a block by regex, also check that every neighbouring block id you expect is still present, not only that the target is gone.
 3. Only then run the checks and stage the files. Use `&&` so a failed grep stops the commit.
 4. After committing, `git show --stat HEAD` must list the code file, not only the version or changelog file. A version-only commit means the edit failed.
 5. If a wrong commit was made, fix it with a second commit and say so. Do not rewrite pushed history without asking.
