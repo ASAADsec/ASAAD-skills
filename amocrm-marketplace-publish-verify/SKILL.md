@@ -26,6 +26,7 @@ Moderation is a separate yes. A request to publish, verify or ship the widget do
 ## Publishing
 
 - The agent may drive amoCRM's card page in the connected browser, but only after the moderation yes. An earlier agent-side upload of the archive did not reach amoMarket, so the owner uploads the archive by hand unless they say otherwise. Give the steps for «Опубликовать» and check that the listing appears on amoMarket.
+- Before uploading the public archive, unzip it and check the version in `manifest.json` and the new feature's code in `script.js`. Only then ask for the moderation yes, and name the version the check confirmed.
 - Archive file name: the form expects exactly `widget.zip`. A versioned name (`widget_2.0.3.zip`) produced «amoCRM не смог проверить архив» while the upload carried on. Put the built file in a folder named for the version, keep the name `widget.zip`, and hand over that path.
 - Confirm an uploaded archive by byte size and by unzipping, not by searching its bytes. Version strings sit inside deflated data, so a grep over the raw zip returns false even for the right build. Compare the byte count with the local file and run `testzip` on the local copy.
 - After «Отправить на проверку», the card should show «На проверке <date>» with an «Отозвать» button, and «Что нового» should hold the text. Do not reload between filling the fields and submitting; re-check after the page reloads.
