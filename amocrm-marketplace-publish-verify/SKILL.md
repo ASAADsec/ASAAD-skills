@@ -54,3 +54,9 @@ Moderation is a separate yes. A request to publish, verify or ship the widget do
 - If the install line exists but no `/amo/plat/` requests follow, the open amoCRM tab is probably running the old widget. Ask the user to hard-reload (Ctrl+F5) or reopen amoCRM, then re-check the logs.
 - The left menu item is drawn by amoCRM itself, so its presence does not prove the widget loaded. Only the server requests do.
 - Until the public listing is live, each client gets a private integration in its own amoCRM (see the 2026-11-14 entry in HISTORY.md).
+
+## Public install with no left-menu item
+
+- If the account has the widget installed and active but amoCRM draws no left-menu item, the client cannot reach the module. Reinstalling does not fix it, and a server deploy does not fix it.
+- Fix in the widget, not the server: the public package must add its own menu button when the menu has no `/widget_page/<code>` link, and must not add one where amoCRM already shows its item. Ship it as a new archive version, with a test for the public build.
+- Until that archive is uploaded and moderated, say the account stays without a menu entry. Do not claim it is fixed.

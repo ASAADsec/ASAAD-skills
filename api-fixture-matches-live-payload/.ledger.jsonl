@@ -1,0 +1,1 @@
+{"action": "create", "reason": "A test fixture that omitted a field the filter reads passed while the live API sends a sentinel value for that field; the rule needs to be a general check before any filter or mock is trusted.", "evidence": "references/evidence-dc4cd22f05f093126c5d9b8da4b5ac99f01ed328d9155ca0db9c0f0b35ab118c.md"}

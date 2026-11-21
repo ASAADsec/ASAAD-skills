@@ -1,0 +1,1 @@
+Muammo chiqdi: repo boshqa sessiyaning tugallanmagan merge holatida turgan ekan (`UU HISTORY.md`). Mening commitim o'sha merge'ni yakunlab yubordi va serverga chiqdi. Darhol holatni tekshiryapman.
