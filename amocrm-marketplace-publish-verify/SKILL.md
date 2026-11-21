@@ -44,6 +44,17 @@ Moderation is a separate yes. A request to publish, verify or ship the widget do
 - A newly activated account starts with every module off. Enable a module only when the owner picks it.
 - A module the owner did not pick stays off after install or activation. Turn it on later, by hand, when the owner asks.
 
+## Editing a version that is already in moderation
+
+- The listing text of a version in moderation cannot be edited in place. Click «Отозвать» on that version first, then «Добавить версию» for a new one. The withdrawn version stays in the list as «Отозвана c <date> <time>»; the new draft gets its own id.
+- The «Что нового» text belongs to the new version. Fill it after the archive upload and before submitting, then re-read the card text (name, description, module prices) against the archive.
+- A withdrawal resets the moderation queue. Say in the report that the version was withdrawn and resubmitted, and when.
+
+## Archive upload from the browser (2026-11-22)
+
+- The browser file upload worked when the archive was first copied into the session scratchpad and uploaded from there. The form answered 202, and the card then showed the archive link under «Архив виджета». Confirm that link on the card before reporting the upload as done.
+- This does not change the moderation yes rule above: the owner must still name the version before the agent submits.
+
 ## Browser cache hides a new widget build
 
 - The browser caches the widget script by its `?v=` query string. After a change, bump the version in the manifest and rebuild. A reload at the same version keeps running the old file.

@@ -14,3 +14,5 @@ A `element.click()` from javascript_tool can report success and still do nothing
 - Before any submit or destructive control, run one read-only check of what the click would act on.
 - Refs go stale when the page re-renders (a tab bar redraws on each section change). Run `find` again right before each click. For a section already visited, navigate to its URL rather than clicking the tab again.
 - Keep each browser `wait` at 10 seconds or less per action; split a longer wait into several actions.
+- Do not act on a list of repeated cards by index (card 3, card 4...). Each save re-renders the list and the indices shift, so a later step lands on the wrong module. Find the card by its visible name text, and re-read the page after each step.
+- A ref for a button can resolve to a parent group that spans every card. Before clicking, pick the smallest container whose text holds exactly one of the wanted button. Check that its name matches the row you mean.
