@@ -1,0 +1,1 @@
+{"is216": true, "is217": false, "scriptRes": [0, 0, 0, 240571]} — javascript_exec result on the events page after navigate. Later, after ctrl+shift+r and a wait: {"is217": true, "date": ["Bugun 09:44", ...], "event": ["Suhbat yopildi", "Bitim o'chirildi", ...]}.

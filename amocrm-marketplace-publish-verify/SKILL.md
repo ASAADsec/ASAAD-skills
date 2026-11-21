@@ -46,6 +46,7 @@ Moderation is a separate yes. A request to publish, verify or ship the widget do
 ## Browser cache hides a new widget build
 
 - The browser caches the widget script by its `?v=` query string. After a change, bump the version in the manifest and rebuild. A reload at the same version keeps running the old file.
+- A normal navigation or F5 can keep the old runtime even after the bump, while the served script is already new. Hard-reload (Ctrl+Shift+R), then read `performance.getEntriesByType('resource')` and confirm a `plat/runtime` entry carries `v=<new version>`. Judge the change only after that check; a page still on the old `v=` is not testing the new build.
 - After loading the live install window, read the browser console filtered to the script (`onlyErrors`, pattern `script\.js`). A `ReferenceError` names the version in the URL, which confirms the new file is the one running.
 - `node --check` and the unit tests passed while the live widget threw `ReferenceError: $box is not defined`. A syntax check does not catch undefined names; only the loaded page does.
 
