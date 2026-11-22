@@ -12,6 +12,7 @@ Rule: confirm the change by its content, then commit.
 
 1. Make the script fail hard: `set -e`, or chain the steps with `&&`. Give every `assert` a message that names the anchor it could not find.
 2. After the edit, grep the file for the exact new symbol or line and check the count you expect. Do not trust the script's own `print('ok')`. A helper defined twice in one file (for example `def day()` in two places) makes an anchor-based edit hit the wrong copy or fail; expect a count of 1 and stop if the grep finds 2.
+   For a value repeated across many pages or locales, first list every occurrence with grep, covering each copy form (for example `350+`, `6 лет`, `6 yil`). Replace with an assert that checks the expected hit count per file, then grep the whole tree for the old value and expect zero. A first pass that replaced one copy missed another spelling of the same claim on one Russian page, and only a post-edit grep caught it.
    A pattern-based removal can take its neighbour with it. After deleting a block by regex, also check that every neighbouring block id you expect is still present, not only that the target is gone.
 3. Only then run the checks and stage the files. Use `&&` so a failed grep stops the commit.
 4. After committing, `git show --stat HEAD` must list the code file, not only the version or changelog file. A version-only commit means the edit failed.
