@@ -1,0 +1,1 @@
+Assistant: "Tex akkauntidagi «Мое приложение» boshqa mahsulotga tegishli ekan (msolution_tgchat). MS PLATFORM kartochkasi qaysi akkauntda turganini hujjatdan topaman." Then: "MS PLATFORM kartochkasi alohida «msplatforma» texnik akkauntida turadi. O'sha yerga o'taman." Assistant: "Yangi tavsif matnini tayyorlayapman (narxlar koddan tekshirildi)."

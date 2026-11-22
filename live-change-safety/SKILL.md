@@ -23,6 +23,9 @@ Before changing or disabling anything live, read its current state, test where t
 - List every rule, trigger and message the old automation carries. Confirm each one runs in the new place. Only then disable the old one.
 - If any part cannot be read (locked settings, a protected window, a missing export), leave it enabled, name the unreadable part, and ask the owner for it. Do not disable on the assumption that the rest is covered.
 - Report four counts: rules moved, rules verified running, rules unknown, and what stays enabled and why.
+- Scheduled timers are outbound paths too. List every timer the old system registered (daily, weekly and monthly report jobs in the episode) and confirm each is deleted, not only paused, before reporting it as retired.
+- Before the switch, check the new system's duplicate-send guard. It can still count the retired account as active and block or mis-route the new sends. Read the guard's data for that account.
+- After the switch, read the server log for sends per group. The retired path must show zero, and the new path must show the expected count. A success message in the console is not proof.
 - Cover every outbound path, not only the scheduled jobs: uninstall hooks, button and voice replies in client chats, callbacks, and widget web routes. A kill switch that stops the jobs but leaves a survey or a reply running still speaks to clients.
 - A switch that answers "gone" on a route must let the owner's own sessions through (cabinet, admin). Before listing a route as retired, grep the front-end calls that hit it, and run one owner-session request to confirm it still works.
 - Do not list a path as "kept" from a summary or a subagent report alone. Name the route or guard you checked and how you checked it.

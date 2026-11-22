@@ -22,6 +22,8 @@ Moderation is a separate yes. A request to publish, verify or ship the widget do
 - Before asking for the yes, check that the listing card (`docs/amomarket/card_platforma_<ver>.md`, plus its screenshots) matches the archive you are about to submit. Module counts, feature lists and the version are the usual drift.
 - Example: a 2.0.0 build had 34 modules while the card still said 31. Update the card, or flag it as a required step, before naming the version to the owner.
 - Report the mismatch to the owner. Do not submit the stale card.
+- The card can sit in a separate technical account, not in the account you are logged into. In the MS PLATFORM episode the logged-in tex account showed another product's app (msolution_tgchat), while the card lived in the «msplatforma» technical account. Find the account from the docs before you look for the card, and name it in the report.
+- The «Что нового» text and the description must match the module prices in the code. Check the prices against the code before the moderation yes; a stale price is the same drift as a stale module count.
 
 ## Publishing
 

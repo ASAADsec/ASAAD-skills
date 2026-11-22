@@ -20,4 +20,8 @@ Rule: confirm the change by its content, then commit.
 
 Line endings on Windows: when a script rewrites a text file, read and write it with `newline=""` (for example `open(p, encoding="utf8", newline="")`). A default text-mode write can turn CRLF into LF and make every line of an HTML page appear changed. After the edit, `git diff -U0 -- <files> | grep -E "^\+"` must show only the intended new lines, and `git diff --stat` must show a count close to the number of lines you meant to edit. A large count means the line endings or the anchors went wrong: stop and inspect before committing.
 
+A reload-and-dump rewrite of a JSON file changes every line. Splice the new text at its anchor and keep the original formatting. If `git diff --stat` shows far more lines than you meant to edit, revert with `git checkout -- <file>` and redo the edit before committing.
+
+A script run as `python -` (stdin) has no `__file__`. Pass the target path explicitly, or the script fails on its first helper lookup.
+
 Stage files by name. Never `git add -A` in a shared worktree.
