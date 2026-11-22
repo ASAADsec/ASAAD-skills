@@ -24,4 +24,6 @@ Steps:
 
 5. Content on a multi-locale site: after the deploy, fetch the live page for each locale you edited (uz and ru, plus any subpages). Grep each for the new anchor or string, and grep for the old string that must be gone. Report both counts, not only that the page returns 200.
 
+6. CI concurrency on master: the `ci-${{ github.ref }}` group with `cancel-in-progress: true` cancels a running master deploy when the next push lands. A cancelled `git reset` on the VPS left `index.lock` behind. Keep `cancel-in-progress` on for pull_request only (`${{ github.event_name == 'pull_request' }}`). If the deploy log shows `VPS_KNOWN_HOSTS not set`, the host key is unverified (TOFU); tell the owner to add the known_hosts secret.
+
 Deploy steps and the rollback path are in DEPLOY_VPS.md §6.
