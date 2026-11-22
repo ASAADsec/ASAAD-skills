@@ -35,6 +35,12 @@ Before changing or disabling anything live, read its current state, test where t
 - Deploy only after the owner has seen those counts and agrees with the changes.
 - A new settings shape (for example a new scheme or group of rules) can be tested on live data in memory: pass it as an argument to the compute function, leave the saved settings untouched, then GET the saved settings again and confirm they did not change. Report the in-memory result as a test, not as saved configuration.
 
+## Tightening a live secret or config rule
+
+- Before adding a minimum length, format or required character to a live secret (an API key, a token, a password salt), read the current value's length and shape from the live config without printing the value. A stricter rule can reject the existing secret on the next request and lock every user out.
+- If the current shape cannot be read, do not add the rule. Leave the live check as it is, name the unknown, and ask the owner for the current length or a rotation window.
+- Report the new rule only after confirming the existing secret passes it, and say which read showed that.
+
 ## Sending to a live group or chat through the GUI
 
 - Before pressing send, read back the exact text in the input field with a zoomed screenshot. A clipboard paste can carry other content from earlier in the session.

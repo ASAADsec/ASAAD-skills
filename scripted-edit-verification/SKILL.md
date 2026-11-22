@@ -18,4 +18,6 @@ Rule: confirm the change by its content, then commit.
 4. After committing, `git show --stat HEAD` must list the code file, not only the version or changelog file. A version-only commit means the edit failed.
 5. If a wrong commit was made, fix it with a second commit and say so. Do not rewrite pushed history without asking.
 
+Line endings on Windows: when a script rewrites a text file, read and write it with `newline=""` (for example `open(p, encoding="utf8", newline="")`). A default text-mode write can turn CRLF into LF and make every line of an HTML page appear changed. After the edit, `git diff -U0 -- <files> | grep -E "^\+"` must show only the intended new lines, and `git diff --stat` must show a count close to the number of lines you meant to edit. A large count means the line endings or the anchors went wrong: stop and inspect before committing.
+
 Stage files by name. Never `git add -A` in a shared worktree.
