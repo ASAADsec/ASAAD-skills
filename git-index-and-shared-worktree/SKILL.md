@@ -25,6 +25,14 @@ Staged files are not private: the index is shared by every session on the worktr
 3. Check `git diff --cached --stat` lists only your lines, then commit.
 4. Confirm the other session's edits are still unstaged in the working copy.
 
+## Push from a clean worktree when the main one holds another session's commits
+
+When the local branch has commits the remote lacks (`git log --oneline origin/master..master` shows them), do not push that branch and do not reset it. Branch a worktree from the remote tip, commit there, and push only that branch to master:
+
+1. `git worktree add -b <topic> <dir> origin/master`
+2. Edit and commit inside `<dir>`, then `git push origin <topic>:master`.
+3. `git worktree remove <dir>`, then `git branch -d <topic>`. `-d` warns that the branch is not merged into HEAD; that is expected, because the local master was left as it was.
+
 ## Never stash to sync a shared worktree
 
 `git stash` takes every session's uncommitted edits, not only yours. Do not use `git stash; git pull; git stash pop` on a worktree another session may be using. Instead, pull into a separate worktree or branch, or commit your own paths first. Never append `2>/dev/null` to `git stash pop`: a failed pop must be seen. The same holds for `cherry-pick` and `worktree remove`: `>/dev/null 2>&1` hides conflicts and failures. Read the exit status, then `git status --short` for `UU` or `AA`, before the next step. After any stash, check `git stash list` and `git status` and confirm the other session's files are back before you report.
