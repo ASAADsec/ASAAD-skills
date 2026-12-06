@@ -1,0 +1,1 @@
+{"action": "create", "reason": "Adding a MS PLATFORM module or bumping the widget version touches several files that each state the module count or version. This episode found them only by grep after the fact and had to fix a failing test.", "evidence": "references/evidence-0942679c64820d73aed51460606c3507e4758710331cf98634626203a6c9e91d.md"}

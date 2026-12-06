@@ -1,6 +1,6 @@
 ---
 name: git-index-and-shared-worktree
-description: Use when git fails with index.lock File exists errors, when a git stash, pull --rebase, cherry-pick, worktree remove or branch delete runs in a shared worktree, or to commit only your own hunk in a shared worktree.
+description: Use when git fails with index.lock File exists errors or Filename too long on git add, when a git stash, pull --rebase, cherry-pick, worktree remove or branch delete runs in a shared worktree, or to commit only your own hunk in a shared worktree.
 category: git-workflow
 ---
 
@@ -28,5 +28,13 @@ Staged files are not private: the index is shared by every session on the worktr
 ## Never stash to sync a shared worktree
 
 `git stash` takes every session's uncommitted edits, not only yours. Do not use `git stash; git pull; git stash pop` on a worktree another session may be using. Instead, pull into a separate worktree or branch, or commit your own paths first. Never append `2>/dev/null` to `git stash pop`: a failed pop must be seen. The same holds for `cherry-pick` and `worktree remove`: `>/dev/null 2>&1` hides conflicts and failures. Read the exit status, then `git status --short` for `UU` or `AA`, before the next step. After any stash, check `git stash list` and `git status` and confirm the other session's files are back before you report.
+
+## Windows long paths in a shared worktree
+
+- `git add -A` aborts when a path is too long for Windows (`Filename too long`), and nothing gets staged. Excluding that folder with a pathspec (`git add -A -- . ':!<dir>'`) stages the rest, but the excluded folder's deletions stay unstaged.
+- With those deletions unstaged, `git pull --rebase` refuses (`You have unstaged changes`). Do not use `--autostash` in a shared worktree; it stashes every session's edits.
+- Verify the sync with `git rev-list --left-right --count HEAD...origin/main` after the push, not with the pull's exit code.
+- Untested: `git config core.longpaths true` may clear the error on Windows. Try it on a copy before the shared repo.
+- Runtime trash folders are the usual source. A synced skills tree can hold `skills/.trash/<deep-id>/...` entries whose paths exceed the limit, and the stop-hook sync then fails with `Filename too long` on `git add` and `You have unstaged changes` on the pull. Trash is not a skill: add the runtime trash folder to the synced repo's `.gitignore` (and remove it from the index with `git rm -r --cached`), then re-run the sync and verify it as above.
 
 Full recipe, including how to get the current mode: references/partial-commit-recipe.md.

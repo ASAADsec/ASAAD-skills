@@ -1,0 +1,1 @@
+{"action": "create", "reason": "Bulk amoCRM restructuring (pipelines, stages, leads, chats) recurred in this episode; the durable method is snapshot, batch-move, count-to-zero, and re-read via API before reporting. No existing skill covers CRM restructuring.", "evidence": "references/evidence-8f3f1000231ff14e007c2d85657e6b4c619e9651da429391cee7899beac14523.md"}

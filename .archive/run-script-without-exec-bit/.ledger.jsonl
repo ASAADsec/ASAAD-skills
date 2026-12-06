@@ -1,0 +1,1 @@
+{"action": "create", "reason": "A wrapper script failed with exit 126 on direct invocation; running it through bash succeeded. The fix is a reusable shell technique rather than a project fact.", "evidence": "references/evidence-4a325d80bf3825d5fae8954e1a98845229936f0cc18eabb3131908f23a6eee6e.md"}

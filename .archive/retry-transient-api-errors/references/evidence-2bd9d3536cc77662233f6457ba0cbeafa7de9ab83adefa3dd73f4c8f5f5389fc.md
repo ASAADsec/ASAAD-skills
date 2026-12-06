@@ -1,0 +1,1 @@
+assistant: Birinchi ishga tushishda amoCRM bilan ulanish vaqtinchalik uzildi (timeout), skript esa bunday xatoda qayta urinmasdan to'xtab qoldi. Tarmoq xatolarida ham qayta urinadigan qilyapman. ... assistant: Ikkalasi ham bitta sdelkadan (#38646749) yaratilgan nusxalar ekan.

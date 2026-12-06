@@ -64,6 +64,12 @@ Moderation is a separate yes. A request to publish, verify or ship the widget do
 - After loading the live install window, read the browser console filtered to the script (`onlyErrors`, pattern `script\.js`). A `ReferenceError` names the version in the URL, which confirms the new file is the one running.
 - `node --check` and the unit tests passed while the live widget threw `ReferenceError: $box is not defined`. A syntax check does not catch undefined names; only the loaded page does.
 
+## Line endings before the build
+
+- The moderation check rejects a widget script with CRLF line endings: `ERRORS (moderation would reject this): - script.js: CRLF line endings (must be LF)`. Python on Windows (`open(p,'w').write(...)`) writes CRLF, so an edit made that way can pass the unit tests and still fail the archive check.
+- Before the build, count carriage returns in each edited widget file: `grep -c $'\r' platform/script.js` must print 0. Normalize with `sed -i 's/\r$//' <file>`.
+- Check the committed copy too: `git show HEAD:<file> | grep -c $'\r'`. A CRLF commit makes the whole file show as changed, so normalize, then read `git diff --stat` for the real line count.
+
 ## Verify after install (server logs)
 
 - `journalctl -u amo_report2 --since "<time>" --no-pager | grep -v OPTIONS | grep plat` — look for the install line with the account id, then `GET /amo/plat/me` and `/amo/plat/kb` returning 200.
