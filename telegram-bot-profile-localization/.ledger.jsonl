@@ -1,0 +1,1 @@
+{"action": "create", "reason": "The owner asked for a bot's description and commands in Uzbek. The episode found one bot with Uzbek commands but no description, and another with no description at all. No existing skill covers the Bot API profile text per language.", "evidence": "references/evidence-dcc64cefe0684b639f686ba929d3fc916dcffc85283ab3bc9d3afe27667e80a8.md"}

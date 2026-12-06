@@ -1,0 +1,1 @@
+user: "bularni opisaniya va commandlarini" — assistant: "MS Report'da buyruqlar bor, lekin o'zbekcha tavsifi yo'q. MS MIYA'da tavsif umuman yo'q. Ikkalasini to'ldiraman." — assistant: "MS Report tavsifi serverga chiqdi. Endi MIYA botiga tavsif yozaman va ikkalasini tekshiraman."
