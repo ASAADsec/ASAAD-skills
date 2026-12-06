@@ -1,0 +1,1 @@
+{"action": "create", "reason": "Deleting code that the import graph shows as unused broke nothing in the episode only because the delegated cleanup checked non-code references. A reusable check for any dead-code removal is missing from the library.", "evidence": "references/evidence-64c375bc15e6d4fab4b6786a8dfd28c87dc51f2eb28cdbaf323bc31e8184a443.md"}
