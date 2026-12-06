@@ -8,7 +8,7 @@ category: deployment
 
 Never assume which build is in moderation or live. Confirm it from the project history and the archive, then tell the user what was checked.
 
-Moderation is a separate yes. A request to publish, verify or ship the widget does not authorize sending it to amoMarket moderation. Stop before «Отправить на проверку» and ask for an explicit yes that names the version. The owner has stopped a moderation submission with «yoq moderatsiyaga meni ruxsatimsiz chiqarma» (do not send me to moderation without my permission), so the yes must come from the current conversation.
+Moderation is a separate yes. A request to publish, verify or ship the widget does not authorize sending it to amoMarket moderation. The owner also wants a new archive tested on the tex private integration before it goes to moderation: on 2026-12-06, right after a 2.4.13 submission had gone through, the owner wrote «BRINCHI TEKSHIR KEYIN YUBORMAIZ» (test first, do not send after). Test on tex first, then ask for the yes. Stop before «Отправить на проверку» and ask for an explicit yes that names the version. The owner has stopped a moderation submission with «yoq moderatsiyaga meni ruxsatimsiz chiqarma» (do not send me to moderation without my permission), so the yes must come from the current conversation.
 
 ## Which build went to moderation
 
@@ -27,7 +27,7 @@ Moderation is a separate yes. A request to publish, verify or ship the widget do
 
 ## Publishing
 
-- The agent may drive amoCRM's card page in the connected browser, but only after the moderation yes. An earlier agent-side upload of the archive did not reach amoMarket, so the owner uploads the archive by hand unless they say otherwise. Give the steps for «Опубликовать» and check that the listing appears on amoMarket.
+- The agent may drive amoCRM's card page in the connected browser, but only after the moderation yes. Agent-side upload has reached amoMarket: on 2026-12-06 the browser upload of `widget.zip` answered 202 and the card showed «На проверке 06.12.2026 21:21» with the new version. Confirm the version on the card before reporting; the owner may still ask to upload by hand. Give the steps for «Опубликовать» and check that the listing appears on amoMarket.
 - Before uploading the public archive, unzip it and check the version in `manifest.json` and the new feature's code in `script.js`. Only then ask for the moderation yes, and name the version the check confirmed.
 - Archive file name: the form expects exactly `widget.zip`. A versioned name (`widget_2.0.3.zip`) produced «amoCRM не смог проверить архив» while the upload carried on. Put the built file in a folder named for the version, keep the name `widget.zip`, and hand over that path.
 - Confirm an uploaded archive by byte size and by unzipping, not by searching its bytes. Version strings sit inside deflated data, so a grep over the raw zip returns false even for the right build. Compare the byte count with the local file and run `testzip` on the local copy.
