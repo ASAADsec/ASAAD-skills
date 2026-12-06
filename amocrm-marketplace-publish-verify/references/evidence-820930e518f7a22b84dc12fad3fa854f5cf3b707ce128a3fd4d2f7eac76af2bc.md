@@ -1,0 +1,1 @@
+Summary in the window: "«dizayn ko'rinishi gui ui/ux ga qarash kerak»: review design look." and "Brauzer orqali rasm olish hali ham ishlamayapti, Chrome oynasi orqada qolgan. Uni ekran boshqaruvi bilan oldinga chiqaraman." Tex screenshots were then sent to the owner and the 2.4.14 and 2.4.15 fixes followed from them.

@@ -17,6 +17,12 @@ Moderation is a separate yes. A request to publish, verify or ship the widget do
 - If the archive version differs from the version the submission names, stop and ask the owner before publishing. Publishing ships the moderated archive, not the newest build.
 - Fixes made after the moderated version need a new moderation round. Say so explicitly.
 
+## Visual review on tex before a moderation yes
+
+- When a build changes how screens look (logo, icons, tabs, colours, borders), the owner wants a visual check before the moderation yes, not only a text or console check. The owner's words in this thread: «dizayn ko'rinishi gui ui/ux ga qarash kerak» (look at the design: GUI, UI/UX).
+- Install the new archive on the tex test integration, then screenshot every screen that changed on the live tex page, in the theme the owner uses (the tex run was dark theme). Read each screenshot for contrast, overlaps with cards or deal rows, and leftover text. Send the screenshots to the owner with a short list of what still needs fixing.
+- If the browser screenshot fails because the Chrome window is behind others, bring it to the front first (computer use), then screenshot again. Do not report a screen as checked until its screenshot exists.
+
 ## Card text before a moderation yes
 
 - Before asking for the yes, check that the listing card (`docs/amomarket/card_platforma_<ver>.md`, plus its screenshots) matches the archive you are about to submit. Module counts, feature lists and the version are the usual drift.
