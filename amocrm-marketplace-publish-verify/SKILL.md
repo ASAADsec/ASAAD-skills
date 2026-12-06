@@ -62,6 +62,7 @@ Moderation is a separate yes. A request to publish, verify or ship the widget do
 
 - The browser file upload worked when the archive was first copied into the session scratchpad and uploaded from there. The form answered 202, and the card then showed the archive link under «Архив виджета». Confirm that link on the card before reporting the upload as done.
 - This does not change the moderation yes rule above: the owner must still name the version before the agent submits.
+- Before uploading to the tex private integration, copy the archive from the fresh build folder (`dist/platform/private/widget.zip`) and compare its size with the build output. Do not reuse a file from an older scratchpad folder (e.g. a `priv-2.4.13` copy when the build is 2.4.19). After the save, read `script.js?v=` from the page and the server log `v=` counts; a page still on the old version is not the new build.
 
 ## Browser cache hides a new widget build
 

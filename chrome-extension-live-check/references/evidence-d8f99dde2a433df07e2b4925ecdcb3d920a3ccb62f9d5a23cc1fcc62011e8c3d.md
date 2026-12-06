@@ -1,0 +1,1 @@
+Episode trace: the browser upload step failed because the target tab was outside the session's tab group; later "Brave's other window is covering the amoCRM tab, so screenshots time out." Post-save check returned "     24 v=2.4.18\n      8 v=2.4.19\n      2 v=2.4.4" from server logs, confirming the live version.
