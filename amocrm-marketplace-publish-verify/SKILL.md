@@ -23,7 +23,7 @@ Moderation is a separate yes. A request to publish, verify or ship the widget do
 - Example: a 2.0.0 build had 34 modules while the card still said 31. Update the card, or flag it as a required step, before naming the version to the owner.
 - Report the mismatch to the owner. Do not submit the stale card.
 - The card can sit in a separate technical account, not in the account you are logged into. In the MS PLATFORM episode the logged-in tex account showed another product's app (msolution_tgchat), while the card lived in the «msplatforma» technical account. Find the account from the docs before you look for the card, and name it in the report.
-- The «Что нового» text and the description must match the module prices in the code. Check the prices against the code before the moderation yes; a stale price is the same drift as a stale module count.
+- The «Что нового» text and the description must match the module prices in the code. Check the prices against the code before the moderation yes; a stale price is the same drift as a stale module count. The live test account can also show different prices than the code: on 2026-12-06 the tex catalog listed SLA $4 and repeat sales $4.50 while the code default was 9 for both. Read the price the server actually serves on the tex catalog page, find which one is right, and ask the owner before writing the card text.
 
 ## Publishing
 
