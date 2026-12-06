@@ -1,0 +1,636 @@
+<!-- 1123.MP3: "5 ta bepul skill" — faqat ovoz, to'liq ekran animatsiya (spikersiz), haqiqiy ilova ikonkalari -->
+<style>
+#card,#gradB{display:none!important}
+.wcard{background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.04),0 12px 40px rgba(0,0,0,.08),0 0 0 1px rgba(0,0,0,.05)}
+.lmat{background:rgba(242,242,247,.9);box-shadow:0 2px 6px rgba(0,0,0,.05),0 18px 50px rgba(0,0,0,.10),0 0 0 1px rgba(0,0,0,.06)}
+.sec{color:rgba(60,60,67,.6)}
+.mono{font-family:'Cascadia Mono',Consolas,'SF Mono',monospace}
+.flexc{display:flex;align-items:center;justify-content:center}
+
+/* ---- hero (GitHub repo card) ---- */
+.hero{left:120px;top:430px;width:840px;height:690px;border-radius:60px;overflow:hidden}
+.hero .bar{position:absolute;left:0;right:0;top:0;height:96px;display:flex;align-items:center;gap:14px;padding:0 34px;border-bottom:1px solid rgba(60,60,67,.12)}
+.hero .bar i{width:22px;height:22px;border-radius:11px;display:block}
+.hero .url{margin-left:18px;height:58px;border-radius:29px;background:#F2F2F7;display:flex;align-items:center;gap:12px;padding:0 26px 0 20px;font-size:30px;font-weight:600;color:rgba(60,60,67,.78);letter-spacing:-.3px;white-space:nowrap}
+.hero .url img{width:32px;height:32px}
+.hero .head{position:absolute;left:0;right:0;top:97px;height:330px}
+.hero .ic{position:absolute;left:320px;top:65px;width:200px;height:200px;border-radius:50px;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.06),0 20px 50px rgba(0,0,0,.14);overflow:hidden}
+.hero .ic img{width:100%;height:100%;display:block}
+.hero .ic.pad img{width:66%;height:66%}
+.hero .nm{position:absolute;left:0;right:0;top:462px;text-align:center;font-size:96px;font-weight:800;letter-spacing:-3px;line-height:108px}
+.hero .sb{position:absolute;left:0;right:0;top:582px;text-align:center;font-size:40px;font-weight:500;letter-spacing:-.6px}
+
+/* ---- dock with 5 slots ---- */
+#dock{left:160px;top:1476px;width:760px;height:176px;border-radius:60px}
+#dock .slot{position:absolute;top:32px;width:112px;height:112px;border-radius:28px;border:3px dashed rgba(60,60,67,.2);font-size:40px;font-weight:700;color:rgba(60,60,67,.28)}
+#dock .di{position:absolute;top:32px;width:112px;height:112px;border-radius:28px;background:#fff;overflow:hidden;box-shadow:0 2px 6px rgba(0,0,0,.08),0 10px 24px rgba(0,0,0,.12)}
+#dock .di img{width:100%;height:100%;display:block}
+#dock .di.pad img{width:66%;height:66%}
+#dock .ok{position:absolute;top:18px;width:44px;height:44px;border-radius:22px;background:var(--green);color:#fff;box-shadow:0 0 0 5px #F2F2F7}
+#dock .ok .ico{width:28px;height:28px}
+#dpill{left:390px;top:1388px;width:300px;height:66px;border-radius:33px;font-size:32px;font-weight:700;letter-spacing:-.4px;gap:12px}
+#dpill .ico{width:32px;height:32px;color:var(--green)}
+
+/* ---- dark code card ---- */
+.code{left:90px;width:900px;border-radius:48px;background:#1C1C1E;color:#fff;box-shadow:0 2px 6px rgba(0,0,0,.1),0 24px 60px rgba(0,0,0,.22);overflow:hidden;transform-origin:0 0}
+.code .ch{height:96px;display:flex;align-items:center;gap:18px;padding:0 36px;border-bottom:1px solid rgba(255,255,255,.1);font-size:34px;font-weight:600}
+.code .ch img,.code .ch .ico{width:46px;height:46px}
+.code .ch .fn{margin-left:auto;font-size:30px;color:rgba(235,235,245,.6)}
+.code .ln{font-size:36px;line-height:60px;padding-left:40px;white-space:pre;letter-spacing:-.2px}
+.code .lns{padding:26px 0}
+.k{color:#FF7AB2}.t{color:#7EE787}.s{color:#A5D6FF}.f{color:#D2A8FF}.p{color:rgba(235,235,245,.55)}
+
+/* ---- phone ---- */
+#phone{left:700px;top:480px;width:320px;height:600px;border-radius:64px;border:12px solid #1C1C1E;background:#fff;box-shadow:0 24px 60px rgba(0,0,0,.18);overflow:hidden}
+#phone .chip{position:absolute;left:50%;top:34px;transform:translateX(-50%);height:44px;border-radius:22px;background:#F2F2F7;font-size:24px;font-weight:700;padding:0 18px;white-space:nowrap;color:rgba(60,60,67,.75)}
+#phone .pt{position:absolute;left:73px;top:190px;width:150px;height:150px;border-radius:42px;background:linear-gradient(140deg,#06E3FA,#4FDB5E);color:#fff;box-shadow:0 14px 30px rgba(6,180,160,.35)}
+#phone .pt .ico{width:70px;height:70px}
+#phone .pl{position:absolute;left:0;right:0;top:372px;text-align:center;font-size:32px;font-weight:700;letter-spacing:-.5px}
+#phone .pb{position:absolute;left:40px;right:40px;top:470px;height:14px;border-radius:7px;background:#E9E9EA;overflow:hidden}
+#phone .pb i{display:block;height:100%;width:100%;background:var(--green);transform-origin:0 0;border-radius:7px}
+#arrow1{left:612px;top:740px;width:80px;height:80px;color:rgba(60,60,67,.45)}
+
+/* ---- github counter ---- */
+#gh{left:140px;top:480px;width:800px;height:600px;border-radius:60px}
+#gh .gl{position:absolute;left:325px;top:64px;width:150px;height:150px}
+#gh .gl img{width:100%;height:100%}
+#gh .num{position:absolute;left:0;right:0;top:250px;text-align:center;font-weight:800;letter-spacing:-8px;font-size:220px;line-height:220px}
+#gh .num small{font-size:110px;letter-spacing:-3px;margin-left:18px}
+#gh .lb{position:absolute;left:0;right:0;top:500px;font-size:42px;font-weight:600;gap:14px}
+#gh .lb .ico{width:44px;height:44px;color:#FF9F0A;fill:#FF9F0A}
+
+/* ---- timeline strip ---- */
+#strip{left:90px;top:1010px;width:900px;height:190px;border-radius:44px;padding:0}
+#strip .cells{position:absolute;left:36px;right:36px;top:70px;height:84px;display:flex;gap:8px}
+#strip .cells i{flex:1;border-radius:14px;background:linear-gradient(160deg,#5AA9FF,#0B6CFF)}
+#strip .cells i:nth-child(odd){background:linear-gradient(160deg,#7AB8FF,#2F80FF)}
+#strip .hd{position:absolute;left:36px;top:18px;font-size:30px;font-weight:700;letter-spacing:-.3px}
+#strip .fr{position:absolute;right:36px;top:16px;font-size:30px;font-weight:700;color:var(--blue)}
+#strip .ph{position:absolute;top:56px;width:6px;height:112px;border-radius:3px;background:#FF3B30;left:36px;box-shadow:0 0 0 3px #fff}
+
+/* ---- grouped list ---- */
+.glist{left:140px;width:800px;border-radius:48px;overflow:hidden}
+.glist .r{position:relative;height:150px;display:flex;align-items:center;gap:30px;padding:0 36px;font-size:50px;font-weight:600;letter-spacing:-1px}
+.glist .r+.r{border-top:1px solid rgba(60,60,67,.14)}
+.glist .r .tile{width:88px;height:88px;border-radius:24px}
+.glist .r .ck{margin-left:auto;width:64px;height:64px;border-radius:32px;background:var(--green);color:#fff}
+.glist .r .ck .ico{width:40px;height:40px}
+.glist .r .bar2{position:absolute;left:154px;right:36px;bottom:22px;height:10px;border-radius:5px;background:#E9E9EA;overflow:hidden}
+.glist .r .bar2 i{display:block;height:100%;width:100%;background:var(--orange);transform-origin:0 0}
+
+/* ---- free ---- */
+#free{left:160px;top:520px;width:760px;height:560px;border-radius:60px}
+#free .tile{position:absolute;left:300px;top:60px;width:160px;height:160px;border-radius:44px;background:linear-gradient(145deg,#34C759,#00A86B)}
+#free .tile .ico{width:84px;height:84px}
+#free .big{position:absolute;left:0;right:0;top:250px;text-align:center;font-size:150px;font-weight:800;letter-spacing:-6px;color:#1FA64A;line-height:160px}
+#free .sm{position:absolute;left:0;right:0;top:440px;font-size:40px;font-weight:600;gap:16px}
+#free .sm span{height:64px;border-radius:32px;background:#F2F2F7;padding:0 28px;display:flex;align-items:center}
+
+/* ---- generic AI grid ---- */
+#grid{left:75px;top:440px;width:930px;height:800px}
+#grid .g{position:absolute;width:290px;height:172px;border-radius:30px;background:linear-gradient(135deg,#7B61FF,#A98BFF);color:#fff;padding:24px 26px;box-shadow:0 10px 24px rgba(123,97,255,.25)}
+#grid .g b{display:flex;align-items:center;gap:10px;font-size:30px;font-weight:700;letter-spacing:-.4px}
+#grid .g b .ico{width:30px;height:30px}
+#grid .g u{position:absolute;left:26px;bottom:24px;height:44px;border-radius:22px;background:rgba(255,255,255,.25);padding:0 18px;font-size:22px;font-weight:700;text-decoration:none;display:flex;align-items:center}
+#stamp{left:150px;top:730px;width:780px;height:150px;border-radius:30px;border:8px solid #FF3B30;color:#FF3B30;background:rgba(255,255,255,.92);font-size:76px;font-weight:900;letter-spacing:-1px;transform:rotate(-7deg);box-shadow:0 18px 40px rgba(255,59,48,.18)}
+
+/* ---- tasteful brand card ---- */
+#brand{left:120px;top:470px;width:840px;height:560px;border-radius:52px;background:#F4EFE6;box-shadow:0 1px 2px rgba(0,0,0,.04),0 16px 44px rgba(80,50,20,.14),0 0 0 1px rgba(80,50,20,.08);overflow:hidden;color:#2B211C}
+#brand .lg{position:absolute;left:48px;top:40px;font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:44px;font-weight:700}
+#brand .nv{position:absolute;right:48px;top:52px;font-size:26px;font-weight:600;color:rgba(43,33,28,.6);display:flex;gap:28px}
+#brand .h{position:absolute;left:48px;top:140px;font-family:Georgia,'Times New Roman',serif;font-size:82px;line-height:92px;letter-spacing:-1.5px}
+#brand .h em{color:#B4532A}
+#brand .sw{position:absolute;left:48px;right:48px;top:350px;height:160px;display:flex;gap:24px}
+#brand .sw i{flex:1;border-radius:28px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.9)}
+#brand .sw i .ico{width:60px;height:60px}
+.pills{left:0;width:1080px;gap:20px}
+.pl2{height:76px;border-radius:38px;padding:0 32px;font-size:36px;font-weight:700;letter-spacing:-.5px;display:flex;align-items:center;gap:12px;white-space:nowrap}
+.pl2 .ico{width:36px;height:36px}
+.pl2.bad{background:rgba(255,59,48,.1);color:#E5352B}
+.pl2.good{background:rgba(52,199,89,.14);color:#1C9A44}
+#strike{position:absolute;left:24px;right:24px;top:36px;height:5px;border-radius:3px;background:#E5352B;transform-origin:0 50%}
+
+/* ---- impeccable commands ---- */
+#cmds{left:120px;top:520px;width:840px;height:520px;border-radius:56px}
+#cmds .tt{position:absolute;left:48px;top:44px;font-size:52px;font-weight:800;letter-spacing:-1.5px}
+#cmds .cs{position:absolute;left:48px;right:48px;top:150px;display:flex;flex-wrap:wrap;gap:22px}
+#cmds .c{height:88px;border-radius:26px;background:rgba(255,186,0,.16);color:#9A6A00;font-size:40px;font-weight:700;padding:0 30px;display:flex;align-items:center}
+
+/* ---- audit frame ---- */
+#audit{left:150px;top:470px;width:780px;height:620px;border-radius:52px;overflow:hidden}
+#audit .m1{position:absolute;left:44px;top:44px;width:260px;height:30px;border-radius:15px;background:#E5E5EA}
+#audit .m2{position:absolute;left:44px;top:110px;width:692px;height:180px;border-radius:30px;background:linear-gradient(135deg,#7B61FF,#A98BFF)}
+#audit .m3{position:absolute;top:330px;width:200px;height:200px;border-radius:28px;background:#F2F2F7}
+#audit .hl{position:absolute;border:6px solid #FF9500;border-radius:34px}
+#audit .scan{position:absolute;left:0;right:0;top:0;height:8px;background:linear-gradient(90deg,transparent,#FFBA00,transparent);box-shadow:0 0 30px 10px rgba(255,186,0,.35)}
+#auditChip{left:0;width:1080px;top:1130px}
+#audit .hl.g{border-color:#34C759}
+
+/* ---- ease card ---- */
+#ease{left:120px;top:430px;width:840px;height:420px;border-radius:56px}
+#ease .lb{position:absolute;left:44px;top:34px;font-size:30px;font-weight:600}
+#ease svg{position:absolute;left:44px;top:90px;width:752px;height:290px;overflow:visible}
+#ck{top:890px}
+
+/* ---- install ---- */
+#inst{left:160px;top:850px;width:760px;height:110px;border-radius:36px}
+#inst .t{position:absolute;left:36px;top:18px;font-size:32px;font-weight:700}
+#inst .pc{position:absolute;right:36px;top:18px;font-size:32px;font-weight:700;color:var(--blue)}
+#inst .b{position:absolute;left:36px;right:36px;bottom:24px;height:14px;border-radius:7px;background:#E9E9EA;overflow:hidden}
+#inst .b i{display:block;height:100%;width:100%;background:var(--blue);transform-origin:0 0}
+#done{left:340px;top:850px;width:400px;height:110px;border-radius:55px;background:var(--green);color:#fff;font-size:44px;font-weight:800;gap:14px;box-shadow:0 16px 40px rgba(52,199,89,.35)}
+#done .ico{width:48px;height:48px}
+#cl{left:120px;top:1010px;width:840px;height:170px;border-radius:48px}
+#cl .ti{position:absolute;left:30px;top:25px;width:120px;height:120px;border-radius:32px;background:#D97757}
+#cl .ti img{width:68px;height:68px}
+#cl .tx{position:absolute;left:180px;top:30px;font-size:42px;font-weight:800;letter-spacing:-1px}
+#cl .st{position:absolute;left:180px;top:90px;font-size:32px;font-weight:500}
+#pipe{left:0;width:1080px;top:1230px;gap:16px}
+#pipe .pl2{background:#F2F2F7;color:#000}
+#pipe .ar{width:40px;height:40px;color:rgba(60,60,67,.4)}
+#pbar{left:160px;top:1350px;width:760px;height:16px;border-radius:8px;background:#E9E9EA;overflow:hidden}
+#pbar i{display:block;height:100%;width:100%;background:var(--green);transform-origin:0 0}
+
+/* ---- telegram ---- */
+#tg{left:100px;top:470px;width:880px;height:720px;border-radius:60px}
+#tg .lg{position:absolute;left:44px;top:44px;width:130px;height:130px}
+#tg .nm{position:absolute;left:204px;top:52px;font-size:58px;font-weight:800;letter-spacing:-1.6px}
+#tg .sb{position:absolute;left:204px;top:124px;font-size:36px;font-weight:500}
+#tg .post{position:absolute;left:44px;right:44px;top:220px;height:454px;border-radius:40px;background:#EFF7FD}
+#tg .row{position:absolute;left:30px;right:30px;height:150px;border-radius:30px;background:#fff;display:flex;align-items:center;gap:26px;padding:0 28px;font-size:42px;font-weight:700;letter-spacing:-.8px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+#tg .row .st{display:flex}
+#tg .row .st img,#tg .row .st .e{width:64px;height:64px;border-radius:18px;margin-right:-18px;box-shadow:0 0 0 4px #fff;background:#fff;display:block}
+#tg .row .st .e{background:#111;color:#fff;font-size:24px;font-weight:800;display:flex;align-items:center;justify-content:center}
+#tg .row .db{width:88px;height:88px;border-radius:24px;background:linear-gradient(145deg,#5AC8FA,#007AFF);color:#fff}
+#tg .row .db .ico{width:50px;height:50px}
+#tg .ps{position:absolute;right:30px;bottom:26px;height:64px;border-radius:32px;background:#26A5E4;color:#fff;font-size:32px;font-weight:700;padding:0 26px;gap:10px}
+#tg .ps .ico{width:34px;height:34px}
+
+/* ---- comment ---- */
+#cm{left:100px;top:520px;width:880px;height:640px;border-radius:60px}
+#cm .hd{position:absolute;left:44px;top:40px;font-size:46px;font-weight:800;letter-spacing:-1px;gap:16px}
+#cm .hd .ico{width:48px;height:48px}
+#cm .gl{position:absolute;left:44px;height:30px;border-radius:15px;background:#F2F2F7}
+#cm .bub{position:absolute;left:44px;top:300px;display:flex;align-items:center;gap:22px}
+#cm .bub .av{width:96px;height:96px;border-radius:48px;background:linear-gradient(145deg,#FFB224,#FF2D55,#AF52DE)}
+#cm .bub .tx{height:96px;border-radius:48px;background:#F2F2F7;padding:0 40px;display:flex;align-items:center;font-size:48px;font-weight:800;letter-spacing:.5px}
+#cm .fld{position:absolute;left:44px;right:44px;bottom:44px;height:120px;border-radius:60px;background:#F2F2F7;display:flex;align-items:center;padding:0 40px;font-size:44px;font-weight:600}
+#cm .fld .ph{color:rgba(60,60,67,.4)}
+#cm .caret{display:inline-block;width:4px;height:52px;background:var(--blue);margin-left:4px;border-radius:2px}
+#cm .send{position:absolute;right:58px;bottom:58px;width:92px;height:92px;border-radius:46px;background:var(--blue);color:#fff}
+#cm .send .ico{width:50px;height:50px}
+
+/* ---- final accounts ---- */
+#ig{left:100px;top:480px;width:880px;height:500px;border-radius:60px}
+#ig .lg{position:absolute;left:44px;top:44px;width:150px;height:150px;border-radius:40px;background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285AEB 90%)}
+#ig .lg img{width:92px;height:92px}
+#ig .nm{position:absolute;left:224px;top:60px;font-size:60px;font-weight:800;letter-spacing:-1.6px}
+#ig .sb{position:absolute;left:224px;top:136px;font-size:36px;font-weight:500}
+#ig .btn{position:absolute;left:44px;right:44px;top:250px;height:126px;border-radius:34px;background:#0095F6;color:#fff;font-size:46px;font-weight:800;letter-spacing:-.8px;gap:14px}
+#ig .btn2{background:#EFEFF4;color:#000}
+#ig .btn .ico{width:48px;height:48px}
+#ig .ft{position:absolute;left:0;right:0;top:406px;font-size:32px;font-weight:500}
+#tg2{left:100px;top:1020px;width:880px;height:170px;border-radius:48px}
+#tg2 img{position:absolute;left:30px;top:25px;width:120px;height:120px}
+#tg2 .nm{position:absolute;left:180px;top:30px;font-size:46px;font-weight:800;letter-spacing:-1px}
+#tg2 .sb{position:absolute;left:180px;top:92px;font-size:32px;font-weight:500}
+#tg2 .j{position:absolute;right:30px;top:45px;height:80px;border-radius:40px;background:#26A5E4;color:#fff;font-size:34px;font-weight:700;padding:0 32px}
+#acts{left:0;width:1080px;top:1240px;gap:28px}
+#acts .a{height:120px;border-radius:60px;padding:0 50px;font-size:44px;font-weight:800;gap:16px;letter-spacing:-.6px}
+#acts .a .ico{width:50px;height:50px}
+#like{background:#fff;color:#000}
+#like.on{color:#FF2D55}
+#sub{background:#000;color:#fff}
+</style>
+
+<!-- ======== dock (persistent) ======== -->
+<div id="dpill" class="abs lmat flexc" data-ui><span class="ico" data-i="gift"></span><span>Bepul · <span id="dn" class="tnum">0</span></span></div>
+<div id="dock" class="abs lmat" data-ui>
+  <div class="slot flexc" style="left:40px">1</div><div class="slot flexc" style="left:182px">2</div><div class="slot flexc" style="left:324px">3</div><div class="slot flexc" style="left:466px">4</div><div class="slot flexc" style="left:608px">5</div>
+  <div class="di flexc pad" id="d1" style="left:40px"><img src="icons/hf-favicon.svg"></div>
+  <div class="di flexc" id="d2" style="left:182px"><img src="icons/gh-remotion.png"></div>
+  <div class="di flexc pad" id="d3" style="left:324px"><img src="icons/taste-mark.png"></div>
+  <div class="di flexc" id="d4" style="left:466px;background:#1a1a1a"><img src="icons/imp-icon.svg"></div>
+  <div class="di flexc" id="d5" style="left:608px;background:#111;color:#fff;font-size:44px;font-weight:800;letter-spacing:-1px">EK</div>
+  <div class="ok flexc k1" style="left:120px"><span class="ico" data-i="check"></span></div><div class="ok flexc k1" style="left:262px"><span class="ico" data-i="check"></span></div><div class="ok flexc k1" style="left:404px"><span class="ico" data-i="check"></span></div><div class="ok flexc k1" style="left:546px"><span class="ico" data-i="check"></span></div><div class="ok flexc k1" style="left:688px"><span class="ico" data-i="check"></span></div>
+</div>
+
+<!-- ======== 1. HyperFrames ======== -->
+<div id="h1" class="abs wcard hero" data-ui>
+  <div class="bar"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i><div class="url"><img src="icons/github.svg">github.com/heygen-com/hyperframes</div></div>
+  <div class="head" style="background:linear-gradient(180deg,#E6FBF4,#F4FDFA)"><div class="ic flexc pad"><img src="icons/hf-favicon.svg"></div></div>
+  <div class="nm">HyperFrames</div><div class="sb sec">HeyGen jamoasidan</div>
+</div>
+<div id="code1" class="abs code" data-ui style="top:520px">
+  <div class="ch"><img src="icons/claude-c.svg">Claude Code<span class="fn">index.html</span></div>
+  <div class="lns mono">
+    <div class="ln"><span class="p">&lt;</span><span class="t">section</span> <span class="f">class</span><span class="p">=</span><span class="s">"sahna"</span><span class="p">&gt;</span></div>
+    <div class="ln">  <span class="p">&lt;</span><span class="t">h1</span><span class="p">&gt;</span>Salom!<span class="p">&lt;/</span><span class="t">h1</span><span class="p">&gt;</span></div>
+    <div class="ln">  <span class="p">&lt;</span><span class="t">video</span> <span class="f">src</span><span class="p">=</span><span class="s">"klip.mp4"</span><span class="p">&gt;</span></div>
+    <div class="ln"><span class="p">&lt;/</span><span class="t">section</span><span class="p">&gt;</span></div>
+  </div>
+</div>
+<div id="arrow1" class="abs flexc" data-ui><span class="ico" data-i="arrow-right"></span></div>
+<div id="phone" class="abs" data-ui>
+  <div class="chip flexc">MP4 · 1080p</div>
+  <div class="pt flexc" id="pt"><span class="ico" data-i="play"></span></div>
+  <div class="pl">tayyor video</div>
+  <div class="pb"><i id="pbi"></i></div>
+</div>
+<div id="gh" class="abs wcard" data-ui>
+  <div class="gl"><img src="icons/github.svg"></div>
+  <div class="num tnum"><span id="ghn">0</span><small>ming</small></div>
+  <div class="lb flexc sec"><span class="ico" data-i="star"></span>GitHubʼda yulduz</div>
+</div>
+
+<!-- ======== 2. Remotion ======== -->
+<div id="h2" class="abs wcard hero" data-ui>
+  <div class="bar"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i><div class="url"><img src="icons/github.svg">github.com/remotion-dev/remotion</div></div>
+  <div class="head" style="background:linear-gradient(180deg,#E8F2FF,#F5F9FF)"><div class="ic flexc"><img src="icons/gh-remotion.png"></div></div>
+  <div class="nm">Remotion</div><div class="sb sec">React bilan video yaratish</div>
+</div>
+<div id="code2" class="abs code" data-ui style="top:480px">
+  <div class="ch"><span class="ico" data-i="atom" style="color:#61DAFB"></span>Video.tsx<span class="fn">Remotion</span></div>
+  <div class="lns mono">
+    <div class="ln"><span class="k">const</span> kadr <span class="p">=</span> <span class="f">useCurrentFrame</span><span class="p">();</span></div>
+    <div class="ln"><span class="p">&lt;</span><span class="t">Sequence</span> <span class="f">from</span><span class="p">={</span>30<span class="p">}&gt;</span></div>
+    <div class="ln">  <span class="p">&lt;</span><span class="t">Subtitr</span> <span class="f">matn</span><span class="p">=</span><span class="s">"Salom"</span> <span class="p">/&gt;</span></div>
+    <div class="ln"><span class="p">&lt;/</span><span class="t">Sequence</span><span class="p">&gt;</span></div>
+  </div>
+</div>
+<div id="strip" class="abs wcard" data-ui>
+  <div class="hd">Vaqt chizigʻi</div><div class="fr tnum">kadr <span id="frn">0</span></div>
+  <div class="cells"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="ph" id="ph"></div>
+</div>
+<div id="list6" class="abs wcard glist" data-ui style="top:540px">
+  <div class="r" id="r1"><div class="tile" style="background:linear-gradient(145deg,#5AC8FA,#007AFF)"><span class="ico" data-i="captions"></span></div>Subtitr<div class="ck flexc"><span class="ico" data-i="check"></span></div></div>
+  <div class="r" id="r2"><div class="tile" style="background:linear-gradient(145deg,#BF5AF2,#5E5CE6)"><span class="ico" data-i="sparkles"></span></div>Animatsiya<div class="ck flexc"><span class="ico" data-i="check"></span></div></div>
+  <div class="r" id="r3"><div class="tile" style="background:linear-gradient(145deg,#FFB340,#FF9500)"><span class="ico" data-i="clapperboard"></span></div>Render<div class="ck flexc"><span class="ico" data-i="check"></span></div><div class="bar2"><i id="rb"></i></div></div>
+</div>
+<div id="free" class="abs wcard" data-ui>
+  <div class="tile flexc"><span class="ico" data-i="gift"></span></div>
+  <div class="big" id="freeB">Bepul</div>
+  <div class="sm flexc"><span>Open source</span><span class="tnum">0 soʻm</span></div>
+</div>
+
+<!-- ======== 3. Taste Skill ======== -->
+<div id="h3" class="abs wcard hero" data-ui>
+  <div class="bar"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i><div class="url"><img src="icons/github.svg">github.com/Leonxlnx/taste-skill</div></div>
+  <div class="head" style="background:linear-gradient(180deg,#F6EFE6,#FBF8F3)"><div class="ic flexc pad"><img src="icons/taste-mark.png"></div></div>
+  <div class="nm">Taste Skill</div><div class="sb sec">Claudeʼga yaxshi did beradi</div>
+</div>
+<div id="grid" class="abs" data-ui>
+  <!-- 12 bir xil "AI" kartalar -->
+  <div class="g" style="left:0;top:0"><b><span class="ico" data-i="sparkles"></span>AI bilan ishlaydi</b><u>Boshlash</u></div>
+  <div class="g" style="left:320px;top:0"><b><span class="ico" data-i="sparkles"></span>AI bilan ishlaydi</b><u>Boshlash</u></div>
+  <div class="g" style="left:640px;top:0"><b><span class="ico" data-i="sparkles"></span>AI bilan ishlaydi</b><u>Boshlash</u></div>
+  <div class="g" style="left:0;top:200px"><b><span class="ico" data-i="sparkles"></span>AI bilan ishlaydi</b><u>Boshlash</u></div>
+  <div class="g" style="left:320px;top:200px"><b><span class="ico" data-i="sparkles"></span>AI bilan ishlaydi</b><u>Boshlash</u></div>
+  <div class="g" style="left:640px;top:200px"><b><span class="ico" data-i="sparkles"></span>AI bilan ishlaydi</b><u>Boshlash</u></div>
+  <div class="g" style="left:0;top:400px"><b><span class="ico" data-i="sparkles"></span>AI bilan ishlaydi</b><u>Boshlash</u></div>
+  <div class="g" style="left:320px;top:400px"><b><span class="ico" data-i="sparkles"></span>AI bilan ishlaydi</b><u>Boshlash</u></div>
+  <div class="g" style="left:640px;top:400px"><b><span class="ico" data-i="sparkles"></span>AI bilan ishlaydi</b><u>Boshlash</u></div>
+  <div class="g" style="left:0;top:600px"><b><span class="ico" data-i="sparkles"></span>AI bilan ishlaydi</b><u>Boshlash</u></div>
+  <div class="g" style="left:320px;top:600px"><b><span class="ico" data-i="sparkles"></span>AI bilan ishlaydi</b><u>Boshlash</u></div>
+  <div class="g" style="left:640px;top:600px"><b><span class="ico" data-i="sparkles"></span>AI bilan ishlaydi</b><u>Boshlash</u></div>
+</div>
+<div id="stamp" class="abs flexc" data-ui>HAMMASI BIR XIL</div>
+<div id="brand" class="abs" data-ui>
+  <div class="lg">Nur.</div><div class="nv"><span>Menyu</span><span>Biz haqimizda</span><span>Aloqa</span></div>
+  <div class="h">Har tong —<br><em>yangi taʼm</em></div>
+  <div class="sw"><i style="background:#2F4A3A"><span class="ico" data-i="leaf"></span></i><i style="background:#C8785A"><span class="ico" data-i="coffee"></span></i><i style="background:#2B211C"><span class="ico" data-i="cookie"></span></i></div>
+</div>
+<div id="pills3" class="abs pills flexc" data-ui style="top:1020px">
+  <div class="pl2 bad" style="position:relative"><span class="ico" data-i="copy"></span>shablon dizayn<i id="strike"></i></div>
+  <div class="pl2 good" id="good3"><span class="ico" data-i="check"></span>oʻziga xos dizayn</div>
+</div>
+
+<!-- ======== 4. Impeccable ======== -->
+<div id="h4" class="abs wcard hero" data-ui>
+  <div class="bar"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i><div class="url"><img src="icons/github.svg">github.com/pbakaus/impeccable</div></div>
+  <div class="head" style="background:linear-gradient(180deg,#FFF5D6,#FFFBEF)"><div class="ic flexc" style="background:#1a1a1a"><img src="icons/imp-icon.svg"></div></div>
+  <div class="nm">impeccable</div><div class="sb sec">AI dizaynini sayqallaydi</div>
+</div>
+<div id="cmds" class="abs wcard" data-ui>
+  <div class="tt">Dizayn buyruqlari</div>
+  <div class="cs mono">
+    <div class="c">/audit</div><div class="c">/critique</div><div class="c">/polish</div><div class="c">/bolder</div>
+    <div class="c">/quieter</div><div class="c">/distill</div><div class="c">/animate</div><div class="c">/colorize</div>
+  </div>
+</div>
+<div id="audit" class="abs wcard" data-ui>
+  <div class="m1"></div><div class="m2"></div>
+  <div class="m3" style="left:44px"></div><div class="m3" id="m3b" style="left:296px;top:362px;transform:rotate(4deg)"></div><div class="m3" style="left:536px"></div>
+  <div class="hl" id="hlA" style="left:276px;top:342px;width:240px;height:240px"></div>
+  <div class="hl" id="hlB" style="left:28px;top:94px;width:724px;height:212px"></div>  <div class="scan" id="scan"></div>
+</div>
+<div id="auditChip" class="abs pills flexc" data-ui>
+  <div class="pl2 mono" style="background:rgba(255,186,0,.16);color:#9A6A00">/audit</div>
+  <div style="position:relative"><div class="pl2" id="ac2" style="background:rgba(255,149,0,.14);color:#C46A00"><span class="ico" data-i="triangle-alert"></span>2 ta muammo</div>
+  <div class="pl2 good" id="ac3" style="position:absolute;left:0;top:0"><span class="ico" data-i="check"></span>Tuzatildi</div></div>
+</div>
+
+<!-- ======== 5. Emil Kowalski ======== -->
+<div id="h5" class="abs wcard hero" data-ui>
+  <div class="bar"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i><div class="url"><img src="icons/github.svg">github.com/emilkowalski/skills</div></div>
+  <div class="head" style="background:linear-gradient(180deg,#E9F7EF,#F5FBF7)"><div class="ic flexc" style="background:#111;color:#fff;font-size:92px;font-weight:800;letter-spacing:-3px">EK</div></div>
+  <div class="nm" id="h5n">Emil Kowalski</div><div class="sb sec" id="h5s">Dizayn va animatsiya skillari</div>
+</div>
+<div id="ease" class="abs wcard" data-ui>
+  <div class="lb sec mono">spring · 0,5 s</div>
+  <svg viewBox="0 0 752 290"><path d="M0 290 L752 290" stroke="rgba(60,60,67,.12)" stroke-width="3"/><path id="curve" d="" fill="none" stroke="#1FA64A" stroke-width="10" stroke-linecap="round"/><circle id="dot" r="22" fill="#1FA64A" stroke="#fff" stroke-width="7"/></svg>
+</div>
+<div id="ck" class="abs wcard glist" data-ui>
+  <div class="r" id="e1"><div class="tile" style="background:linear-gradient(145deg,#5AC8FA,#007AFF)"><span class="ico" data-i="waves"></span></div>Silliqlik<div class="ck flexc"><span class="ico" data-i="check"></span></div></div>
+  <div class="r" id="e2"><div class="tile" style="background:linear-gradient(145deg,#FFB340,#FF9500)"><span class="ico" data-i="zap"></span></div>Tezlik<div class="ck flexc"><span class="ico" data-i="check"></span></div></div>
+  <div class="r" id="e3"><div class="tile" style="background:linear-gradient(145deg,#BF5AF2,#5E5CE6)"><span class="ico" data-i="sparkles"></span></div>Chiroyli animatsiya<div class="ck flexc"><span class="ico" data-i="check"></span></div></div>
+</div>
+
+<!-- ======== hammasi birga ======== -->
+<div id="inst" class="abs wcard" data-ui><div class="t">Oʻrnatilmoqda…</div><div class="pc tnum"><span id="ipc">0</span></div><div class="b"><i id="ib"></i></div></div>
+<div id="done" class="abs flexc" data-ui><span class="ico" data-i="check"></span>Oʻrnatildi</div>
+<div id="cl" class="abs wcard" data-ui><div class="ti flexc"><img src="icons/claude-w.svg"></div><div class="tx">Claude</div><div class="st sec">videoni yigʻmoqda…</div></div>
+<div id="pipe" class="abs flexc" data-ui>
+  <div class="pl2" id="p1"><span class="ico" data-i="image"></span>1-kadr</div><span class="ico ar" data-i="chevron-right" id="pa1"></span>
+  <div class="pl2" id="p2"><span class="ico" data-i="sparkles"></span>Animatsiya</div><span class="ico ar" data-i="chevron-right" id="pa2"></span>
+  <div class="pl2" id="p3"><span class="ico" data-i="captions"></span>Subtitr</div>
+</div>
+<div id="pbar" class="abs" data-ui><i id="pbi2"></i></div>
+
+<!-- ======== Telegram ======== -->
+<div id="tg" class="abs wcard" data-ui>
+  <img class="lg" src="icons/telegram-c.svg">
+  <div class="nm">@XeronzaAI</div><div class="sb sec">Telegram kanal</div>
+  <div class="post">
+    <div class="row" id="tr1" style="top:30px"><div class="st"><img src="icons/hf-favicon.svg" style="padding:8px"><img src="icons/gh-remotion.png"><img src="icons/taste-mark.png" style="padding:8px"><img src="icons/imp-icon.svg"><div class="e">EK</div></div><span style="margin-left:22px">5 ta skill</span></div>
+    <div class="row" id="tr2" style="top:200px"><div class="db flexc"><span class="ico" data-i="database"></span></div>Kerakli detallar bazasi</div>
+    <div class="ps flexc" id="tps"><span class="ico" data-i="check-check"></span>Joylandi</div>
+  </div>
+</div>
+
+<!-- ======== izoh ======== -->
+<div id="cm" class="abs wcard" data-ui>
+  <div class="hd flexc"><span class="ico" data-i="message-circle"></span>Izohlar</div>
+  <div class="gl" style="top:150px;width:520px"></div><div class="gl" style="top:200px;width:380px"></div>
+  <div class="bub" id="bub"><div class="av"></div><div class="tx">VIDEO</div></div>
+  <div class="fld"><span class="ph" id="cph">Izoh qoldiring…</span><span id="ctx"></span><span class="caret" id="ccar"></span></div>
+  <div class="send flexc" id="csend"><span class="ico" data-i="arrow-up"></span></div>
+</div>
+
+<!-- ======== yakun ======== -->
+<div id="ig" class="abs wcard" data-ui>
+  <div class="lg flexc"><img src="icons/ig-w.svg"></div>
+  <div class="nm">@xeronza.ai</div><div class="sb sec">AI · video · skillar</div>
+  <div class="btn flexc" id="igb"><span class="ico" data-i="user-plus"></span>Obuna boʻlish</div>
+  <div class="btn btn2 flexc" id="igb2"><span class="ico" data-i="check"></span>Obuna boʻldingiz</div>
+  <div class="ft flexc sec">Har kuni foydali AI kontent</div>
+</div>
+<div id="tg2" class="abs wcard" data-ui><img src="icons/telegram-c.svg"><div class="nm">@XeronzaAI</div><div class="sb sec">Telegram kanal</div><div class="j flexc">Qoʻshilish</div></div>
+<div id="acts" class="abs flexc" data-ui>
+  <div class="a wcard flexc" id="like"><span class="ico" data-i="heart" id="hrt"></span>Layk</div>
+  <div class="a flexc" id="sub"><span class="ico" data-i="bell"></span>Obuna</div>
+</div>
+
+<script>
+/* ---------- so'z vaqtlari: at('soʻz', keyin) ---------- */
+const nz = s => s.normalize('NFC').toLowerCase().replace(/&\w+;/g, '').replace(/[^\p{L}\p{N}]/gu, '').replace(/[ʻʼ]/g, '');
+const WL = REEL.PHRASES.flatMap(p => p.words.map(w => ({ w: nz(w.w), t: w.start })));
+const at = (word, after = 0) => { const k = nz(word); const f = WL.find(x => x.t >= after - 0.01 && x.w.startsWith(k)); if (!f) { console.error('WORD NOT FOUND', word, after); return after; } return f.t; };
+const S = sel => gsap.utils.toArray(sel);
+const inUp = (el, t, o = {}) => tl.fromTo(el, { opacity: o.o ?? 0, y: o.y ?? 70, scale: o.s ?? 0.95 }, { opacity: 1, y: 0, scale: 1, ...SMOOTH }, t);
+const out = (el, t, y = -50) => tl.to(el, { opacity: 0, y, scale: 0.96, ...EXIT }, t);
+const pop = (el, t) => { tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.12 }, t); tl.fromTo(el, { scale: 0.4 }, { scale: 1, ...SNAPPY }, t); };
+const scaleX = (el, t, d, ease = 'power2.out') => tl.fromTo(el, { scaleX: 0 }, { scaleX: 1, duration: d, ease }, t);
+
+// hamma narsa ko'rinmasdan boshlanadi
+gsap.set(['#h1','#code1','#arrow1','#phone','#gh','#h2','#code2','#strip','#list6','#free','#h3','#grid','#stamp','#brand','#pills3','#h4','#cmds','#audit','#auditChip','#h5','#ease','#ck','#inst','#done','#cl','#pipe','#pbar','#tg','#cm','#ig','#tg2','#acts','#igb2','.di','#dock .ok'], { opacity: 0 });
+
+/* ---------- dock: har ilova nomida uyasiga tushadi ---------- */
+tl.fromTo('#dock', { opacity: 0.5, y: 50 }, { opacity: 1, y: 0, ...SMOOTH }, 0);
+tl.fromTo('#dpill', { opacity: 0.3, y: 30 }, { opacity: 1, y: 0, ...SMOOTH }, 0);
+const slot = (i, t) => { pop('#d' + i, t); counter($('dn'), i - 1, i, t, 0.01, 'none', '/5'); };
+counter($('dn'), 0, 0, 0, 0.01, 'none', '/5');
+
+/* ---------- hero kartasi ---------- */
+function hero(id, tIn, tName, slotN) {
+  const h = $(id), first = tIn === 0;   // 1-kadr allaqachon harakatda
+  inUp(h, tIn, first ? { o: 0.55, y: 50 } : {});
+  tl.fromTo(`#${id} .ic`, { scale: first ? 0.75 : 0.6, opacity: first ? 0.6 : 0 }, { scale: 1, opacity: 1, ...SNAPPY }, first ? 0 : tIn + 0.08);
+  blurIn(`#${id} .nm`, tName - 0.05);
+  blurIn(`#${id} .sb`, tName + 0.12);
+  slot(slotN, tName + 0.1);
+}
+
+/* ===== 1. HyperFrames ===== */
+const t1 = 0;
+hero('h1', t1, at('hyperframes'), 1);
+const tClaude = at('claude');
+out('#h1', tClaude - 0.2);
+inUp('#code1', tClaude);
+const tYoz = at('yozadi');
+S('#code1 .ln').forEach((ln, i) => tl.fromTo(ln, { opacity: 0, x: -18 }, { opacity: 1, x: 0, ...SMOOTH }, tClaude + 0.15 + i * ((tYoz + 0.2 - tClaude) / 4)));
+// natijada tayyor video chiqadi -> kod chapga kichrayadi, telefon o'ngdan
+const tNat = at('natijada');
+tl.to('#code1', { scale: 0.58, x: -30, y: 90, ...MORPH }, tNat);
+tl.fromTo('#arrow1', { opacity: 0, x: -20 }, { opacity: 1, x: 0, ...SMOOTH }, tNat + 0.2);
+tl.fromTo('#phone', { opacity: 0, x: 120 }, { opacity: 1, x: 0, ...SMOOTH }, tNat + 0.12);
+const tChiq = at('chiqadi');
+scaleX('#pbi', tNat + 0.3, tChiq + 0.15 - (tNat + 0.3));
+press($('pt'), tChiq + 0.05);
+// GitHub'da 62 ming yulduz
+const tGh = at('github');
+out(['#code1', '#arrow1', '#phone'], tGh - 0.22);
+inUp('#gh', tGh);
+tl.fromTo('#gh .gl', { scale: 0.6 }, { scale: 1, ...SNAPPY }, tGh + 0.05);
+const t62 = at('62');
+counter($('ghn'), 0, 62, t62 - 0.1, at('yulduz') + 0.25 - t62, 'power2.out', '');
+
+/* ===== 2. Remotion ===== */
+const t2 = at('ikkinchisi');
+out('#gh', t2 - 0.22);
+hero('h2', t2, at('remotion'), 2);
+const tU = at('u', t2 + 0.3);
+out('#h2', tU - 0.2);
+inUp('#code2', tU);
+S('#code2 .ln').forEach((ln, i) => tl.fromTo(ln, { opacity: 0, x: -18 }, { opacity: 1, x: 0, ...SMOOTH }, tU + 0.15 + i * 0.22));
+const tKod = at('kod', tU);
+inUp('#strip', tKod - 0.1, { y: 40 });
+const tSub = at('subtitr', tKod);
+tl.fromTo('#ph', { x: 0 }, { x: 822, duration: tSub - tKod, ease: 'none' }, tKod);
+counter($('frn'), 0, 120, tKod, tSub - tKod, 'none', '');
+// Subtitr, animatsiya va render, hammasini qila oladi
+out(['#code2', '#strip'], tSub - 0.22);
+inUp('#list6', tSub - 0.02, { y: 50 });
+gsap.set(['#r1', '#r2', '#r3'], { opacity: 0 });
+gsap.set('#list6 .ck', { opacity: 0 });
+const tAn = at('animatsiya', tSub), tRen = at('render', tSub), tHam = at('hammasini', tSub), tOla = at('oladi', tSub);
+[[ '#r1', tSub ], [ '#r2', tAn ], [ '#r3', tRen ]].forEach(([r, t]) => tl.fromTo(r, { opacity: 0, x: -30 }, { opacity: 1, x: 0, ...SMOOTH }, t - 0.04));
+scaleX('#rb', tRen + 0.1, tOla - tRen);
+S('#list6 .ck').forEach((c, i) => pop(c, tHam + i * 0.17));
+// Va bu mutlaqo tekin
+const tVa = at('va', tOla);
+out('#list6', tVa - 0.2);
+inUp('#free', tVa);
+tl.fromTo('#free .tile', { scale: 0.5 }, { scale: 1, ...SNAPPY }, tVa + 0.05);
+const tTek = at('tekin', tVa);
+gsap.set('#freeB', { opacity: 0 });
+tl.fromTo('#freeB', { opacity: 0 }, { opacity: 1, duration: 0.12 }, tTek - 0.05);
+tl.fromTo('#freeB', { scale: 0.7 }, { scale: 1, ...SNAPPY }, tTek - 0.05);
+gsap.set('#free .sm', { opacity: 0 });
+tl.to('#free .sm', { opacity: 1, duration: 0.2 }, tTek + 0.2);
+
+/* ===== 3. Taste Skill ===== */
+const t3 = at('uchinchisi');
+out('#free', t3 - 0.22);
+hero('h3', t3, at('taste'), 3);
+const tHmm = at('hammasi', t3 + 0.3);
+out('#h3', tHmm - 0.22);
+tl.set('#grid', { opacity: 1 }, tHmm - 0.05);
+S('#grid .g').forEach((g, i) => tl.fromTo(g, { opacity: 0, y: 40, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, ...SMOOTH }, tHmm - 0.05 + i * 0.07));
+const tXil = at('xil', tHmm);
+tl.fromTo('#stamp', { opacity: 0 }, { opacity: 1, duration: 0.1 }, tXil);
+tl.fromTo('#stamp', { scale: 1.5 }, { scale: 1, ...SNAPPY }, tXil);
+const tIst = at('istaysizmi', tHmm);
+tl.to('#grid', { opacity: 0.35, duration: 0.3, ease: 'power1.out' }, tIst);
+press($('stamp'), tIst + 0.1);
+// Bu skill bilan Claude shablon dizaynlardan qutuladi
+const tBu3 = at('bu', tIst);
+tl.to('#grid', { opacity: 0, scale: 0.9, ...EXIT }, tBu3 - 0.2);
+out('#stamp', tBu3 - 0.2, 0);
+inUp('#brand', tBu3);
+blurIn('#brand .h', tBu3 + 0.2);
+S('#brand .sw i').forEach((s, i) => tl.fromTo(s, { opacity: 0, y: 30 }, { opacity: 1, y: 0, ...SMOOTH }, tBu3 + 0.35 + i * 0.08));
+const tShab = at('shablon', tBu3), tQut = at('qutuladi', tBu3);
+tl.fromTo('#pills3', { opacity: 0, y: 30 }, { opacity: 1, y: 0, ...SMOOTH }, tShab - 0.05);
+gsap.set('#good3', { opacity: 0 });
+scaleX('#strike', tQut - 0.05, 0.25);
+pop('#good3', tQut + 0.05);
+
+/* ===== 4. Impeccable ===== */
+const t4 = at('toʻrtinchisi');
+out(['#brand', '#pills3'], t4 - 0.22);
+hero('h4', t4, at('impeccable'), 4);
+const tDiz = at('dizayn', t4 + 0.3);
+out('#h4', tDiz - 0.22);
+inUp('#cmds', tDiz);
+const tBer = at('beradi', tDiz);
+S('#cmds .c').forEach((c, i) => tl.fromTo(c, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, ...SNAPPY }, tDiz + 0.15 + i * ((tBer - tDiz) / 8)));
+// Kadrini tekshiradi
+const tKad = at('kadrini', tDiz);
+out('#cmds', tKad - 0.22);
+inUp('#audit', tKad);
+tl.fromTo('#auditChip', { opacity: 0, y: 30 }, { opacity: 1, y: 0, ...SMOOTH }, tKad + 0.1);
+gsap.set(['#hlA', '#hlB', '#ac2', '#ac3'], { opacity: 0 });
+tl.fromTo('#scan', { y: 0 }, { y: 612, duration: 0.95, ease: 'power1.inOut' }, tKad + 0.05);
+tl.to('#scan', { opacity: 0, duration: 0.15 }, tKad + 1.0);
+// qiyshiq joylarni topadi
+const tQiy = at('qiyshiq', tKad), tTop = at('topadi', tKad), tTog = at('toʻgʻirlaydi', tKad);
+pop('#hlA', tQiy); pop('#hlB', tTop); pop('#ac2', tTop + 0.1);
+// va uni to'g'irlaydi: qiyshiq quti joyiga tushadi, ramkalar yashilga
+tl.to('#m3b', { rotation: 0, x: -6, y: -32, ...SMOOTH }, tTog - 0.05);
+tl.to('#hlA', { x: -6, y: -32, ...SMOOTH }, tTog - 0.05);
+tl.to(['#hlA', '#hlB'], { borderColor: '#34C759', duration: 0.2 }, tTog);
+tl.to('#ac2', { opacity: 0, duration: 0.1 }, tTog);
+pop('#ac3', tTog + 0.05);
+
+/* ===== 5. Emil Kowalski ===== */
+const t5 = at('beshinchisi');
+out(['#audit', '#auditChip'], t5 - 0.22);
+const tEmil = at('emil', t5);
+hero('h5', t5, tEmil, 5);
+// Bu skillar Claude'ga animatsiyani o'rgatadi
+const tBu5 = at('bu', tEmil);
+out('#h5', tBu5 - 0.22);
+inUp('#ease', tBu5);
+// prujina egri chizig'i (damping 0.62 -> ozgina sakraydi)
+(function () {
+  const f = spring(0.5, 0.62), W = 752, H = 290; let d = '';
+  for (let i = 0; i <= 120; i++) { const x = i / 120, y = f(x); d += (i ? ' L' : 'M') + (x * W).toFixed(1) + ' ' + (H - y * (H - 40)).toFixed(1); }
+  $('curve').setAttribute('d', d);
+  const len = $('curve').getTotalLength();
+  gsap.set('#curve', { strokeDasharray: len, strokeDashoffset: len });
+  const tAnim = at('animatsiyani', tBu5);
+  const o = { p: 0 };
+  const place = () => { const pt = $('curve').getPointAtLength(o.p * len); $('dot').setAttribute('cx', pt.x); $('dot').setAttribute('cy', pt.y); };
+  place();
+  tl.to('#curve', { strokeDashoffset: 0, duration: 1.1, ease: 'power1.inOut' }, tAnim - 0.2);
+  tl.to(o, { p: 1, duration: 1.1, ease: 'power1.inOut', onUpdate: place }, tAnim - 0.2);
+})();
+const tSil = at('silliqlik', tBu5);
+tl.fromTo('#ck', { opacity: 0, y: 40 }, { opacity: 1, y: 0, ...SMOOTH }, tSil - 0.1);
+gsap.set(['#e1', '#e2', '#e3'], { opacity: 0 });
+gsap.set('#ck .ck', { opacity: 0 });
+const tTez = at('tezlik', tSil), tChi = at('chiroyli', tSil);
+[['#e1', tSil], ['#e2', tTez], ['#e3', tChi]].forEach(([r, t], i) => {
+  tl.fromTo(r, { opacity: 0, x: -30 }, { opacity: 1, x: 0, ...SMOOTH }, t - 0.06);
+  pop(S('#ck .ck')[i], t + 0.3);
+});
+
+/* ===== Beshalasini ham o'rnatsangiz ===== */
+const tBes = at('beshalasini');
+out(['#ease', '#ck'], tBes - 0.22);
+tl.to('#dpill', { opacity: 0, y: 20, ...EXIT }, tBes - 0.2);
+tl.to('#dock', { y: -850, scale: 1.12, ...MORPH }, tBes);
+const tOrn = at('oʻrnatsangiz', tBes);
+inUp('#inst', tBes + 0.15, { y: 40 });
+const tFull = tOrn + 0.2;
+scaleX('#ib', tBes + 0.3, tFull - (tBes + 0.3), 'power1.inOut');
+counter($('ipc'), 0, 100, tBes + 0.3, tFull - (tBes + 0.3), 'power1.inOut', '%');
+S('#dock .ok').forEach((k, i) => pop(k, tBes + 0.45 + i * ((tFull - tBes - 0.45) / 5)));
+const tDone = tFull + 0.05;
+tl.to('#inst', { opacity: 0, scale: 0.92, duration: 0.12, ease: 'power2.in' }, tDone - 0.06);
+tl.fromTo('#done', { opacity: 0 }, { opacity: 1, duration: 0.1 }, tDone);
+tl.fromTo('#done', { scale: 0.5 }, { scale: 1, ...BOUNCY }, tDone);          // reelning bitta asosiy lahzasi
+// Claude videoni birinchi kadrdan boshlab subtitrgacha hammasini qiladi
+const tCl = at('claude', tBes + 0.5);
+inUp('#cl', tCl - 0.05, { y: 40 });
+const tBir = at('birinchi', tCl), tBosh = at('boshlab', tCl), tSt = at('subtitrgacha', tCl), tQil = at('qiladi', tSt);
+tl.set('#pipe', { opacity: 1 }, tBir - 0.1);
+gsap.set(['#p1', '#p2', '#p3', '#pa1', '#pa2'], { opacity: 0 });
+[['#p1', tBir], ['#pa1', tBosh - 0.1], ['#p2', tBosh], ['#pa2', tSt - 0.1], ['#p3', tSt]].forEach(([e, t]) => tl.fromTo(e, { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, ...SNAPPY }, t));
+tl.fromTo('#pbar', { opacity: 0 }, { opacity: 1, duration: 0.2 }, tBir);
+scaleX('#pbi2', tBir, tQil + 0.2 - tBir, 'power1.inOut');
+tl.to('#p3', { backgroundColor: 'rgba(52,199,89,.16)', color: '#1C9A44', duration: 0.2 }, tQil);
+
+/* ===== Telegram ===== */
+const tSk = at('skillar', tQil);
+out(['#cl', '#pipe', '#pbar', '#done'], tSk - 0.22);
+tl.to('#dock', { opacity: 0, scale: 1.04, ...EXIT }, tSk - 0.22);
+inUp('#tg', tSk);
+tl.fromTo('#tg .lg', { scale: 0.5 }, { scale: 1, ...SNAPPY }, tSk + 0.05);
+gsap.set(['#tr1', '#tr2', '#tps'], { opacity: 0 });
+tl.fromTo('#tr1', { opacity: 0, y: 30 }, { opacity: 1, y: 0, ...SMOOTH }, tSk + 0.25);
+tl.fromTo('#tr2', { opacity: 0, y: 30 }, { opacity: 1, y: 0, ...SMOOTH }, at('detallar', tSk) - 0.1);
+pop('#tps', at('joyladim', tSk));
+
+/* ===== Izohlarda VIDEO ===== */
+const tOl = at('olish', tSk);
+out('#tg', tOl - 0.22);
+inUp('#cm', tOl);
+gsap.set(['#bub', '#csend'], { opacity: 0 });
+const tVid = at('video', tOl), tQol = at('qoldiring', tOl);
+typeInto('ctx', 'cph', 'ccar', 'VIDEO', tVid, tQol + 0.15, 9);
+pop('#csend', tVid + 0.4);
+press($('csend'), tQol);
+tl.fromTo('#bub', { opacity: 0, y: 60 }, { opacity: 1, y: 0, ...SMOOTH }, tQol + 0.15);
+
+/* ===== Yakun: obuna ===== */
+const tKop = at('koʻproq', tQol);
+out('#cm', tKop - 0.22);
+inUp('#ig', tKop);
+tl.fromTo('#ig .lg', { scale: 0.5 }, { scale: 1, ...SNAPPY }, tKop + 0.05);
+inUp('#tg2', tKop + 0.25, { y: 50 });
+tl.fromTo('#acts', { opacity: 0, y: 40 }, { opacity: 1, y: 0, ...SMOOTH }, tKop + 0.45);
+const tOb = at('obuna', tKop);
+press($('igb'), tOb);
+tl.to('#igb', { opacity: 0, duration: 0.12 }, tOb + 0.12);
+tl.fromTo('#igb2', { opacity: 0 }, { opacity: 1, duration: 0.15 }, tOb + 0.12);
+press($('sub'), tOb + 0.1);
+const tUnu = at('unutmang', tOb);
+press($('like'), tUnu);
+tl.to('#like', { color: '#FF2D55', duration: 0.1 }, tUnu + 0.05);
+tl.fromTo('#hrt', { scale: 1 }, { scale: 1.25, duration: 0.12, yoyo: true, repeat: 1 }, tUnu + 0.05);
+gsap.set('#hrt svg', { fill: 'none' });
+tl.to('#hrt svg', { fill: '#FF2D55', duration: 0.1 }, tUnu + 0.05);
+</script>

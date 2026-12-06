@@ -1,0 +1,27 @@
+Birinchisi Graphify.
+U butun chatning
+grafikasini yaratib boradi
+va natijada Claude
+har safar xabar
+yuborganingizda
+hammasini boshdan qayta
+oʻqib chiqishiga
+hojat boʻlmaydi.
+Testlarda 70% gacha
+token asragan.
+Ikkinchisi CodeBurn.
+U tokenlaringizning
+qanchasi qayerga
+ketganini
+koʻrsatib beradi.
+Natijaga qarab siz
+chatlaringiz tokenlarini
+nazorat qila olasiz.
+Va oxirgisi Ponytail.
+U Claude Codeʼning
+javoblarini, yaʼni
+outputini yaxshilaydi.
+Aniqligini umuman
+yoʻqotmagan holda
+token sarfini
+50% gacha kamaytiradi.

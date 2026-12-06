@@ -1,0 +1,177 @@
+<!-- test.mp4: "Claude allaqachon videolaringizni montaj qilishni boshlagan!..." 20,0 s, B -> A -> C -> D -> B -->
+<style>
+.group .row .lbl{font-size:45px}
+.capsLbl{font-size:36px;font-weight:600;color:rgba(255,255,255,.88);letter-spacing:-.3px;text-shadow:0 2px 10px rgba(0,0,0,.55)}
+</style>
+
+  <!-- morph shell: notification (B) -> widget (A) -->
+  <div id="m1" class="abs morph-shell" data-ui>
+    <div id="notif" class="layer kit-notification">
+      <div class="tile accentTile"><span class="ico" data-i="clapperboard"></span></div>
+      <div style="flex:1;min-width:0">
+        <div class="ttl">Claude</div>
+        <div class="desc">Videongiz montaj qilinmoqda&hellip;</div>
+      </div>
+      <div class="time">hozir</div>
+    </div>
+    <div id="wid" class="layer io-widget">
+      <div class="hdr"><div class="tile accentTile"><span class="ico" data-i="wand-sparkles"></span></div>Claude &middot; Video montaj</div>
+      <div class="io" id="ioIn" style="top:150px">
+        <div class="tile" style="background:#8E8E93"><span class="ico" data-i="film"></span></div>
+        <div><div class="tag">KIRISH</div><div class="name">Xom video</div><div class="meta tnum">test.mp4 &middot; 40,1 MB</div></div>
+      </div>
+      <div id="ioArrow" class="io-arrow"><span class="ico" data-i="arrow-down"></span></div>
+      <div class="io" id="ioOut" style="top:360px">
+        <div class="tile accentTile"><span class="ico" data-i="play"></span></div>
+        <div><div class="tag">CHIQISH</div><div class="name">Joylashga tayyor reel</div><div class="meta tnum">20,0 s &middot; 1080&times;1920</div></div>
+        <div class="badge" id="ioBadge"><span class="ico" data-i="check"></span>Tayyor</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- C: montaj ilovalarisiz, bittagina skill -->
+  <div id="oldHead" class="abs ghead" data-ui style="left:48px;top:1262px">Eski usul</div>
+  <div id="old" class="group" data-ui style="left:48px;top:1310px;width:984px;height:130px">
+    <div class="row" id="r1" style="top:0">
+      <div class="tile" style="background:#FF3B30"><span class="ico" data-i="clapperboard"></span></div>
+      <div class="lbl">Montaj ilovalari<div class="strike" id="s1"></div></div>
+      <div class="acc" id="x1"><span class="ico" data-i="x"></span></div>
+    </div>
+  </div>
+  <div id="newHead" class="abs ghead" data-ui style="left:48px;top:1474px">Hozir</div>
+  <div id="g2" class="group" data-ui style="left:48px;top:1522px;width:984px;height:130px">
+    <div class="row" style="top:0">
+      <div class="tile accentTile"><span class="ico" data-i="sparkles"></span></div>
+      <div class="lbl">Bittagina skill</div>
+      <div class="toggle" id="tg"><div class="on"></div><div class="knob"></div></div>
+    </div>
+  </div>
+
+  <!-- D: 3 qadam -->
+  <div id="sheet" class="abs kit-sheet" data-ui>
+    <div class="grab"></div>
+    <div id="sheetTitle" class="sheet-title">3 qadam</div>
+    <div id="sheetSub" class="sheet-sub">Claude bilan reel montaji</div>
+    <div class="step" id="st1" style="top:230px">
+      <div class="num">1<div class="dn"><span class="ico" data-i="check"></span></div></div>
+      <div class="st">Skillni oʻrnating</div><div class="ss">iOS uslubidagi montaj skilli</div>
+      <div class="getBtn" id="get">Olish</div>
+      <div class="ring" id="ring"><svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="36" fill="none" stroke="#E9E9EA" stroke-width="8"/><circle id="ringArc" cx="42" cy="42" r="36" fill="none" stroke="#007AFF" stroke-width="8" stroke-linecap="round" stroke-dasharray="226.2" stroke-dashoffset="226.2"/></svg></div>
+    </div>
+    <div class="step" id="st2" style="top:480px">
+      <div class="line"></div>
+      <div class="num">2<div class="dn"><span class="ico" data-i="check"></span></div></div>
+      <div class="st">Videoni yuklang</div><div class="ss">test.mp4 &middot; 40,1 MB</div>
+      <div class="bar"><div class="fill" id="upFill"></div></div>
+      <div class="pct tnum" id="upPct">0%</div>
+    </div>
+    <div class="step" id="st3" style="top:730px;height:280px">
+      <div class="line"></div>
+      <div class="num">3<div class="dn"><span class="ico" data-i="check"></span></div></div>
+      <div class="st">Skillni ishga tushiring</div>
+      <div class="ss" style="top:102px">Claudeʼga yozgan xabaringizda</div>
+      <div class="tfield" id="tf3"><span class="ph" id="tf3ph">Claudeʼga yozing</span><span id="tf3t"></span><span class="caret" id="tf3c"></span></div>
+      <div class="sendBtn" id="send3" style="right:56px;top:156px"><span class="ico" data-i="arrow-up"></span></div>
+    </div>
+  </div>
+
+  <!-- B (oxiri): bosh tepasida izoh maydoni -->
+  <div id="bubB" class="abs bubble-dark" data-ui>skill</div>
+  <div id="deliv" class="abs capsLbl" data-ui>Izoh qoldirildi</div>
+  <div id="comp" class="abs dmat composer-dark" data-ui><span class="ph" id="compPh">Izoh qoldiring&hellip;</span><span id="compT"></span><span class="caret" id="compC" style="background:#fff"></span>
+    <div class="sendBtn abs composer-send" id="compSend"><span class="ico" data-i="arrow-up"></span></div></div>
+  <div id="sendPill" class="abs dmat status-pill" data-ui><div class="sp"><div class="ok" id="sendOk" style="opacity:1"><span class="ico" data-i="send"></span></div></div><span>Skill sizga yuboriladi</span></div>
+
+<script>
+/* =============== BEAT 1 (B) hook: bosh tepasida bildirishnoma =============== */
+const m1 = $('m1');
+const SHD = 'inset 0px 1px 0px rgba(255,255,255,0.12), 0px 0px 0px 1px rgba(255,255,255,0.14), 0px 18px 50px rgba(0,0,0,0.25)';
+const SHW = 'inset 0px 1px 0px rgba(255,255,255,0), 0px 0px 0px 1px rgba(0,0,0,0.05), 0px 12px 40px rgba(0,0,0,0.09)';
+gsap.set(m1, { left: 48, top: 140, width: 984, height: 175, borderRadius: 61, backgroundColor: 'rgba(28,28,30,0.55)', boxShadow: SHD });
+hide('wid', 'oldHead', 'old', 'newHead', 'g2', 'sheet', 'bubB', 'deliv', 'comp', 'sendPill');
+tl.fromTo(m1, { y: -36, opacity: 0.5, scale: 0.985 }, { y: 0, opacity: 1, scale: 1, ...SMOOTH }, 0.0);
+tl.fromTo('#notif > *', { opacity: 0.45, filter: 'blur(6px)' }, { opacity: 1, filter: 'blur(0px)', ...SMOOTH, stagger: 0.04 }, 0.0);
+press(m1, 2.2);
+tl.to('#notif', { opacity: 0, filter: 'blur(12px)', duration: 0.2, ease: 'power2.in' }, 2.32);
+
+/* =============== BEAT 2 (A) bildirishnoma -> widget: xom video kiradi, tayyor reel chiqadi =============== */
+tl.fromTo(m1, { top: 140, height: 175, borderRadius: 61 },
+  { top: 150, height: 560, borderRadius: 60, ...MORPH, immediateRender: false }, 2.86);
+tl.fromTo(m1, { backgroundColor: 'rgba(28,28,30,0.55)', boxShadow: SHD }, { backgroundColor: 'rgba(255,255,255,1)', boxShadow: SHW, duration: 0.32, ease: 'power2.out', immediateRender: false }, 2.86);
+gsap.set('#wid', { opacity: 1 });
+gsap.set(['#wid .hdr', '#ioIn', '#ioArrow', '#ioOut', '#ioBadge'], { opacity: 0 });
+blurIn('#wid .hdr', 3.0, { y: 12 });
+blurIn('#ioIn', 3.14);
+blurIn('#ioArrow', 3.75, { y: -16 });
+blurIn('#ioOut', 4.42);
+// asosiy lahza: "tayyor"
+tl.fromTo('#ioBadge', { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, ...BOUNCY }, 4.9);
+tl.to(m1, { opacity: 0, y: -30, ...EXIT }, 5.8);
+
+/* =============== BEAT 3 (C) montaj ilovalarisiz, faqat bittagina skill =============== */
+gsap.set(['#s1'], { scaleX: 0 });
+gsap.set(['#x1'], { opacity: 0 });
+blurIn('#oldHead', 6.8, { y: 12 });
+tl.fromTo('#old', { opacity: 0, y: 40 }, { opacity: 1, y: 0, ...SMOOTH }, 6.84);
+tl.to('#s1', { scaleX: 1, duration: 0.3, ease: 'power2.out' }, 7.3);
+tl.fromTo('#x1', { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, ...SNAPPY }, 7.3);
+tl.to('#r1 .lbl', { color: 'rgba(60,60,67,0.45)', duration: 0.3 }, 7.38);
+tl.to(['#old', '#oldHead'], { opacity: 0.45, duration: 0.3 }, 8.0);
+blurIn('#newHead', 8.04, { y: 12 });
+tl.fromTo('#g2', { opacity: 0, y: 40, boxShadow: '0px 0px 0px rgba(0,0,0,0)' }, { opacity: 1, y: 0, boxShadow: '0px 12px 40px rgba(0,0,0,0.08)', ...SMOOTH }, 8.08);
+tl.to('#tg .knob', { x: 59, ...SNAPPY }, 8.8);
+tl.to('#tg .knob', { width: 84, duration: 0.12, ease: 'power1.out' }, 8.8);
+tl.to('#tg .knob', { width: 72, ...SNAPPY }, 8.92);
+tl.to('#tg .on', { opacity: 1, duration: 0.25 }, 8.82);
+tl.to(['#oldHead', '#old', '#newHead', '#g2'], { opacity: 0, y: 30, ...EXIT, stagger: 0.02 }, 9.18);
+
+/* =============== BEAT 4 (D) uch qadam varag'i =============== */
+const sh = $('sheet');
+gsap.set(sh, { left: 48, top: 660, width: 984, height: 460 });
+gsap.set(['#st2', '#st3'], { opacity: 0 });
+tl.fromTo(sh, { opacity: 0, y: 220 }, { opacity: 1, y: 0, ...SMOOTH }, 9.62);
+tl.fromTo(['#sheetTitle', '#sheetSub', '#st1'], { opacity: 0, filter: 'blur(10px)', y: 16 }, { opacity: 1, filter: 'blur(0px)', y: 0, ...SMOOTH, stagger: 0.05 }, 9.7);
+// 1: Olish -> halqa -> belgi ("oʻrnatasiz")
+press('#get', 10.44);
+tl.to('#get', { width: 84, color: 'rgba(255,255,255,0)', backgroundColor: 'rgba(233,233,234,0)', ...SNAPPY }, 10.54);
+tl.to('#ring', { opacity: 1, duration: 0.15 }, 10.62);
+tl.to('#ringArc', { attr: { 'stroke-dashoffset': 0 }, duration: 0.5, ease: 'power1.inOut' }, 10.64);
+tl.to('#ring', { opacity: 0, scale: 0.7, duration: 0.18, ease: 'power2.in' }, 11.16);
+tl.set('#get', { display: 'none' }, 11.16);
+tl.to('#st1 .dn', { opacity: 1, duration: 0.2 }, 11.2);
+tl.fromTo('#st1 .dn .ico', { scale: 0.4 }, { scale: 1, ...SNAPPY }, 11.2);
+// 2: yuklash
+tl.to(sh, { height: 710, ...SMOOTH }, 11.96);
+blurIn('#st2', 12.0);
+tl.to('#upFill', { scaleX: 1, duration: 1.0, ease: 'power1.inOut' }, 12.88);
+counter($('upPct'), 0, 100, 12.88, 1.0, 'power1.inOut');
+tl.to('#upFill', { backgroundColor: '#34C759', duration: 0.2 }, 13.9);
+tl.to('#upPct', { color: '#34C759', duration: 0.2 }, 13.9);
+tl.to('#st2 .dn', { opacity: 1, duration: 0.2 }, 13.9);
+tl.fromTo('#st2 .dn .ico', { scale: 0.4 }, { scale: 1, ...SNAPPY }, 13.9);
+// 3: skillni ishga tushirish
+tl.to(sh, { height: 990, ...SMOOTH }, 14.5);
+blurIn('#st3', 14.55);
+const t3end = typeInto('tf3t', 'tf3ph', 'tf3c', 'Skill bilan montaj qil', 15.0, 99);
+press('#send3', t3end + 0.02);
+tl.to('#st3 .dn', { opacity: 1, duration: 0.2 }, t3end + 0.1);
+tl.fromTo('#st3 .dn .ico', { scale: 0.4 }, { scale: 1, ...SNAPPY }, t3end + 0.1);
+tl.to(sh, { y: 260, opacity: 0, ...EXIT }, 16.5);
+
+/* =============== BEAT 5 (B) CTA: izohga "skill" deb yozing =============== */
+const comp = $('comp');
+gsap.set(comp, { top: 250 });
+gsap.set('#bubB', { top: 116, right: 48 });
+gsap.set('#deliv', { left: 64, top: 144 });
+gsap.set('#sendPill', { top: 250 });
+gsap.set('#compSend', { scale: 0, opacity: 0 });
+tl.fromTo(comp, { opacity: 0, y: -40 }, { opacity: 1, y: 0, ...SMOOTH }, 17.45);
+const tcEnd = typeInto('compT', 'compPh', 'compC', 'skill', 17.58, 18.4);
+tl.to('#compSend', { scale: 1, opacity: 1, ...SNAPPY }, 17.7);
+press('#compSend', 18.33);
+tl.fromTo('#bubB', { opacity: 0, y: 130, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, ...SMOOTH }, 18.4);
+tl.fromTo('#deliv', { opacity: 0 }, { opacity: 1, duration: 0.25 }, 18.9);
+// "men sizga uni yuboraman": maydon holat pill'iga aylanadi
+tl.to(comp, { opacity: 0, filter: 'blur(8px)', duration: 0.18, ease: 'power2.in' }, 19.3);
+tl.fromTo('#sendPill', { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, ...SNAPPY }, 19.44);
+</script>

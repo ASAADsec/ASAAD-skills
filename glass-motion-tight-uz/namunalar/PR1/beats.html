@@ -1,0 +1,306 @@
+<!-- PR1.mp4: "Claude videolaringizni allaqachon montaj qilishni boshlagan..." 36,2 s, B -> A -> D -> C -> B -> A -> C -->
+<style>
+.pill2{display:flex;align-items:center;gap:24px;padding:0 40px 0 18px;color:#fff;white-space:nowrap}
+.pill2 .tile{width:80px;height:80px;border-radius:40px}
+.pill2 .l1{font-size:38px;font-weight:600;letter-spacing:-.6px;line-height:44px}
+.pill2 .l2{font-size:32px;color:var(--dsec);letter-spacing:-.2px;line-height:40px}
+.priceLbl{position:relative;font-size:44px;font-weight:700;letter-spacing:-.8px}
+.priceLbl .strike{position:absolute;left:-6px;right:-6px;top:52%;height:5px;border-radius:3px;background:var(--dred);transform-origin:0 50%}
+.typedStrike{position:absolute;left:36px;width:110px;top:48px;height:5px;border-radius:3px;background:var(--dred);transform-origin:0 50%}
+.file-card{left:48px;width:984px;height:150px;border-radius:44px;background:#fff;box-shadow:var(--cardShadow);border:1px solid rgba(0,0,0,.05);display:flex;align-items:center;gap:32px;padding:0 40px}
+.file-card .tile{width:96px;height:96px;border-radius:26px}
+.file-card .fn{font-size:42px;font-weight:600;letter-spacing:-.8px}
+.file-card .fm{font-size:34px;color:var(--sec)}
+.link-bar{left:48px;width:984px;height:130px;border-radius:65px;background:rgba(242,242,247,.86);border:1px solid rgba(0,0,0,.06);box-shadow:0 2px 6px rgba(0,0,0,.05),0 18px 50px rgba(0,0,0,.10);display:flex;align-items:center;gap:28px;padding:0 44px 0 24px}
+.link-bar .tile{width:86px;height:86px;border-radius:43px}
+.link-bar .lt{font-size:44px;font-weight:600;letter-spacing:-.8px}
+.link-bar .ls{font-size:32px;color:var(--sec);letter-spacing:-.2px}
+.acnt{margin-left:auto;font-size:36px;color:var(--sec)}
+.link-bar .chev{margin-left:auto;width:48px;height:48px;color:rgba(60,60,67,.35)}
+.cta-btn{height:120px;border-radius:60px;display:flex;align-items:center;justify-content:center;gap:20px;font-size:46px;font-weight:600;letter-spacing:-.7px;box-shadow:var(--cardShadow)}
+.cta-btn .ico{width:54px;height:54px}
+#likeBtn{background:#fff;border:1px solid rgba(0,0,0,.05);color:#000}
+#subBtn{background:var(--blue);color:#fff}
+.hero-pct{position:absolute;right:56px;top:56px;width:100px;height:100px;border-radius:50px;background:var(--dgreen);color:#000;display:flex;align-items:center;justify-content:center}
+.hero-pct .ico{width:60px;height:60px}
+</style>
+
+  <!-- B -> A: pill -> widget -> list -->
+  <div id="m1" class="abs morph-shell" data-ui>
+    <div id="pill" class="layer pill2" style="height:116px;width:760px">
+      <div class="tile accentTile" id="plTile"><span class="ico" data-i="clapperboard"></span></div>
+      <div style="position:relative;flex:1">
+        <div class="l1">Claude</div>
+        <div class="l2" id="pl2a">Videongiz montaj qilinmoqda&hellip;</div>
+        <div class="l2" id="pl2b" style="position:absolute;left:0;top:44px">PR1.mp4 &middot; 91,9 MB yuklandi</div>
+        <div class="l2" id="pl2c" style="position:absolute;left:0;top:44px;color:#30D158;font-weight:600">Joylashga tayyor</div>
+      </div>
+      <div id="plOk" class="hero-check" style="width:76px;height:76px;border-radius:38px"><span class="ico" data-i="check" style="width:46px;height:46px"></span></div>
+    </div>
+    <div id="wid" class="layer io-widget">
+      <div class="hdr"><div class="tile accentTile"><span class="ico" data-i="wand-sparkles"></span></div>Claude &middot; Video montaj</div>
+      <div class="io" id="ioIn" style="top:150px">
+        <div class="tile" style="background:#8E8E93"><span class="ico" data-i="film"></span></div>
+        <div><div class="tag">KIRISH</div><div class="name">Xom video</div><div class="meta tnum">PR1.mp4 &middot; 91,9 MB</div></div>
+      </div>
+      <div id="ioArrow" class="io-arrow"><span class="ico" data-i="arrow-down"></span></div>
+      <div class="io" id="ioOut" style="top:360px">
+        <div class="tile accentTile"><span class="ico" data-i="play"></span></div>
+        <div><div class="tag">CHIQISH</div><div class="name">Joylashga tayyor reel</div><div class="meta tnum">36,2 s &middot; 1080&times;1920</div></div>
+        <div class="badge" id="ioBadge"><span class="ico" data-i="check"></span>Tayyor</div>
+      </div>
+    </div>
+    <div id="old" class="layer" style="width:984px;height:130px">
+      <div class="row" id="r1" style="top:0">
+        <div class="tile" style="background:#FF3B30"><span class="ico" data-i="clapperboard"></span></div>
+        <div class="lbl">Montaj ilovalari<div class="strike" id="s1"></div></div>
+        <div class="acc" id="x1"><span class="ico" data-i="x"></span></div>
+      </div>
+    </div>
+  </div>
+  <div id="oldHead" class="abs ghead" data-ui style="left:48px;top:170px">Eski usul</div>
+  <div id="newHead" class="abs ghead" data-ui style="left:48px;top:400px">Hozir</div>
+  <div id="g2" class="group" data-ui style="left:48px;top:448px;width:984px;height:130px">
+    <div class="row" style="top:0">
+      <div class="tile accentTile"><span class="ico" data-i="sparkles"></span></div>
+      <div class="lbl">Bitta skill</div>
+      <div class="toggle" id="tg"><div class="on"></div><div class="knob"></div></div>
+    </div>
+  </div>
+
+  <!-- D: 3 qadam -->
+  <div id="sheet" class="abs kit-sheet" data-ui>
+    <div class="grab"></div>
+    <div id="sheetTitle" class="sheet-title">3 qadam</div>
+    <div id="sheetSub" class="sheet-sub">Claude bilan reel montaji</div>
+    <div class="step" id="st1" style="top:230px">
+      <div class="num">1<div class="dn"><span class="ico" data-i="check"></span></div></div>
+      <div class="st">Skillni yuklang</div><div class="ss">iOS uslubidagi montaj skilli</div>
+      <div class="getBtn" id="get">Olish</div>
+      <div class="ring" id="ring"><svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="36" fill="none" stroke="#E9E9EA" stroke-width="8"/><circle id="ringArc" cx="42" cy="42" r="36" fill="none" stroke="#007AFF" stroke-width="8" stroke-linecap="round" stroke-dasharray="226.2" stroke-dashoffset="226.2"/></svg></div>
+    </div>
+    <div class="step" id="st2" style="top:480px">
+      <div class="line"></div>
+      <div class="num">2<div class="dn"><span class="ico" data-i="check"></span></div></div>
+      <div class="st">Videoni yuklang</div><div class="ss">PR1.mp4 &middot; 91,9 MB</div>
+      <div class="bar"><div class="fill" id="upFill"></div></div>
+      <div class="pct tnum" id="upPct">0%</div>
+    </div>
+    <div class="step" id="st3" style="top:730px;height:280px">
+      <div class="line"></div>
+      <div class="num">3<div class="dn"><span class="ico" data-i="check"></span></div></div>
+      <div class="st">Skillni ishga tushiring</div>
+      <div class="ss" style="top:102px">Claudeʼga yozgan xabaringizda</div>
+      <div class="tfield" id="tf3"><span class="ph" id="tf3ph">Claudeʼga yozing</span><span id="tf3t"></span><span class="caret" id="tf3c"></span></div>
+      <div class="sendBtn" id="send3" style="right:56px;top:156px"><span class="ico" data-i="arrow-up"></span></div>
+    </div>
+  </div>
+
+  <!-- C: island / live activity -->
+  <div id="isl" class="abs island" data-ui>
+    <div id="islOpen" class="layer island-open">
+      <div class="tile accentTile"><span class="ico" data-i="wand-sparkles"></span></div>
+      <div class="island-title">Montaj qilinmoqda</div>
+      <div class="island-sub">PR1.mp4</div>
+      <div id="islPct" class="tnum island-pct">0%</div>
+      <div id="heroChk" class="hero-pct"><span class="ico" data-i="check"></span></div>
+      <div class="task" id="tk1" style="top:212px"><div class="ti"><span class="ico" data-i="captions"></span><div class="ok"><span class="ico" data-i="check"></span></div></div><div class="tl">Captions qoʻyish</div><div class="tm tnum">96 soʻz</div></div>
+      <div class="task" id="tk2" style="top:318px"><div class="ti"><span class="ico" data-i="sparkles"></span><div class="ok"><span class="ico" data-i="check"></span></div></div><div class="tl">Animatsiya</div><div class="tm">iOS uslubi</div></div>
+      <div class="task" id="tk3" style="top:424px"><div class="ti"><span class="ico" data-i="film"></span><div class="ok"><span class="ico" data-i="check"></span></div></div><div class="tl">Tayyor video</div><div class="tm tnum">1080&times;1920</div></div>
+      <div class="island-bar"><div id="islFill" class="island-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- B: pullik -> tekin, izoh shart emas -->
+  <div id="price" class="abs dmat pill2" data-ui style="height:116px;border-radius:58px">
+    <div class="tile" id="priceTile" style="background:#FF9F0A"><span class="ico" data-i="badge-dollar-sign"></span></div>
+    <div style="position:relative">
+      <div id="pPaid" class="priceLbl">Pullik<div class="strike" id="pStrike"></div></div>
+      <div id="pFree" class="priceLbl" style="position:absolute;left:0;top:0;color:#30D158">Tekin</div>
+    </div>
+  </div>
+  <div id="comp" class="abs dmat composer-dark" data-ui><span class="ph" id="compPh">Izoh qoldiring&hellip;</span><span id="compT"></span><span class="caret" id="compC" style="background:#fff"></span>
+    <div class="typedStrike" id="tStrike"></div>
+    <div class="sendBtn abs composer-send" id="compSend"><span class="ico" data-i="arrow-up"></span></div></div>
+
+  <!-- A: Telegram kanal + havola -->
+  <div id="chan" class="abs app-row" data-ui>
+    <div class="tile" style="background:linear-gradient(145deg,#5AC8FA 0%,#007AFF 100%)"><span class="ico" data-i="send"></span></div>
+    <div><div class="t1">@XeronzaAI</div><div class="t2">Telegram kanalim &middot; skill shu yerda</div></div>
+  </div>
+  <div id="file" class="abs file-card" data-ui>
+    <div class="tile accentTile"><span class="ico" data-i="file-archive"></span></div>
+    <div><div class="fn">glass-motion-tight-uz.zip</div><div class="fm tnum">210 KB</div></div>
+  </div>
+  <div id="link" class="abs link-bar" data-ui>
+    <div class="tile" style="background:linear-gradient(145deg,#FF9500 0%,#FF2D55 55%,#AF52DE 100%)"><span class="ico" data-i="link"></span></div>
+    <div><div class="lt">@xeronza.ai</div><div class="ls">Instagram &middot; havola profilda</div></div>
+    <div class="chev"><span class="ico" data-i="chevron-right"></span></div>
+  </div>
+
+  <!-- A: ikkala akkaunt -->
+  <div id="accts" class="group" data-ui style="left:48px;width:984px;height:260px;background:#fff;box-shadow:var(--cardShadow);border:1px solid rgba(0,0,0,.05)">
+    <div class="row" style="top:0">
+      <div class="tile" style="background:linear-gradient(145deg,#FF9500 0%,#FF2D55 55%,#AF52DE 100%)"><span class="ico" data-i="at-sign"></span></div>
+      <div class="lbl" style="font-weight:600">@xeronza.ai</div><div class="acnt">Instagram</div>
+    </div>
+    <div class="sepl" style="top:130px"></div>
+    <div class="row" style="top:130px">
+      <div class="tile" style="background:linear-gradient(145deg,#5AC8FA 0%,#007AFF 100%)"><span class="ico" data-i="send"></span></div>
+      <div class="lbl" style="font-weight:600">@XeronzaAI</div><div class="acnt">Telegram</div>
+    </div>
+  </div>
+
+  <!-- C: layk + obuna -->
+  <div id="likeBtn" class="abs cta-btn" data-ui style="left:48px;width:330px"><span class="ico" id="heartO" data-i="heart"></span><span id="likeT">Layk</span></div>
+  <div id="subBtn" class="abs cta-btn" data-ui style="left:402px;width:630px"><span id="subA">Obuna boʻlish</span><span id="subB" style="display:none">Obuna boʻldingiz</span></div>
+
+<script>
+const SHD = 'inset 0px 1px 0px rgba(255,255,255,0.12), 0px 0px 0px 1px rgba(255,255,255,0.14), 0px 18px 50px rgba(0,0,0,0.25)';
+const SHW = 'inset 0px 1px 0px rgba(255,255,255,0), 0px 0px 0px 1px rgba(0,0,0,0.05), 0px 12px 40px rgba(0,0,0,0.09)';
+const SHI = 'inset 0px 1px 0px rgba(255,255,255,0), 0px 2px 6px rgba(0,0,0,0.10), 0px 24px 60px rgba(0,0,0,0.22)';
+const SHG = 'inset 0px 1px 0px rgba(255,255,255,0), 0px 0px 0px 1px rgba(0,0,0,0), 0px 12px 40px rgba(0,0,0,0)';
+hide('wid', 'old', 'oldHead', 'newHead', 'g2', 'sheet', 'isl', 'price', 'comp', 'chan', 'file', 'link', 'accts', 'likeBtn', 'subBtn');
+
+/* =============== 1-2 (B) hook, to'liq ekran: bosh tepasidagi pill holatlari =============== */
+const m1 = $('m1');
+gsap.set(m1, { left: 160, top: 140, width: 760, height: 116, borderRadius: 58, backgroundColor: 'rgba(28,28,30,0.55)', boxShadow: SHD });
+gsap.set(['#pl2b', '#pl2c'], { opacity: 0 });
+gsap.set('#plOk', { opacity: 0, scale: 0.4 });
+tl.fromTo(m1, { y: -36, opacity: 0.5, scale: 0.97 }, { y: 0, opacity: 1, scale: 1, ...SMOOTH }, 0.0);
+tl.fromTo(['#plTile', '#pill .l1', '#pl2a'], { opacity: 0.4, filter: 'blur(6px)' }, { opacity: 1, filter: 'blur(0px)', ...SMOOTH, stagger: 0.05 }, 0.0);
+press(m1, 2.06);
+// "videoyingizni yuklaysiz" -> yuklandi
+tl.to('#pl2a', { opacity: 0, filter: 'blur(8px)', duration: 0.16, ease: 'power2.in' }, 3.7);
+tl.fromTo('#pl2b', { opacity: 0, filter: 'blur(10px)', y: 10 }, { opacity: 1, filter: 'blur(0px)', y: 0, ...SMOOTH }, 3.76);
+// "tayyor" -> joylashga tayyor + belgi
+tl.to('#pl2b', { opacity: 0, filter: 'blur(8px)', duration: 0.16, ease: 'power2.in' }, 5.66);
+tl.fromTo('#pl2c', { opacity: 0, filter: 'blur(10px)', y: 10 }, { opacity: 1, filter: 'blur(0px)', y: 0, ...SMOOTH }, 5.72);
+tl.to('#plOk', { opacity: 1, duration: 0.12 }, 5.72);
+tl.to('#plOk', { scale: 1, ...SNAPPY }, 5.72);
+tl.to('#pill', { opacity: 0, filter: 'blur(12px)', duration: 0.2, ease: 'power2.in' }, 6.86);
+
+/* =============== 3 (A) pill -> "eski usul" qatori, keyin bitta skill =============== */
+tl.fromTo(m1, { left: 160, top: 140, width: 760, height: 116, borderRadius: 58 },
+  { left: 48, top: 218, width: 984, height: 130, borderRadius: 27, ...MORPH, immediateRender: false }, 7.12);
+tl.fromTo(m1, { backgroundColor: 'rgba(28,28,30,0.55)', boxShadow: SHD }, { backgroundColor: 'rgba(242,242,247,1)', boxShadow: SHG, duration: 0.32, ease: 'power2.out', immediateRender: false }, 7.12);
+gsap.set('#old', { opacity: 1 });
+gsap.set(['#r1', '#x1'], { opacity: 0 });
+gsap.set('#s1', { scaleX: 0 });
+blurIn('#oldHead', 7.3, { y: 12 });
+blurIn('#r1', 7.4);
+tl.to('#s1', { scaleX: 1, duration: 0.3, ease: 'power2.out' }, 8.1);
+tl.fromTo('#x1', { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, ...SNAPPY }, 8.1);
+tl.to('#r1 .lbl', { color: 'rgba(60,60,67,0.45)', duration: 0.3 }, 8.18);
+tl.to([m1, '#oldHead'], { opacity: 0.45, duration: 0.3 }, 8.76);
+blurIn('#newHead', 8.76, { y: 12 });
+tl.fromTo('#g2', { opacity: 0, y: 40, boxShadow: '0px 0px 0px rgba(0,0,0,0)' }, { opacity: 1, y: 0, boxShadow: '0px 12px 40px rgba(0,0,0,0.08)', ...SMOOTH }, 8.8);
+tl.to('#tg .knob', { x: 59, ...SNAPPY }, 9.52);
+tl.to('#tg .knob', { width: 84, duration: 0.12, ease: 'power1.out' }, 9.52);
+tl.to('#tg .knob', { width: 72, ...SNAPPY }, 9.64);
+tl.to('#tg .on', { opacity: 1, duration: 0.25 }, 9.54);
+tl.to([m1, '#oldHead', '#newHead', '#g2'], { opacity: 0, y: -30, ...EXIT, stagger: 0.02 }, 9.86);
+
+/* =============== 4 (D) uch qadam =============== */
+const sh = $('sheet');
+gsap.set(sh, { left: 48, top: 660, width: 984, height: 460 });
+gsap.set(['#st2', '#st3'], { opacity: 0 });
+tl.fromTo(sh, { opacity: 0, y: 220 }, { opacity: 1, y: 0, ...SMOOTH }, 10.62);
+tl.fromTo(['#sheetTitle', '#sheetSub', '#st1'], { opacity: 0, filter: 'blur(10px)', y: 16 }, { opacity: 1, filter: 'blur(0px)', y: 0, ...SMOOTH, stagger: 0.05 }, 10.68);
+press('#get', 10.9);
+tl.to('#get', { width: 84, color: 'rgba(255,255,255,0)', backgroundColor: 'rgba(233,233,234,0)', ...SNAPPY }, 11.0);
+tl.to('#ring', { opacity: 1, duration: 0.15 }, 11.06);
+tl.to('#ringArc', { attr: { 'stroke-dashoffset': 0 }, duration: 0.4, ease: 'power1.inOut' }, 11.08);
+tl.to('#ring', { opacity: 0, scale: 0.7, duration: 0.16, ease: 'power2.in' }, 11.5);
+tl.set('#get', { display: 'none' }, 11.5);
+tl.to('#st1 .dn', { opacity: 1, duration: 0.2 }, 11.52);
+tl.fromTo('#st1 .dn .ico', { scale: 0.4 }, { scale: 1, ...SNAPPY }, 11.52);
+tl.to(sh, { height: 710, ...SMOOTH }, 11.96);
+blurIn('#st2', 12.0);
+tl.to('#upFill', { scaleX: 1, duration: 0.8, ease: 'power1.inOut' }, 12.64);
+counter($('upPct'), 0, 100, 12.64, 0.8, 'power1.inOut');
+tl.to('#upFill', { backgroundColor: '#34C759', duration: 0.2 }, 13.44);
+tl.to('#upPct', { color: '#34C759', duration: 0.2 }, 13.44);
+tl.to('#st2 .dn', { opacity: 1, duration: 0.2 }, 13.44);
+tl.fromTo('#st2 .dn .ico', { scale: 0.4 }, { scale: 1, ...SNAPPY }, 13.44);
+tl.to(sh, { height: 990, ...SMOOTH }, 13.84);
+blurIn('#st3', 13.88);
+const t3end = typeInto('tf3t', 'tf3ph', 'tf3c', 'Skill bilan montaj', 14.2, 99);
+press('#send3', t3end + 0.02);
+tl.to('#st3 .dn', { opacity: 1, duration: 0.2 }, t3end + 0.08);
+tl.fromTo('#st3 .dn .ico', { scale: 0.4 }, { scale: 1, ...SNAPPY }, t3end + 0.08);
+tl.to(sh, { y: 260, opacity: 0, ...EXIT }, 15.4);
+
+/* =============== 5 (C) island: captions, animatsiya, tayyor video =============== */
+const isl = $('isl');
+gsap.set(isl, { left: 330, top: 1280, width: 420, height: 116, borderRadius: 58 });
+gsap.set('#islOpen', { opacity: 0 });
+gsap.set('#heroChk', { opacity: 0, scale: 0.4 });
+tl.fromTo(isl, { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, ...SNAPPY }, 16.08);
+tl.to(isl, { left: 48, top: 1236, width: 984, height: 600, borderRadius: 90, ...MORPH }, 16.22);
+tl.set('#islOpen', { opacity: 1 }, 16.52);
+tl.fromTo('#islOpen > :not(#heroChk)', { opacity: 0, filter: 'blur(10px)' }, { opacity: 1, filter: 'blur(0px)', ...SMOOTH, stagger: 0.03 }, 16.52);
+function doneTask(id, t) {
+  tl.to(`#${id} .ok`, { opacity: 1, duration: 0.15 }, t);
+  tl.fromTo(`#${id} .ok .ico`, { scale: 0.3 }, { scale: 1, ...SNAPPY }, t);
+  tl.to(`#${id} .ti > .ico`, { opacity: 0, duration: 0.1 }, t);
+  tl.to(`#${id} .tl`, { color: 'rgba(255,255,255,1)', duration: 0.25 }, t);
+}
+doneTask('tk1', 16.9); tl.to('#islFill', { scaleX: 0.34, ...SMOOTH }, 16.9); counter($('islPct'), 0, 34, 16.9, 0.5, 'power2.out');
+doneTask('tk2', 17.76); tl.to('#islFill', { scaleX: 0.67, ...SMOOTH }, 17.76); counter($('islPct'), 34, 67, 17.76, 0.5, 'power2.out');
+doneTask('tk3', 18.88); tl.to('#islFill', { scaleX: 1, ...SMOOTH }, 18.88); counter($('islPct'), 67, 100, 18.88, 0.4, 'power2.out');
+tl.to('#islFill', { backgroundColor: '#30D158', duration: 0.25 }, 19.1);
+// asosiy lahza: "beradi" -> 100% katta belgiga aylanadi
+tl.to('#islPct', { opacity: 0, duration: 0.12 }, 19.5);
+tl.to('#heroChk', { opacity: 1, duration: 0.12 }, 19.52);
+tl.to('#heroChk', { scale: 1, ...BOUNCY }, 19.52);
+tl.to(isl, { y: 40, opacity: 0, ...EXIT }, 19.7);
+
+/* =============== 6 (B) pullik -> tekin =============== */
+const price = $('price');
+gsap.set(price, { left: 330, top: 140, width: 420 });
+gsap.set('#pStrike', { scaleX: 0 });
+gsap.set('#pFree', { opacity: 0 });
+tl.fromTo(price, { opacity: 0, y: -36 }, { opacity: 1, y: 0, ...SMOOTH }, 20.34);
+tl.to('#pStrike', { scaleX: 1, duration: 0.3, ease: 'power2.out' }, 22.02);
+tl.to('#pPaid', { opacity: 0, filter: 'blur(10px)', duration: 0.18, ease: 'power2.in' }, 22.4);
+tl.to('#priceTile', { backgroundColor: '#30D158', duration: 0.25 }, 22.46);
+tl.fromTo('#pFree', { opacity: 0, filter: 'blur(12px)', y: 12 }, { opacity: 1, filter: 'blur(0px)', y: 0, ...SMOOTH }, 22.46);
+tl.to(price, { opacity: 0, y: -36, ...EXIT }, 23.0);
+
+/* =============== 7 (B) izohga "skill" yozish shart emas =============== */
+const comp = $('comp');
+gsap.set(comp, { top: 150 });
+gsap.set('#compSend', { scale: 0, opacity: 0 });
+gsap.set('#tStrike', { scaleX: 0 });
+tl.fromTo(comp, { opacity: 0, y: -36 }, { opacity: 1, y: 0, ...SMOOTH }, 23.4);
+typeInto('compT', 'compPh', 'compC', 'skill', 24.48, 99);
+tl.to('#compSend', { scale: 1, opacity: 1, ...SNAPPY }, 24.6);
+tl.to('#tStrike', { scaleX: 1, duration: 0.3, ease: 'power2.out' }, 25.6);
+tl.to(comp, { opacity: 0, y: -30, ...EXIT }, 25.86);
+
+/* =============== 8-9 (C) Telegram kanal, havola profilda =============== */
+gsap.set('#chan', { top: 1262 });
+gsap.set('#file', { top: 1520 });
+gsap.set('#link', { top: 1520 });
+tl.fromTo('#chan', { opacity: 0, y: 40, scale: 0.98 }, { opacity: 1, y: 0, scale: 1, ...SMOOTH }, 26.7);
+tl.fromTo('#chan > *', { opacity: 0, filter: 'blur(10px)' }, { opacity: 1, filter: 'blur(0px)', ...SMOOTH, stagger: 0.05 }, 26.76);
+tl.fromTo('#file', { opacity: 0, y: -60, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, ...SMOOTH }, 27.38);
+tl.to('#file', { opacity: 0, y: 40, ...EXIT }, 28.2);
+tl.fromTo('#link', { opacity: 0, y: 40 }, { opacity: 1, y: 0, ...SMOOTH }, 28.44);
+press('#link', 30.36);
+tl.to(['#chan', '#link'], { opacity: 0, y: -30, ...EXIT, stagger: 0.03 }, 30.9);
+
+/* =============== 10 (A) layk + obuna =============== */
+gsap.set('#accts', { top: 130 });
+gsap.set(['#likeBtn', '#subBtn'], { top: 420 });
+tl.fromTo('#accts', { opacity: 0, y: 40, scale: 0.98 }, { opacity: 1, y: 0, scale: 1, ...SMOOTH }, 31.62);
+tl.fromTo(['#likeBtn', '#subBtn'], { opacity: 0, y: 40 }, { opacity: 1, y: 0, ...SMOOTH, stagger: 0.06 }, 31.76);
+press('#likeBtn', 32.88);
+tl.to('#likeBtn', { color: '#FF3B30', duration: 0.2 }, 32.92);
+tl.to('#heartO svg', { fill: '#FF3B30', duration: 0.2 }, 32.92);
+tl.fromTo('#heartO', { scale: 0.7 }, { scale: 1, ...SNAPPY }, 32.92);
+press('#subBtn', 33.62);
+tl.to('#subBtn', { backgroundColor: '#E9E9EA', color: '#3C3C43', duration: 0.25 }, 33.7);
+tl.set('#subA', { display: 'none' }, 33.72); tl.set('#subB', { display: 'inline' }, 33.72);
+</script>

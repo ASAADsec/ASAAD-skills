@@ -1,0 +1,375 @@
+<!-- 1124.MP3: "3 ta token tejaydigan skill" — faqat ovoz, to'liq ekran animatsiya, haqiqiy logolar -->
+<style>
+#card,#gradB{display:none!important}
+.wcard{background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.04),0 12px 40px rgba(0,0,0,.08),0 0 0 1px rgba(0,0,0,.05)}
+.lmat{background:rgba(242,242,247,.9);box-shadow:0 2px 6px rgba(0,0,0,.05),0 18px 50px rgba(0,0,0,.10),0 0 0 1px rgba(0,0,0,.06)}
+.sec{color:rgba(60,60,67,.6)}
+.mono{font-family:'Cascadia Mono',Consolas,'SF Mono',monospace}
+.flexc{display:flex;align-items:center;justify-content:center}
+
+/* hero */
+.hero{left:120px;top:430px;width:840px;height:690px;border-radius:60px;overflow:hidden}
+.hero .bar{position:absolute;left:0;right:0;top:0;height:96px;display:flex;align-items:center;gap:14px;padding:0 34px;border-bottom:1px solid rgba(60,60,67,.12)}
+.hero .bar i{width:22px;height:22px;border-radius:11px;display:block}
+.hero .url{margin-left:18px;height:58px;border-radius:29px;background:#F2F2F7;display:flex;align-items:center;gap:12px;padding:0 26px 0 20px;font-size:30px;font-weight:600;color:rgba(60,60,67,.78);letter-spacing:-.3px;white-space:nowrap}
+.hero .url img{width:32px;height:32px}
+.hero .head{position:absolute;left:0;right:0;top:97px;height:330px}
+.hero .ic{position:absolute;left:320px;top:65px;width:200px;height:200px;border-radius:50px;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.06),0 20px 50px rgba(0,0,0,.14);overflow:hidden}
+.hero .ic img{width:100%;height:100%;display:block;object-fit:contain}
+.hero .nm{position:absolute;left:0;right:0;top:462px;text-align:center;font-size:96px;font-weight:800;letter-spacing:-3px;line-height:108px}
+.hero .sb{position:absolute;left:0;right:0;top:582px;text-align:center;font-size:40px;font-weight:500;letter-spacing:-.6px}
+
+/* dock: 3 uya */
+#dock{left:302px;top:1476px;width:476px;height:176px;border-radius:60px}
+#dock .slot{position:absolute;top:32px;width:112px;height:112px;border-radius:28px;border:3px dashed rgba(60,60,67,.2);font-size:40px;font-weight:700;color:rgba(60,60,67,.28)}
+#dock .di{position:absolute;top:32px;width:112px;height:112px;border-radius:28px;background:#fff;overflow:hidden;box-shadow:0 2px 6px rgba(0,0,0,.08),0 10px 24px rgba(0,0,0,.12)}
+#dock .di img{width:100%;height:100%;display:block;object-fit:contain}
+#dpill{left:365px;top:1388px;width:350px;height:66px;border-radius:33px;font-size:32px;font-weight:700;letter-spacing:-.4px;gap:12px}
+#dpill .ico{width:32px;height:32px;color:var(--green)}
+
+/* graph */
+#graph{left:120px;top:440px;width:840px;height:540px;border-radius:56px;overflow:hidden}
+#graph .hd{position:absolute;left:40px;top:32px;display:flex;align-items:center;gap:16px;font-size:38px;font-weight:800;letter-spacing:-1px}
+#graph .hd img{width:52px;height:52px;border-radius:14px}
+#graph .cnt{position:absolute;right:40px;top:40px;font-size:30px;font-weight:600}
+#graph svg{position:absolute;left:0;top:110px;width:840px;height:420px}
+#graph .e{stroke:rgba(60,60,67,.22);stroke-width:5;stroke-linecap:round}
+#graph .e.hot{stroke:#34C759;stroke-width:9}
+#graph .n{fill:#fff;stroke:#408A57;stroke-width:7}
+#graph .n.hot{fill:#34C759;stroke:#1C9A44}
+#msg{left:330px;top:1020px;width:650px;height:110px;border-radius:55px 55px 18px 55px;background:#007AFF;color:#fff;font-size:42px;font-weight:600;padding:0 40px;display:flex;align-items:center;gap:14px;box-shadow:0 14px 30px rgba(0,122,255,.25)}
+#msg .ico{width:44px;height:44px}
+#reread{left:0;width:1080px;top:1170px;gap:18px}
+.pl2{height:80px;border-radius:40px;padding:0 32px;font-size:36px;font-weight:700;letter-spacing:-.5px;display:flex;align-items:center;gap:12px;white-space:nowrap}
+.pl2 .ico{width:38px;height:38px}
+.pl2.bad{background:rgba(255,59,48,.1);color:#E5352B}
+.pl2.good{background:rgba(52,199,89,.14);color:#1C9A44}
+#strike{position:absolute;left:24px;right:24px;top:38px;height:5px;border-radius:3px;background:#E5352B;transform-origin:0 50%}
+
+/* 70% */
+#save{left:140px;top:470px;width:800px;height:700px;border-radius:60px}
+#save .lb{position:absolute;left:0;right:0;top:56px;font-size:38px;font-weight:600;gap:14px}
+#save .lb .ico{width:40px;height:40px}
+#save .big{position:absolute;left:0;right:0;top:120px;text-align:center;font-size:230px;font-weight:800;letter-spacing:-10px;line-height:240px;color:#1C9A44}
+#save .sub{position:absolute;left:0;right:0;top:362px;text-align:center;font-size:42px;font-weight:700;letter-spacing:-.8px}
+#save .row{position:absolute;left:56px;right:56px;height:70px;display:flex;align-items:center;gap:20px;font-size:32px;font-weight:600}
+#save .row .nm{width:230px}
+#save .row .tr{flex:1;height:40px;border-radius:20px;background:#F2F2F7;overflow:hidden}
+#save .row .tr i{display:block;height:100%;border-radius:20px;transform-origin:0 0}
+#save .row .v{width:90px;text-align:right;font-weight:800}
+
+/* codeburn dashboard */
+#dash{left:120px;top:440px;width:840px;height:760px;border-radius:56px;background:#141416;color:#fff;box-shadow:0 2px 6px rgba(0,0,0,.1),0 24px 60px rgba(0,0,0,.25);overflow:hidden}
+#dash .hd{position:absolute;left:40px;top:34px;display:flex;align-items:center;gap:16px;font-size:38px;font-weight:800;letter-spacing:-1px}
+#dash .hd img{width:56px;height:56px}
+#dash .tot{position:absolute;left:40px;top:120px;font-size:30px;font-weight:600;color:rgba(235,235,245,.6)}
+#dash .tn{position:absolute;left:40px;top:160px;font-size:110px;font-weight:800;letter-spacing:-3px;word-spacing:18px;line-height:120px}
+#dash .tn small{font-size:44px;letter-spacing:-1px;color:rgba(235,235,245,.6);margin-left:12px}
+#dash .row{position:absolute;left:40px;right:40px;height:96px}
+#dash .row .l{position:absolute;left:0;top:0;font-size:34px;font-weight:700;display:flex;align-items:center;gap:14px}
+#dash .row .l .ico{width:36px;height:36px;color:rgba(235,235,245,.7)}
+#dash .row .p{position:absolute;right:0;top:0;font-size:34px;font-weight:800}
+#dash .row .tr{position:absolute;left:0;right:0;top:54px;height:22px;border-radius:11px;background:rgba(120,120,128,.24);overflow:hidden}
+#dash .row .tr i{display:block;height:100%;border-radius:11px;transform-origin:0 0}
+
+/* nazorat */
+#ctrl{left:120px;top:470px;width:840px;height:600px;border-radius:56px}
+#ctrl .ttl{position:absolute;left:44px;top:40px;font-size:44px;font-weight:800;letter-spacing:-1px}
+#ctrl .v{position:absolute;right:44px;top:44px;font-size:40px;font-weight:800;color:var(--blue)}
+#ctrl .sl{position:absolute;left:44px;right:44px;top:150px;height:16px;border-radius:8px;background:#E9E9EA}
+#ctrl .sl i{position:absolute;left:0;top:0;height:100%;width:100%;border-radius:8px;background:var(--blue);transform-origin:0 0}
+#ctrl .th{position:absolute;top:-30px;left:-38px;width:76px;height:76px;border-radius:38px;background:#fff;box-shadow:0 3px 10px rgba(0,0,0,.18),0 0 0 1px rgba(0,0,0,.04)}
+#ctrl .rw{position:absolute;left:44px;right:44px;height:120px;display:flex;align-items:center;gap:24px;font-size:40px;font-weight:600;border-top:1px solid rgba(60,60,67,.14)}
+#ctrl .rw .tile{width:80px;height:80px;border-radius:22px}
+#ctrl .tg{margin-left:auto;position:relative;width:136px;height:82px;border-radius:41px;background:#E9E9EA}
+#ctrl .tg .on{position:absolute;inset:0;border-radius:41px;background:var(--green);opacity:0}
+#ctrl .tg .k{position:absolute;left:5px;top:5px;width:72px;height:72px;border-radius:36px;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.15)}
+#okc{left:0;width:1080px;top:1110px}
+
+/* terminal */
+.code{left:90px;width:900px;border-radius:48px;background:#1C1C1E;color:#fff;box-shadow:0 2px 6px rgba(0,0,0,.1),0 24px 60px rgba(0,0,0,.22);overflow:hidden}
+.code .ch{height:96px;display:flex;align-items:center;gap:18px;padding:0 36px;border-bottom:1px solid rgba(255,255,255,.1);font-size:34px;font-weight:600}
+.code .ch img{width:46px;height:46px}
+.code .ch .fn{margin-left:auto;font-size:30px;color:rgba(235,235,245,.6)}
+.code .ln{font-size:34px;line-height:56px;padding-left:40px;white-space:pre;letter-spacing:-.2px}
+.code .lns{position:absolute;left:0;right:0;top:120px}
+.k{color:#FF7AB2}.t{color:#7EE787}.s{color:#A5D6FF}.f{color:#D2A8FF}.p{color:rgba(235,235,245,.55)}
+#term{top:470px;height:640px}
+#one{top:150px}
+#cnt7{position:absolute;right:36px;bottom:30px;height:60px;border-radius:30px;padding:0 24px;font-size:30px;font-weight:700;background:rgba(255,69,58,.18);color:#FF6961;display:flex;align-items:center}
+#cnt1{position:absolute;right:36px;bottom:30px;height:60px;border-radius:30px;padding:0 24px;font-size:30px;font-weight:700;background:rgba(48,209,88,.18);color:#30D158;display:flex;align-items:center;gap:10px}
+#cnt1 .ico{width:30px;height:30px}
+
+/* aniqlik / token */
+#meter{left:120px;top:470px;width:840px;height:520px;border-radius:56px}
+#meter .row{position:absolute;left:48px;right:48px;height:180px}
+#meter .row .l{position:absolute;left:0;top:0;font-size:44px;font-weight:800;letter-spacing:-1px;display:flex;align-items:center;gap:16px}
+#meter .row .l .tile{width:76px;height:76px;border-radius:22px}
+#meter .row .v{position:absolute;right:0;top:8px;font-size:48px;font-weight:800}
+#meter .row .tr{position:absolute;left:0;right:0;top:110px;height:36px;border-radius:18px;background:#F2F2F7;overflow:hidden}
+#meter .row .tr i{display:block;height:100%;border-radius:18px;transform-origin:0 0}
+#minus{left:340px;top:1040px;width:400px;height:150px;border-radius:75px;background:var(--green);color:#fff;font-size:96px;font-weight:800;letter-spacing:-3px;box-shadow:0 18px 44px rgba(52,199,89,.35)}
+
+/* yakun */
+#ig{left:100px;top:470px;width:880px;height:420px;border-radius:60px}
+#ig .lg{position:absolute;left:44px;top:44px;width:150px;height:150px;border-radius:40px;background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285AEB 90%)}
+#ig .lg img{width:92px;height:92px}
+#ig .nm{position:absolute;left:224px;top:60px;font-size:60px;font-weight:800;letter-spacing:-1.6px}
+#ig .sb{position:absolute;left:224px;top:136px;font-size:36px;font-weight:500}
+#ig .btn{position:absolute;left:44px;right:44px;top:250px;height:126px;border-radius:34px;background:#0095F6;color:#fff;font-size:46px;font-weight:800;letter-spacing:-.8px;gap:14px}
+#ig .btn .ico{width:48px;height:48px}
+#tg2{left:100px;top:930px;width:880px;height:170px;border-radius:48px}
+#tg2 img{position:absolute;left:30px;top:25px;width:120px;height:120px}
+#tg2 .nm{position:absolute;left:180px;top:30px;font-size:46px;font-weight:800;letter-spacing:-1px}
+#tg2 .sb{position:absolute;left:180px;top:92px;font-size:32px;font-weight:500}
+#tg2 .j{position:absolute;right:30px;top:45px;height:80px;border-radius:40px;background:#26A5E4;color:#fff;font-size:34px;font-weight:700;padding:0 32px}
+#acts{left:0;width:1080px;top:1150px;gap:28px}
+#acts .a{height:120px;border-radius:60px;padding:0 50px;font-size:44px;font-weight:800;gap:16px;letter-spacing:-.6px}
+#acts .a .ico{width:50px;height:50px}
+#like{background:#fff;color:#000}
+#sub{background:#000;color:#fff}
+</style>
+
+<!-- dock -->
+<div id="dpill" class="abs lmat flexc" data-ui><span class="ico" data-i="zap"></span><span>Token tejash · <span id="dn" class="tnum">0</span></span></div>
+<div id="dock" class="abs lmat" data-ui>
+  <div class="slot flexc" style="left:40px">1</div><div class="slot flexc" style="left:182px">2</div><div class="slot flexc" style="left:324px">3</div>
+  <div class="di" id="d1" style="left:40px"><img src="icons/gh-graphify.png"></div>
+  <div class="di" id="d2" style="left:182px;background:#1b1414"><img src="icons/codeburn-logo.png"></div>
+  <div class="di" id="d3" style="left:324px"><img src="icons/ponytail-s.png" style="width:86%;height:86%;margin:7%"></div>
+</div>
+
+<!-- 1. Graphify -->
+<div id="h1" class="abs wcard hero" data-ui>
+  <div class="bar"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i><div class="url"><img src="icons/github.svg">github.com/Graphify-Labs/graphify</div></div>
+  <div class="head" style="background:linear-gradient(180deg,#E3F3E8,#F4FAF6)"><div class="ic"><img src="icons/gh-graphify.png"></div></div>
+  <div class="nm">Graphify</div><div class="sb sec">Bilimlar grafi</div>
+</div>
+<div id="graph" class="abs wcard" data-ui>
+  <div class="hd"><img src="icons/gh-graphify.png">Chat grafi</div>
+  <div class="cnt sec tnum"><span id="gn">0</span> tugun</div>
+  <svg viewBox="0 0 840 420" id="gsvg"></svg>
+</div>
+<div id="msg" class="abs" data-ui><span class="ico" data-i="send"></span>Yangi xabar yuborildi</div>
+<div id="reread" class="abs flexc" data-ui>
+  <div class="pl2 bad" style="position:relative" id="rb1"><span class="ico" data-i="refresh-cw"></span>Hammasini qayta oʻqish<i id="strike"></i></div>
+</div>
+<div id="reread2" class="abs flexc" data-ui style="left:0;width:1080px;top:1280px">
+  <div class="pl2 good" id="rg"><span class="ico" data-i="git-branch"></span>Faqat kerakli qism</div>
+</div>
+<div id="save" class="abs wcard" data-ui>
+  <div class="lb flexc sec"><span class="ico" data-i="flask-conical"></span>Testlarda</div>
+  <div class="big tnum"><span id="sv">0</span></div>
+  <div class="sub">gacha token tejaldi</div>
+  <div class="row" style="top:470px"><span class="nm">Oddiy</span><div class="tr"><i id="b1" style="background:#C7C7CC"></i></div><span class="v tnum">100%</span></div>
+  <div class="row" style="top:570px"><span class="nm">Graphify bilan</span><div class="tr"><i id="b2" style="background:#34C759"></i></div><span class="v tnum" id="b2v">100%</span></div>
+</div>
+
+<!-- 2. CodeBurn -->
+<div id="h2" class="abs wcard hero" data-ui>
+  <div class="bar"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i><div class="url"><img src="icons/github.svg">github.com/getagentseal/codeburn</div></div>
+  <div class="head" style="background:linear-gradient(180deg,#FCEBE2,#FEF6F2)"><div class="ic" style="background:#1b1414"><img src="icons/codeburn-logo.png"></div></div>
+  <div class="nm">CodeBurn</div><div class="sb sec">Token sarfini kuzatadi</div>
+</div>
+<div id="dash" class="abs" data-ui>
+  <div class="hd"><img src="icons/codeburn-logo.png">CodeBurn</div>
+  <div class="tot">Bugungi sarf</div>
+  <div class="tn tnum" id="tkw">1,24 mln<small>token</small></div>
+  <div class="row" id="q1" style="top:330px"><div class="l"><span class="ico" data-i="file-text"></span>Fayl oʻqish</div><div class="p tnum" id="p1">0%</div><div class="tr"><i id="i1" style="background:#FF6B2C;width:46%"></i></div></div>
+  <div class="row" id="q2" style="top:430px"><div class="l"><span class="ico" data-i="code"></span>Kod yozish</div><div class="p tnum" id="p2">0%</div><div class="tr"><i id="i2" style="background:#FF9F0A;width:31%"></i></div></div>
+  <div class="row" id="q3" style="top:530px"><div class="l"><span class="ico" data-i="flask-conical"></span>Testlar</div><div class="p tnum" id="p3">0%</div><div class="tr"><i id="i3" style="background:#FFD60A;width:15%"></i></div></div>
+  <div class="row" id="q4" style="top:630px"><div class="l"><span class="ico" data-i="ellipsis"></span>Boshqa</div><div class="p tnum" id="p4">0%</div><div class="tr"><i id="i4" style="background:#8E8E93;width:8%"></i></div></div>
+</div>
+<div id="ctrl" class="abs wcard" data-ui>
+  <div class="ttl">Token limiti</div><div class="v tnum"><span id="lim">100</span></div>
+  <div class="sl"><i id="sli"></i><div class="th" id="sth" style="left:752px"></div></div>
+  <div class="rw" style="top:250px"><div class="tile" style="background:linear-gradient(145deg,#FFB340,#FF9500)"><span class="ico" data-i="bell"></span></div>Ogohlantirish<div class="tg" id="tg1"><div class="on"></div><div class="k"></div></div></div>
+  <div class="rw" style="top:390px"><div class="tile" style="background:linear-gradient(145deg,#5AC8FA,#007AFF)"><span class="ico" data-i="pie-chart"></span></div>Chatlar boʻyicha<div class="tg" id="tg2b"><div class="on"></div><div class="k"></div></div></div>
+</div>
+<div id="okc" class="abs flexc" data-ui><div class="pl2 good"><span class="ico" data-i="shield-check"></span>Tokenlar nazoratda</div></div>
+
+<!-- 3. Ponytail -->
+<div id="h3" class="abs wcard hero" data-ui>
+  <div class="bar"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i><div class="url"><img src="icons/github.svg">github.com/DietrichGebert/ponytail</div></div>
+  <div class="head" style="background:linear-gradient(180deg,#EFEFF4,#F8F8FA)"><div class="ic"><img src="icons/ponytail-s.png" style="width:86%;height:86%;margin:7%"></div></div>
+  <div class="nm">Ponytail</div><div class="sb sec">Kamroq kod, aniq javob</div>
+</div>
+<div id="term" class="abs code" data-ui>
+  <div class="ch"><img src="icons/claude-c.svg">Claude Code<span class="fn">output</span></div>
+  <div class="lns mono" id="many">
+    <div class="ln"><span class="k">function</span> <span class="f">tozala</span><span class="p">(</span>royxat<span class="p">) {</span></div>
+    <div class="ln">  <span class="k">const</span> natija <span class="p">= [];</span></div>
+    <div class="ln">  <span class="k">for</span> <span class="p">(</span><span class="k">const</span> x <span class="k">of</span> royxat<span class="p">) {</span></div>
+    <div class="ln">    <span class="k">if</span> <span class="p">(</span>x <span class="p">!==</span> <span class="k">null</span><span class="p">) {</span></div>
+    <div class="ln">      natija<span class="p">.</span><span class="f">push</span><span class="p">(</span>x<span class="p">);</span></div>
+    <div class="ln">    <span class="p">}</span></div>
+    <div class="ln">  <span class="p">}</span> <span class="k">return</span> natija<span class="p">;</span></div>
+    <div class="ln"><span class="p">}</span></div>
+  </div>
+  <div class="lns mono" id="one">
+    <div class="ln"><span class="k">const</span> <span class="f">tozala</span> <span class="p">=</span> r <span class="p">=&gt;</span> r<span class="p">.</span><span class="f">filter</span><span class="p">(</span>Boolean<span class="p">);</span></div>
+  </div>
+  <div id="cnt7">8 qator</div>
+  <div id="cnt1"><span class="ico" data-i="check"></span>1 qator</div>
+</div>
+<div id="meter" class="abs wcard" data-ui>
+  <div class="row" style="top:56px"><div class="l"><div class="tile" style="background:linear-gradient(145deg,#34C759,#00A86B)"><span class="ico" data-i="target"></span></div>Aniqlik</div><div class="v tnum" style="color:#1C9A44">100%</div><div class="tr"><i id="m1" style="background:#34C759"></i></div></div>
+  <div class="row" style="top:290px"><div class="l"><div class="tile" style="background:linear-gradient(145deg,#FFB340,#FF9500)"><span class="ico" data-i="coins"></span></div>Token sarfi</div><div class="v tnum" id="m2v">100%</div><div class="tr"><i id="m2" style="background:#FF9500"></i></div></div>
+</div>
+<div id="minus" class="abs flexc tnum" data-ui>−50%</div>
+
+<!-- yakun: akkauntlar -->
+<div id="ig" class="abs wcard" data-ui>
+  <div class="lg flexc"><img src="icons/ig-w.svg"></div>
+  <div class="nm">@xeronza.ai</div><div class="sb sec">AI · video · skillar</div>
+  <div class="btn flexc" id="igb"><span class="ico" data-i="user-plus"></span>Obuna boʻlish</div>
+</div>
+<div id="tg2" class="abs wcard" data-ui><img src="icons/telegram-c.svg"><div class="nm">@XeronzaAI</div><div class="sb sec">Telegram kanal</div><div class="j flexc">Qoʻshilish</div></div>
+<div id="acts" class="abs flexc" data-ui>
+  <div class="a wcard flexc" id="like"><span class="ico" data-i="heart" id="hrt"></span>Layk</div>
+  <div class="a flexc" id="sub"><span class="ico" data-i="bell"></span>Obuna</div>
+</div>
+
+<script>
+const nz = s => s.normalize('NFC').toLowerCase().replace(/&\w+;/g, '').replace(/[^\p{L}\p{N}]/gu, '').replace(/[ʻʼ]/g, '');
+const WL = REEL.PHRASES.flatMap(p => p.words.map(w => ({ w: nz(w.w), t: w.start })));
+const at = (word, after = 0) => { const k = nz(word); const f = WL.find(x => x.t >= after - 0.01 && x.w.startsWith(k)); if (!f) { console.error('WORD NOT FOUND', word, after); return after; } return f.t; };
+const S = sel => gsap.utils.toArray(sel);
+const inUp = (el, t, o = {}) => tl.fromTo(el, { opacity: o.o ?? 0, y: o.y ?? 70, scale: o.s ?? 0.95 }, { opacity: 1, y: 0, scale: 1, ...SMOOTH }, t);
+const out = (el, t, y = -50) => tl.to(el, { opacity: 0, y, scale: 0.96, ...EXIT }, t);
+const pop = (el, t) => { tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.12 }, t); tl.fromTo(el, { scale: 0.4 }, { scale: 1, ...SNAPPY }, t); };
+const scaleX = (el, t, d, from = 0, to = 1, ease = 'power2.out') => tl.fromTo(el, { scaleX: from }, { scaleX: to, duration: d, ease }, t);
+
+gsap.set(['#h1','#graph','#msg','#reread','#reread2','#save','#h2','#dash','#ctrl','#okc','#h3','#term','#meter','#minus','#ig','#tg2','#acts','.di'], { opacity: 0 });
+
+/* dock */
+tl.fromTo('#dock', { opacity: 0.5, y: 50 }, { opacity: 1, y: 0, ...SMOOTH }, 0);
+tl.fromTo('#dpill', { opacity: 0.3, y: 30 }, { opacity: 1, y: 0, ...SMOOTH }, 0);
+counter($('dn'), 0, 0, 0, 0.01, 'none', '/3');
+const slot = (i, t) => { pop('#d' + i, t); counter($('dn'), i - 1, i, t, 0.01, 'none', '/3'); };
+function hero(id, tIn, tName, n) {
+  const first = tIn === 0;
+  inUp('#' + id, tIn, first ? { o: 0.55, y: 50 } : {});
+  tl.fromTo(`#${id} .ic`, { scale: first ? 0.75 : 0.6, opacity: first ? 0.6 : 0 }, { scale: 1, opacity: 1, ...SNAPPY }, first ? 0 : tIn + 0.08);
+  blurIn(`#${id} .nm`, tName - 0.05);
+  blurIn(`#${id} .sb`, tName + 0.12);
+  slot(n, tName + 0.1);
+}
+
+/* ===== 1. Graphify ===== */
+hero('h1', 0, at('graphify'), 1);
+const tU = at('u');
+out('#h1', tU - 0.2);
+inUp('#graph', tU);
+// graf: tugunlar va bog'lanishlar so'z bilan birga o'sadi
+const NODES = [[420,210],[230,120],[610,110],[150,290],[330,340],[520,330],[700,270],[90,150],[780,140],[260,220],[600,210],[440,80],[470,380]];
+const EDGES = [[0,1],[0,2],[0,4],[0,5],[0,9],[0,10],[1,7],[1,9],[1,11],[2,8],[2,11],[2,10],[3,9],[3,4],[4,12],[5,12],[5,6],[6,8],[6,10],[9,4],[10,5]];
+const svg = $('gsvg'), NS = 'http://www.w3.org/2000/svg';
+EDGES.forEach(([a, b], i) => { const l = document.createElementNS(NS, 'line'); l.setAttribute('x1', NODES[a][0]); l.setAttribute('y1', NODES[a][1]); l.setAttribute('x2', NODES[b][0]); l.setAttribute('y2', NODES[b][1]); l.setAttribute('class', 'e'); l.id = 'e' + i; svg.appendChild(l); });
+NODES.forEach(([x, y], i) => { const c = document.createElementNS(NS, 'circle'); c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('r', i === 0 ? 30 : 20); c.setAttribute('class', 'n'); c.id = 'n' + i; c.style.transformOrigin = `${x}px ${y}px`; svg.appendChild(c); });
+const tBor = at('boradi', tU);
+const gspan = tBor + 0.3 - (tU + 0.2);
+NODES.forEach((_, i) => tl.fromTo('#n' + i, { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1, ...SNAPPY }, tU + 0.2 + i * gspan / NODES.length));
+EDGES.forEach((e, i) => tl.fromTo('#e' + i, { opacity: 0 }, { opacity: 1, duration: 0.2 }, tU + 0.3 + Math.max(...e) * gspan / NODES.length));
+counter($('gn'), 0, NODES.length, tU + 0.2, gspan, 'none', '');
+// va natijada Claude har safar xabar yuborganingizda
+const tXab = at('xabar', tU);
+tl.fromTo('#msg', { opacity: 0, y: 60, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, ...SMOOTH }, tXab - 0.1);
+// hammasini boshdan qayta o'qib chiqishiga
+const tHam = at('hammasini', tXab), tHoj = at('hojat', tXab);
+tl.fromTo('#reread', { opacity: 0, y: 30 }, { opacity: 1, y: 0, ...SMOOTH }, tHam);
+S('#graph .e').forEach((e, i) => tl.to(e, { stroke: '#FF453A', duration: 0.12, yoyo: true, repeat: 1 }, tHam + 0.3 + i * 0.05));
+// hojat bo'lmaydi: chiziladi, grafdan faqat kerakli yo'l yonadi
+scaleX('#strike', tHoj - 0.05, 0.25);
+tl.to('#reread', { opacity: 0.5, duration: 0.2 }, tHoj + 0.2);
+tl.fromTo('#reread2', { opacity: 0, y: 30 }, { opacity: 1, y: 0, ...SMOOTH }, tHoj + 0.1);
+tl.to(['#e0', '#e8'], { stroke: '#34C759', strokeWidth: 10, duration: 0.25 }, tHoj + 0.05);
+tl.to(['#n0', '#n1', '#n11'], { fill: '#34C759', stroke: '#1C9A44', duration: 0.25 }, tHoj + 0.05);
+S('#graph .e').forEach((e, i) => { if (i !== 0 && i !== 8) tl.to(e, { opacity: 0.35, duration: 0.25 }, tHoj + 0.05); });
+// Testlarda 70% gacha token asragan
+const tTest = at('testlarda');
+out(['#graph', '#msg', '#reread', '#reread2'], tTest - 0.22);
+inUp('#save', tTest);
+const t70 = at('70', tTest), tAsr = at('asragan', tTest);
+counter($('sv'), 0, 70, tTest + 0.3, t70 + 0.35 - (tTest + 0.3), 'power2.out', '%');
+scaleX('#b1', tTest + 0.2, 0.4);
+scaleX('#b2', tTest + 0.3, 0.4);
+tl.to('#b2', { scaleX: 0.3, ...SMOOTH }, t70);
+counter($('b2v'), 100, 30, t70, 0.7, 'power2.out', '%');
+
+/* ===== 2. CodeBurn ===== */
+const t2 = at('ikkinchisi');
+out('#save', t2 - 0.22);
+hero('h2', t2, at('codeburn'), 2);
+const tU2 = at('u', t2 + 0.3);
+out('#h2', tU2 - 0.2);
+inUp('#dash', tU2);
+blurIn('#tkw', tU2 + 0.15);
+const qT = [at('qanchasi', tU2), at('qayerga', tU2), at('ketganini', tU2), at('koʻrsatib', tU2)];
+[['#q1', '#i1', 'p1', 46], ['#q2', '#i2', 'p2', 31], ['#q3', '#i3', 'p3', 15], ['#q4', '#i4', 'p4', 8]].forEach(([r, b, p, v], i) => {
+  tl.fromTo(r, { opacity: 0, x: -24 }, { opacity: 1, x: 0, ...SMOOTH }, qT[i] - 0.05);
+  scaleX(b, qT[i], 0.6);
+  counter($(p), 0, v, qT[i], 0.6, 'power2.out', '%');
+});
+gsap.set(['#q1', '#q2', '#q3', '#q4'], { opacity: 0 });
+// Natijaga qarab siz chatlaringiz tokenlarini nazorat qila olasiz
+const tNat = at('natijaga');
+out('#dash', tNat - 0.22);
+inUp('#ctrl', tNat);
+const tNaz = at('nazorat', tNat), tOla = at('olasiz', tNat);
+const slTo = 0.6;
+tl.fromTo('#sli', { scaleX: 1 }, { scaleX: slTo, ...SMOOTH, duration: 0.9 }, tNat + 0.6);
+tl.fromTo('#sth', { x: 0 }, { x: -752 * (1 - slTo), ...SMOOTH, duration: 0.9 }, tNat + 0.6);
+counter($('lim'), 100, 60, tNat + 0.6, 0.9, 'power2.out', '%');
+[['#tg1', tNaz - 0.1], ['#tg2b', tNaz + 0.25]].forEach(([g, t]) => {
+  tl.to(g + ' .k', { x: 54, ...SNAPPY }, t);
+  tl.to(g + ' .on', { opacity: 1, duration: 0.18 }, t);
+});
+// kirish chiqishdan oldin tugashi shart (bir xususiyatda ikki tween ustma-ust tushmasin)
+tl.fromTo('#okc', { opacity: 0 }, { opacity: 1, duration: 0.15 }, tNaz + 0.45);
+tl.fromTo('#okc', { y: 30 }, { y: 0, ...SNAPPY }, tNaz + 0.45);
+
+/* ===== 3. Ponytail ===== */
+const t3 = at('oxirgisi');
+out(['#ctrl', '#okc'], at('va', tOla) - 0.22);
+hero('h3', at('va', tOla), at('ponytail'), 3);
+const tU3 = at('u', t3 + 0.5);
+out('#h3', tU3 - 0.2);
+inUp('#term', tU3);
+gsap.set(['#one', '#cnt1'], { opacity: 0 });
+S('#many .ln').forEach((ln, i) => tl.fromTo(ln, { opacity: 0, x: -16 }, { opacity: 1, x: 0, ...SMOOTH }, tU3 + 0.1 + i * 0.12));
+tl.fromTo('#cnt7', { opacity: 0 }, { opacity: 1, duration: 0.2 }, tU3 + 0.9);
+const tOut = at('outputini', tU3), tYax = at('yaxshilaydi', tU3);
+// 8 qator bir qatorga yig'iladi
+S('#many .ln').forEach((ln, i) => tl.to(ln, { opacity: 0, y: -(i * 56) + 30, ...EXIT }, tOut + i * 0.03));
+tl.to('#cnt7', { opacity: 0, duration: 0.15 }, tOut);
+tl.fromTo('#one', { opacity: 0, y: 20, filter: 'blur(8px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', ...SMOOTH }, tOut + 0.3);
+pop('#cnt1', tYax);
+tl.to('#term', { height: 330, ...MORPH }, tOut + 0.25);
+// Aniqligini umuman yo'qotmagan holda token sarfini 50% gacha kamaytiradi
+const tAni = at('aniqligini');
+out('#term', tAni - 0.22);
+inUp('#meter', tAni);
+scaleX('#m1', tAni + 0.15, 0.6);
+scaleX('#m2', tAni + 0.25, 0.6);
+const t50 = at('50', tAni), tKam = at('kamaytiradi', tAni);
+tl.to('#m2', { scaleX: 0.5, ...SMOOTH, duration: 1.0 }, t50 - 0.1);
+counter($('m2v'), 100, 50, t50 - 0.1, 1.0, 'power2.out', '%');
+tl.fromTo('#minus', { opacity: 0 }, { opacity: 1, duration: 0.1 }, tKam);
+tl.fromTo('#minus', { scale: 0.5 }, { scale: 1, ...BOUNCY }, tKam);     // bitta asosiy lahza
+
+/* ===== yakun: akkauntlar (ovozdan keyin) ===== */
+const tEnd = tKam + 0.75;
+out(['#meter', '#minus'], tEnd - 0.2);
+tl.to(['#dock', '#dpill'], { opacity: 0, y: 40, ...EXIT }, tEnd - 0.2);
+tl.to('#caps', { opacity: 0, duration: 0.2 }, tEnd - 0.2);
+inUp('#ig', tEnd);
+tl.fromTo('#ig .lg', { scale: 0.5 }, { scale: 1, ...SNAPPY }, tEnd + 0.05);
+inUp('#tg2', tEnd + 0.2, { y: 50 });
+tl.fromTo('#acts', { opacity: 0, y: 40 }, { opacity: 1, y: 0, ...SMOOTH }, tEnd + 0.4);
+press($('igb'), tEnd + 1.0);
+press($('like'), tEnd + 1.3);
+tl.to('#like', { color: '#FF2D55', duration: 0.1 }, tEnd + 1.35);
+gsap.set('#hrt svg', { fill: 'none' });
+tl.to('#hrt svg', { fill: '#FF2D55', duration: 0.1 }, tEnd + 1.35);
+</script>
