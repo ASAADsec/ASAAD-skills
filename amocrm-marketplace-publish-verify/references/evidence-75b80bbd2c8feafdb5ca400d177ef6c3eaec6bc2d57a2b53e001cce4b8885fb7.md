@@ -1,0 +1,1 @@
+Owner note (quoted from the episode): «Описание после установки» — narx emas, qiymat: qaysi ishni yengillashtiradi. Agent edit in the same episode: `const V=...Описание после установки переписано: вместо цен — какую работу снимает каждый модуль; цены видны в «Каталоге модулей»...`; card HISTORY line: "tavsif narxsiz (modul foydasi)".

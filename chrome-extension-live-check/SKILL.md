@@ -26,6 +26,9 @@ A live browser check cannot run while no browser is paired. Do not report it as 
 16. A screenshot that shows another app's window means that window covers the tab. Bring the browser window forward with computer-use before the next screenshot, then verify the widget version from the page (`performance.getEntriesByType('resource')`), not from the screenshot alone.
 14. Verify a click on an amoCRM custom select with a real `left_click` on the ref, not a dispatched event. The page's own handlers and the widget's capture-phase listener can behave differently, and a real click is the only proof the list opens and its search field works.
 
+17. Setting the value of a React-controlled `<textarea>` or `<input>` from javascript_tool: assigning `.value` alone shows the text, but the app's state keeps the old value. Use the native prototype setter, then dispatch the events: `Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value').set.call(el,text)` (use `HTMLInputElement` for inputs), then dispatch `input`, `change` and `blur` with `bubbles:true`. Read `el.value.length` back from the page to confirm.
+18. A tab listed by `tabs_context_mcp` earlier in the session can disappear after the owner restarts or reconnects the browser; the list then shows only `chrome://newtab`. Open the working URL in a new tab with `tabs_create_mcp` or `navigate`, and do not treat the earlier work as lost until the owner confirms.
+
 ## Real clicks on live pages
 
 - `element.click()` from javascript_tool can report success and still do nothing, because the handler listens in another phase or on pointer events. Use a real pointer click at the element's visible centre.
