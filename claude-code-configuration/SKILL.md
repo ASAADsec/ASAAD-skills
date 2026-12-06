@@ -1,6 +1,6 @@
 ---
 name: claude-code-configuration
-description: Use when adding a Claude Code allow rule, a second account, or a local HTTP MCP server such as one served by a desktop app.
+description: Use when adding a Claude Code allow rule, second account, local MCP server, or plugin marketplace.
 category: setup
 ---
 
@@ -44,3 +44,14 @@ Pitfalls:
 2. Register at user scope so every project sees it: `claude mcp add --scope user --transport http NAME URL --header "X-Client-Id: ..."`, then check with `claude mcp get NAME`.
 3. `× Failed to connect` with `ECONNREFUSED` means nothing is listening on that port. Start the app, confirm the port with `Test-NetConnection 127.0.0.1 -Port <port>`, then run `claude mcp get` again.
 4. Its tools appear only in new conversations. An open conversation keeps the tool list it started with, so tell the user to start a new one.
+
+## Install plugin marketplaces from GitHub
+
+Register the marketplace, read its real plugin names, install `<plugin>@<marketplace>`, and verify. Never assume the repo name is the plugin name.
+
+1. Register each repo: `claude plugin marketplace add <owner>/<repo>`. The registered marketplace name can differ from the repo name; read the success line.
+2. Read plugin names from `.claude-plugin/marketplace.json` (`plugins[].name`). The install id is `<plugin>@<marketplace>`.
+3. Before enabling, read each `hooks/hooks.json`. Hooks run in every project; if the token cost is not worth it, install and then `claude plugin disable <id>`, and tell the owner.
+4. Install with `claude plugin install <id>`, then confirm with `claude plugin list`.
+5. Plugin skills appear only after Claude Code restarts. Say so in the final reply.
+6. If the owner says to install after other work, defer every install to the last step.

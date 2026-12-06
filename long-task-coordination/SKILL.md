@@ -1,0 +1,22 @@
+---
+name: long-task-coordination
+description: Use when waiting on a background job or a long task.
+category: workflow
+---
+
+# Long tasks: wait on the job, keep the user posted
+
+Never chain `sleep N` in front of another command. Wait for the job's completion, and send a progress line while tool calls run.
+
+## Waiting on background jobs
+
+- The shell rejects `sleep N` chained before another command. Do not work around the block with shorter sleeps.
+- Start long commands with `run_in_background: true`, then wait for the completion notification and read the output file once it finishes.
+- To poll a condition, use Monitor with an until-loop: `until <check>; do sleep 2; done`.
+- Keep the turn open until the job exits, then report its result.
+
+## Progress during long tool runs
+
+- After several tool calls with no text, send one short line in the user's language: what you are doing now and what is left. One or two sentences.
+- At each finished step, send its result (passed, failed, which file changed).
+- Do not wait for the user to ask "what is happening?". The final report replaces the progress lines.

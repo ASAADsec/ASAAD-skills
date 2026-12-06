@@ -1,10 +1,10 @@
 ---
 name: chrome-extension-live-check
-description: Use when Claude in Chrome is not connected, or when a browser screenshot times out (CDP Page.captureScreenshot) during a live check.
+description: Use when Claude in Chrome is not connected, a screenshot times out, or a live click misfires.
 category: browser-automation
 ---
 
-# When the Chrome extension is not connected
+# Live browser checks: connection, screenshots, real clicks
 
 A live browser check cannot run while no browser is paired. Do not report it as passed.
 
@@ -23,3 +23,15 @@ A live browser check cannot run while no browser is paired. Do not report it as 
 12. When probing many repeated cards on one page (for example a settings grid where each card has its own «Настроить» button), do not climb a fixed number of ancestors from the button and check its text: the ancestor can wrap the whole grid, so every card reads as the same one. Climb until the ancestor contains exactly one action button, then read the heading from that card. After opening each form, read its heading from the form itself; a text slice taken after `← Назад` can still show the previous form's heading, and then every probe reports the same name.
 13. A javascript_tool loop that opens and checks many items can exceed the tool timeout and lose the whole run. Store results on `window`, run them in chunks of about 10 items per call, and read the stored array at the end.
 14. Verify a click on an amoCRM custom select with a real `left_click` on the ref, not a dispatched event. The page's own handlers and the widget's capture-phase listener can behave differently, and a real click is the only proof the list opens and its search field works.
+
+## Real clicks on live pages
+
+- `element.click()` from javascript_tool can report success and still do nothing, because the handler listens in another phase or on pointer events. Use a real pointer click at the element's visible centre.
+- Before clicking, scroll the element into view and check it is visible (non-zero size, `offsetParent` not null). An off-screen ref can land on a neighbouring field.
+- If `.click()` reports ok but the UI does not change, do not retry it in a loop. Click at the element's coordinates, then read the page again.
+- Confirm the result from the page text after a moment, not from the click call.
+- Before any submit or destructive control, run one read-only check of what the click would act on.
+- Refs go stale when the page re-renders. Run `find` again right before each click; for a section already visited, navigate to its URL.
+- Keep each browser `wait` at 10 seconds or less per action.
+- Do not act on repeated cards by index: each save re-renders the list and the indices shift. Find the card by its visible name and re-read the page after each step.
+- A button ref can resolve to a parent group spanning every card. Pick the smallest container whose text holds exactly one wanted button, and check its name matches the row you mean.

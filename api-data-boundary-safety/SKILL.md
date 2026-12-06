@@ -1,6 +1,6 @@
 ---
 name: api-data-boundary-safety
-description: Use when parsing text fields that may contain the separator, or polling paged event feeds that have a page size limit.
+description: Use when parsing delimited text, polling paged event feeds, or writing an API payload fixture.
 category: api-integration
 ---
 
@@ -34,3 +34,10 @@ A wrong field count or a skipped page raises no error, so verify the boundary wi
 Tests before trusting a cursor: a burst larger than the cap is processed exactly once across several ticks; same-second ties are neither duplicated nor lost; a restart mid-burst resumes from the saved cursor; the backfill guard holds.
 
 Test set, and the endpoint probe example: references/event-feed-cursor-details.md.
+
+## Fixtures that mock an API payload
+
+- Before a filter or test relies on a field of a third-party payload, read one real response from the live API. Copy its shape and sentinel values into the fixture. Do not infer fields from memory or a neighbouring endpoint.
+- A field the filter reads (for example `created_by`) must be in the fixture with the live value, including the sentinel for automated actors (such as `0` for a robot), not an absent key. A fixture that omits it passes a filter that breaks in production.
+- Put the sample's source (endpoint and date) in a comment beside the fixture.
+- After shipping, run the same filter on one live record and report the count, not only green tests.

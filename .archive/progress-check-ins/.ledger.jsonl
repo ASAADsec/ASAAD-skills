@@ -1,1 +1,2 @@
 {"action": "create", "reason": "The user asked \"nima bo'lyapti ?\" during a long test-fix loop, and the runtime sent a silent-turn reminder. A standing habit of short progress lines prevents both.", "evidence": "references/evidence-21e82161c0c2d51bc9aedc00f7c2fd9789ee9072b9beb855a2d6b2fe1943ced2.md"}
+{"action": "delete", "reason": "Absorbed into long-task-coordination as the progress section.", "evidence": "references/evidence-cdb5b417d85be0f7d7e55519c4460044f0d0383b8b3e9cf8fe8aecd9b5071374.md", "absorbed_into": "long-task-coordination"}

@@ -1,0 +1,1 @@
+{"action": "create", "reason": "Waiting on background jobs and giving progress during long tool runs are one class: keeping a long task moving and visible. Two narrow skills become labeled sections of one umbrella.", "evidence": "references/evidence-0000840acf75a0d510ea01fc3469d7e70eee421b56a5d24da9f4a2992b804993.md"}
