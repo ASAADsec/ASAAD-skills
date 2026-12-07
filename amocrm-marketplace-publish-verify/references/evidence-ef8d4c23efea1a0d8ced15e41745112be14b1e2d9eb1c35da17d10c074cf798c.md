@@ -1,0 +1,4 @@
+[browser] mcp__claude-in-chrome__file_upload -> "Cannot upload \"C:\\Users\\iSSUser\\.claude\\msolution-hammasi\\Claude\\ms_iiko\\dist\\widget.zip\": only files this session is allowed to read can be uploaded. Ask the user to share the file with this session, or to add its folder with /add-dir."
+[assistant] "Faqat kerakli ruxsatni («Доступ к данным аккаунта») belgilayman, qolganlari kerak emas."
+[javascript_tool result] "crm=true notifications=false files=false files_delete=false users_add=false users_activate=false users_deactivate=false amma=false"
+[assistant] "amoCRM `[REDACTED:pii:email]` pochtasiga 6 xonali kod yubordi. ... Kodni o'sha oynaga kiritib, «Подтвердить» ni bosing. Kod va parolni men kiritmayman."

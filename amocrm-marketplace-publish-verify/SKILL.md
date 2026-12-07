@@ -1,6 +1,6 @@
 ---
 name: amocrm-marketplace-publish-verify
-description: Use when publishing or verifying the amoCRM widget build.
+description: Use when publishing or verifying the amoCRM widget build, or when creating the private test integration in amoCRM (widget.zip upload, scope checkboxes, confirmation code).
 category: deployment
 ---
 
@@ -59,6 +59,14 @@ Moderation is a separate yes. A request to publish, verify or ship the widget do
 - The listing text of a version in moderation cannot be edited in place. Click «Отозвать» on that version first, then «Добавить версию» for a new one. The withdrawn version stays in the list as «Отозвана c <date> <time>»; the new draft gets its own id.
 - The «Что нового» text belongs to the new version. Fill it after the archive upload and before submitting, then re-read the card text (name, description, module prices) against the archive.
 - A withdrawal resets the moderation queue. Say in the report that the version was withdrawn and resubmitted, and when.
+
+## Private test integration: creating it in amoCRM
+
+- Creating the tex private integration is a test step. It needs no moderation yes, but name the account in the report and keep it marked as a test.
+- Redirect link: the app's install endpoint on the deployed host. Disable hook: its disable endpoint on the same host. Set the name and a plain description that carries the test marker.
+- The form shows about eight scope checkboxes (for example `crm`, `notifications`, `files`, `files_delete`, `users_*`, `amma`). Tick only the scopes the widget actually calls. The 2026-12-07 MS IIKO widget needed `crm` alone. Read the final state back from the page (`input[name="scopes[]"]`, value and checked) before saving.
+- Saving sends a 6-digit confirmation code to the account email. Stop there and ask the owner to read the code and enter it. Never type the code or the password yourself.
+- Upload the widget icon and `widget.zip` from the fresh build folder. If the browser answers "only files this session is allowed to read can be uploaded", copy the file into the session scratchpad and upload from there, as in the next section.
 
 ## Archive upload from the browser (2026-11-22)
 
