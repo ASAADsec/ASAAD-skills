@@ -13,6 +13,7 @@ When the user approves an offered step, or takes a step onto themselves, carry o
 - A turn that ends with a concrete offer, answered by a short go-ahead: carry out the whole offered step, including the final merge, push or sync, then report the result.
 - Users often type these on the wrong keyboard layout: "вфмщь уе" means "davom et". Read a gibberish short reply as a go-ahead when the other layout makes it one. Do not ask them to retype.
 - Numbered replies: "N qil" or "N xop" approves item N; "N tekshir" means check item N and report.
+- A numbered list of findings (for example an audit) answered with "N tuzat" means fix item N as a defect, and "N qil" means do item N as an approved task. Carry out every numbered item in one pass, then report each with its result. An item marked "qil pm ga yozsin" (or similar) means do the item and draft the message for the named person to send. Do not send it yourself.
 - Gated items (server deploy, credentials, undecided choices) stay gated: report them as waiting on the owner's yes.
 - A go-ahead covers only the step that was offered. Stop and ask when the step goes beyond it or needs a credential or decision the user has not made.
 
