@@ -69,6 +69,7 @@ Moderation is a separate yes. A request to publish, verify or ship the widget do
 - Upload the widget icon and `widget.zip` from the fresh build folder. If the browser answers "only files this session is allowed to read can be uploaded", copy the file into the session scratchpad and upload from there, as in the next section.
 - The install form's authorization code is single-use. If the token exchange answers 400, do not reuse the code and do not send a partial one: on 2026-12-08 a clipped code was sent and the exchange failed again. Delete the widget and reinstall for a fresh code, copying the full code from the page with javascript_tool instead of retyping it. Have the server log amoCRM's error body before the next try.
 - If «Установить» gives no visible reply, read the page and the server log before clicking again. On 2026-12-08 the first click never reached the server.
+- When you replay an install code by hand, do not put it in a URL query string. A GET with `?code=` writes the code into the server's access log. Send it in a POST body, mask it as `code=***` in every quote and log line, and treat a code that went into a URL as used.
 
 ## Archive upload from the browser (2026-11-22)
 
