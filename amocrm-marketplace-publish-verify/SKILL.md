@@ -83,6 +83,8 @@ Moderation is a separate yes. A request to publish, verify or ship the widget do
 - A normal navigation or F5 can keep the old runtime even after the bump, while the served script is already new. Hard-reload (Ctrl+Shift+R), then read `performance.getEntriesByType('resource')` and confirm a `plat/runtime` entry carries `v=<new version>`. Judge the change only after that check; a page still on the old `v=` is not testing the new build.
 - After loading the live install window, read the browser console filtered to the script (`onlyErrors`, pattern `script\.js`). A `ReferenceError` names the version in the URL, which confirms the new file is the one running.
 - `node --check` and the unit tests passed while the live widget threw `ReferenceError: $box is not defined`. A syntax check does not catch undefined names; only the loaded page does.
+- Images the widget shows need their own version query too. After the 1.0.10 upload, an updated logo under the same path still showed the old picture until the widget referenced `logo_small.png?v=<version>`. Read the served `src` (`img.getAttribute('src')`) and `naturalWidth` from the settings page to confirm.
+- In the install window, the save button («Загрузить интеграцию», class `js-save-integration`) and the archive input (`input[name=widget-archive]`) can be hidden. Find them by selector or `find`, then `file_upload`. Confirm the new build by fetching `script.js?v=<version>` with `cache:'no-store'` and checking a string only the new build contains.
 
 ## Line endings before the build
 
