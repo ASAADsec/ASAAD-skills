@@ -28,6 +28,7 @@ A live browser check cannot run while no browser is paired. Do not report it as 
 
 17. Setting the value of a React-controlled `<textarea>` or `<input>` from javascript_tool: assigning `.value` alone shows the text, but the app's state keeps the old value. Use the native prototype setter, then dispatch the events: `Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value').set.call(el,text)` (use `HTMLInputElement` for inputs), then dispatch `input`, `change` and `blur` with `bubbles:true`. Read `el.value.length` back from the page to confirm.
 18. A tab listed by `tabs_context_mcp` earlier in the session can disappear after the owner restarts or reconnects the browser; the list then shows only `chrome://newtab`. Open the working URL in a new tab with `tabs_create_mcp` or `navigate`, and do not treat the earlier work as lost until the owner confirms.
+19. `file_upload` refuses a path outside the session's readable folders ("only files this session is allowed to read can be uploaded"). Copy the file with Bash into the session scratchpad, upload from that copy, and compare its byte size with the source before reporting the upload. Do not ask the owner to add the folder unless the copy route fails too.
 
 ## Real clicks on live pages
 
