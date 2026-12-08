@@ -104,3 +104,10 @@ Moderation is a separate yes. A request to publish, verify or ship the widget do
 - If the account has the widget installed and active but amoCRM draws no left-menu item, the client cannot reach the module. Reinstalling does not fix it, and a server deploy does not fix it.
 - Fix in the widget, not the server: the public package must add its own menu button when the menu has no `/widget_page/<code>` link, and must not add one where amoCRM already shows its item. Ship it as a new archive version, with a test for the public build.
 - Until that archive is uploaded and moderated, say the account stays without a menu entry. Do not claim it is fixed.
+
+## Listing card: gallery slots and secret screenshots (2026-12-08)
+
+- Each gallery slot has its own file input (`input[type=file][name=tour_image]`). Uploading into an occupied slot replaces the picture already there. To add a picture, list the inputs with their `value` and slot caption, then upload into the one whose value is empty. Confirm the slot count afterwards.
+- Gallery slides can show in a different order from the one intended. Check the order after the upload and name any difference in the report.
+- Confirm each listing image by byte size against the local file, as with the archive.
+- The «Ключи» tab shows the secret key in a modal when it is generated. Do not take screenshots while that modal is open. If one was taken, tell the owner and offer to rotate the key before the next install.
