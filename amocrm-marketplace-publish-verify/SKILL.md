@@ -92,6 +92,7 @@ Moderation is a separate yes. A request to publish, verify or ship the widget do
 - `journalctl -u amo_report2 --since "<time>" --no-pager | grep -v OPTIONS | grep plat` — look for the install line with the account id, then `GET /amo/plat/me` and `/amo/plat/kb` returning 200.
 - If the install line exists but no `/amo/plat/` requests follow, the open amoCRM tab is probably running the old widget. Ask the user to hard-reload (Ctrl+F5) or reopen amoCRM, then re-check the logs.
 - The left menu item is drawn by amoCRM itself, so its presence does not prove the widget loaded. Only the server requests do.
+- The lead card's widget container may carry no id. Search the page's widget registry for the widget's code instead: an id check gave a false negative on 2026-12-07, when the widget was registered and running.
 - Until the public listing is live, each client gets a private integration in its own amoCRM (see the 2026-11-14 entry in HISTORY.md).
 
 ## Public install with no left-menu item

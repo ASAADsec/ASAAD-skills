@@ -1,0 +1,2 @@
+Arxivdagi `script.js` da CRLF yo'q ekan (0 ta), u toza. Lekin tekshiruv qo'shishda `build.py` ni buzib qo'ydim, uni tuzataman.
+Amomarket moderatsiyasi `script.js` dagi CRLF'ni rad etadi, shuning uchun arxivni tekshiraman.
