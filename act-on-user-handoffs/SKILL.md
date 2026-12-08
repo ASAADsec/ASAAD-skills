@@ -27,6 +27,7 @@ When the user approves an offered step, or takes a step onto themselves, carry o
 - Continue every item that does not depend on that step.
 - For unanswered open questions, take the safest default (one that cannot damage live data or send messages), implement it, and list each choice with its reason so it can be reversed.
 - Never invent the result of the pending step. Mark only the dependent items as waiting, and name the exact input needed.
+- Give the location in the same message that asks for the step: the exact page or URL, the field or button, and the exact reply to send back. A message that said only "enter the token in the tex settings" got a "where?" reply on 2026-12-08.
 - Still stop for money-spending or irreversible actions, live publishing or deploys not explicitly offered, and anything that bypasses a protection gate.
 - Report only what was observed: "staged" or "pushed" is not "working". Verify live state before claiming a feature works.
 
