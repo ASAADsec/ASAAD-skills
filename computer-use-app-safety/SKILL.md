@@ -16,6 +16,7 @@ Take a fresh screenshot before every tap, tap one target at a time, and stop as 
 - Never send a phone number, email, address, location, or code to a bot, form, or third party unless the owner has said yes to that exact share.
 - A mis-tap that sends one is an incident. Say so at once: what was sent, to whom. Then stop before any further tap.
 - A bot asking for a phone number, location, or SMS code is a stop point. Ask the owner first.
+- A share-phone or share-location dialog, including one opened inside a bot's mini-app, gets no taps at all. Its «Отмена» / «Cancel» button can still send the number. On 2026-12-08 a tap on such a button in the Bellissimo bot flow sent the owner's Telegram number; the agent reported it at once and stopped.
 
 ## Writes
 - When exploring a live bot or shop, do not place an order or submit a form unless asked. An owner note such as «faqat zakazs berma» (only don't place an order) means exactly that.
