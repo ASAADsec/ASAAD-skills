@@ -29,8 +29,11 @@ Steps:
    If the owner gave a go for a CI-free deploy, the marker write and ms-deploy are allowed only because of that go. List the local checks that passed, say that the CI check was skipped by the owner's go, and name the marker SHA you wrote, why, and the ms-deploy output line. A report that leaves the marker out is incomplete. The go covers only the commit named in the ask; a later commit needs its own go.
 
 5. Content on a multi-locale site: after the deploy, fetch the live page for each locale you edited (uz and ru, plus any subpages). Grep each for the new anchor or string, and grep for the old string that must be gone. Report both counts, not only that the page returns 200.
+   For a change that touches layout, also load each live page at a phone width (390px) in headless Playwright with a `pageerror` listener, and report the page-error count and `document.documentElement.scrollWidth > innerWidth` (horizontal overflow). On 2026-12-09 the uz/ru home and platforma pages came back with no errors and no overflow.
 
 6. CI concurrency on master: the `ci-${{ github.ref }}` group with `cancel-in-progress: true` cancels a running master deploy when the next push lands. A cancelled `git reset` on the VPS left `index.lock` behind. Keep `cancel-in-progress` on for pull_request only (`${{ github.event_name == 'pull_request' }}`). If the deploy log shows `VPS_KNOWN_HOSTS not set`, the host key is unverified (TOFU); tell the owner to add the known_hosts secret.
+
+A Browser E2E (Playwright) failure that names a dialog or navigation clash ("Dialog.accept: Cannot accept dialog which is already handled!", "Navigation ... is interrupted by another navigation") is a flake in the test, not in the pushed code. On 2026-12-09 `gh run rerun <id> --failed` passed every job and the deploy job ran. Rerun the failed jobs once, wait for the green result, and report both attempts. The commit still waits for a passing exit code.
 
 Deploy steps and the rollback path are in DEPLOY_VPS.md §6.
 
