@@ -1,0 +1,1 @@
+Variantlar: «Бесплатно» va «Внешняя оплата». Biz obunani o'zimiz olamiz (amoCRM orqali emas), shuning uchun to'g'risi «Внешняя оплата». Shuni tanlayman.

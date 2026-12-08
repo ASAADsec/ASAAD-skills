@@ -106,6 +106,11 @@ Moderation is a separate yes. A request to publish, verify or ship the widget do
 - Fix in the widget, not the server: the public package must add its own menu button when the menu has no `/widget_page/<code>` link, and must not add one where amoCRM already shows its item. Ship it as a new archive version, with a test for the public build.
 - Until that archive is uploaded and moderated, say the account stays without a menu entry. Do not claim it is fixed.
 
+## Payment type on the listing (2026-12-08)
+
+- For a paid app where the owner takes the subscription outside amoCRM, set «Тип оплаты» to «Внешняя оплата». «Бесплатно» on a paid widget is a wrong listing. Keep «Продавать через amoCRM» off in that case.
+- The card text must state the same external price and trial as the code, then check it against the archive before the moderation yes.
+
 ## Listing card: gallery slots and secret screenshots (2026-12-08)
 
 - Each gallery slot has its own file input (`input[type=file][name=tour_image]`). Uploading into an occupied slot replaces the picture already there. To add a picture, list the inputs with their `value` and slot caption, then upload into the one whose value is empty. Confirm the slot count afterwards.
