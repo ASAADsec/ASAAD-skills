@@ -26,4 +26,6 @@ Never chain `sleep N` in front of another command. Wait for the job's completion
 - A background agent that was running when the session ended comes back as `stopped` with no completion record. Its work may already be committed.
 - Before relaunching it, check its worktree: `git log --oneline <base>..HEAD` and `git status --short`. Commits on the branch are partial progress; keep them.
 - Resume the same agent with SendMessage and state what is already committed and what remains, instead of starting the task over.
+- If the agent worked in the shared checkout there is no branch to compare. Run `git status --short` and list the modified and deleted files it left, and check that none belong to another session before resuming. In one restart episode the leftover state was 9 deleted and 13 modified files; the resumed agent continued from them.
+- Treat a subagent's final report as a claim. Before committing, re-run the test suite, the linter, and a conflict-marker grep on the changed files yourself. The report that said "nothing committed, 2062 passed" was confirmed by that rerun, and only then was the commit made.
 - Tell the owner which commits existed and which were resumed. Do not call the task lost until the worktree has been checked.
