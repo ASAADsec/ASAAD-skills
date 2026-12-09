@@ -41,6 +41,7 @@ When the user approves an offered step, or takes a step onto themselves, carry o
 
 - When the owner says to finish the unfinished work and then shut the machine down, finish every in-progress item that can end in this session, and start no new long job.
 - If anything is still running, or is waiting on the owner's input, do not schedule the shutdown. Report what is open and ask. Shutting down ends open sessions and background agents.
+- A bare "davom et" is not the shutdown order. When you asked "shut the machine down now?" and the reply is "davom et" or any other reply that does not name the shutdown, keep working and ask again. Schedule it only on an explicit yes to that question.
 - When nothing is left, schedule the shutdown as ordered and report the final state in one short list.
 
 ## Your own waits stay in the turn

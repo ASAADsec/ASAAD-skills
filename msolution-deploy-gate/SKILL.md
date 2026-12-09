@@ -30,6 +30,8 @@ Steps:
 4. In the final report, separate "committed and pushed" from "live on the site".
    If the owner gave a go for a CI-free deploy, the marker write and ms-deploy are allowed only because of that go. List the local checks that passed, say that the CI check was skipped by the owner's go, and name the marker SHA you wrote, why, and the ms-deploy output line. A report that leaves the marker out is incomplete. The go covers only the commit named in the ask; a later commit needs its own go.
 
+Routes a deploy retires: check each one for its expected status. A retired route should return 410 and a kept route its 200. On 2026-12-09 (commit 4a10014) `/amo/install` returned 410, `/amo/plat/catalog` and `/health` returned 200. A 410 on a retired route is the pass, not an error.
+
 5. Content on a multi-locale site: after the deploy, fetch the live page for each locale you edited (uz and ru, plus any subpages). Grep each for the new anchor or string, and grep for the old string that must be gone. Report both counts, not only that the page returns 200.
    For a change that touches layout, also load each live page at a phone width (390px) in headless Playwright with a `pageerror` listener, and report the page-error count and `document.documentElement.scrollWidth > innerWidth` (horizontal overflow). On 2026-12-09 the uz/ru home and platforma pages came back with no errors and no overflow.
 

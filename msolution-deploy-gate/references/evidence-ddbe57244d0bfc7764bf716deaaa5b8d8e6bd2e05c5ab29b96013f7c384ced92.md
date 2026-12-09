@@ -1,0 +1,1 @@
+rc=0 ... Deploy to VPS: success /health 200 /amo/install 410 /amo/plat/catalog 200
