@@ -8,7 +8,7 @@ category: deployment
 
 Never assume which build is in moderation or live. Confirm it from the project history and the archive, then tell the user what was checked.
 
-Moderation is a separate yes. A request to publish, verify or ship the widget does not authorize sending it to amoMarket moderation. The owner also wants a new archive tested on the tex private integration before it goes to moderation: on 2026-12-06, right after a 2.4.13 submission had gone through, the owner wrote «BRINCHI TEKSHIR KEYIN YUBORMAIZ» (test first, do not send after). Test on tex first, then ask for the yes. Stop before «Отправить на проверку» and ask for an explicit yes that names the version. The owner has stopped a moderation submission with «yoq moderatsiyaga meni ruxsatimsiz chiqarma» (do not send me to moderation without my permission), so the yes must come from the current conversation.
+Moderation is a separate yes. A request to publish, verify or ship the widget does not authorize sending it to amoMarket moderation. Upload and withdraw requests («yukla», «otzyv qil») do not authorize «Отправить на проверку» either: the submit click needs a yes that names the version. The owner also wants a new archive tested on the tex private integration before it goes to moderation: on 2026-12-06, right after a 2.4.13 submission had gone through, the owner wrote «BRINCHI TEKSHIR KEYIN YUBORMAIZ» (test first, do not send after). Test on tex first, then ask for the yes. Stop before «Отправить на проверку» and ask for an explicit yes that names the version. The owner has stopped a moderation submission with «yoq moderatsiyaga meni ruxsatimsiz chiqarma» (do not send me to moderation without my permission), so the yes must come from the current conversation.
 
 ## Which build went to moderation
 
@@ -58,6 +58,7 @@ Moderation is a separate yes. A request to publish, verify or ship the widget do
 
 - The listing text of a version in moderation cannot be edited in place. Click «Отозвать» on that version first, then «Добавить версию» for a new one. The withdrawn version stays in the list as «Отозвана c <date> <time>»; the new draft gets its own id.
 - The «Что нового» text belongs to the new version. Fill it after the archive upload and before submitting, then re-read the card text (name, description, module prices) against the archive.
+- The form has a second text box, «Что нового (для модератора)» (`textarea[name=moderate_text]`). It is separate from the public «Что нового» and has no length limit shown. Fill it in the same pass. Set the value, dispatch input, change, keyup and blur events, then read `.value.length` back. It should tell the reviewer how to test the widget (a demo iiko account or a contact for one), not only what changed.
 - A withdrawal resets the moderation queue. Say in the report that the version was withdrawn and resubmitted, and when.
 
 ## Private test integration: creating it in amoCRM
