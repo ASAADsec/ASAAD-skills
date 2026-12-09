@@ -37,6 +37,12 @@ When the user approves an offered step, or takes a step onto themselves, carry o
 
 - When the auto-mode classifier denies a step (for example adding a Startup shortcut), do not retry it through another tool or route. Give the user the exact manual steps in a few lines, keep the rest of the task going, and say the step is theirs.
 
+## Finish the leftovers, then shut down
+
+- When the owner says to finish the unfinished work and then shut the machine down, finish every in-progress item that can end in this session, and start no new long job.
+- If anything is still running, or is waiting on the owner's input, do not schedule the shutdown. Report what is open and ask. Shutting down ends open sessions and background agents.
+- When nothing is left, schedule the shutdown as ordered and report the final state in one short list.
+
 ## Your own waits stay in the turn
 
 - When the result you need is a background job, a log still filling, or a deploy you started, keep polling in the same turn (sleep, read, check) until it finishes or a decision is needed. Do not end with "I'll continue when it lands"; the user then has to write "davom et" to get the work moving.
