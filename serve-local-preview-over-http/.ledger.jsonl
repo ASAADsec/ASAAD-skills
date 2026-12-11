@@ -1,0 +1,1 @@
+{"action": "create", "reason": "Browser page tools did not load the local generated preview file; serving the folder over localhost worked. The pitfall that the background cd does not carry over is easy to repeat, so the working pattern is captured as a skill.", "evidence": "references/evidence-470274fa5769a7f9d7b3c6282c9913ce7f550c4e0908e4520cc6b5f330710716.md"}

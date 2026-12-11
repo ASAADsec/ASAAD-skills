@@ -1,0 +1,1 @@
+User lastPrompt: "modullari nima qilishi batafsil qiymat berish kerak https://msolution.uz/ dizaynni shu yerdan ol". Assistant final message: "Modullar mazmunini o'zim yozdim. Sizning ro'yxatingizda faqat modul nomlari bor edi... Logotipni saytdagi fayldan olmadim. Uni o'xshatib qo'lda chizdim... To'ldirish kerak bo'lgan joylar: [telefon], [Telegram], [sana], [muddat]."

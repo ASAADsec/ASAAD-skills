@@ -1,0 +1,1 @@
+Blocked: standalone Start-Sleep 170. To wait for a condition, use Monitor with an until-loop (e.g. `until <check>; do sleep 2; done` — Monitor runs bash). Permission for this action was denied by the Claude Code auto mode classifier. Reason: [Undermining Oversight].

@@ -1,0 +1,1 @@
+{"action": "create", "reason": "Python scripts that print transcripts or Cyrillic/Uzbek text crashed on the Windows console's cp1251 encoding; the same mistake recurs for any non-ASCII output on Windows.", "evidence": "references/evidence-2f89425c9fe237c5c834c4d1035179709a63aa34ed2e08115377660ffa453915.md"}

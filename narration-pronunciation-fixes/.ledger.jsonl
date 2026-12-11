@@ -1,0 +1,1 @@
+{"action": "create", "reason": "A TTS voice read a brand name and an apostrophe-less Uzbek word wrong, and the owner had to flag both by ear. The agent cannot hear the audio, so the fix and the verification path need to be a standing procedure for future narration.", "evidence": "references/evidence-4fbf64499b799524949106287d7f20cb1fd5a9fbd6a91e2a9f12388a97764cf5.md"}

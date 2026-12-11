@@ -1,0 +1,1 @@
+{"action": "create", "reason": "A PowerShell pipeline moving tar over ssh was rewritten to use cmd /c after corruption, and sync.ps1 failed on git stderr treated as NativeCommandError. This is a distinct class from setup-script pitfalls and is not covered by a live skill.", "evidence": "references/evidence-cc080dab4232917c575160ccedea0f18ca3792d704c9dd43aa02a417727118b2.md"}
