@@ -13,8 +13,6 @@ When the user approves an offered step, or takes a step onto themselves, carry o
 - A turn that ends with a concrete offer, answered by a short go-ahead: carry out the whole offered step, including the final merge, push or sync, then report the result.
 - Users often type these on the wrong keyboard layout: "вфмщь уе" means "davom et". Read a gibberish short reply as a go-ahead when the other layout makes it one. Do not ask them to retype.
 - Numbered replies: "N qil" or "N xop" approves item N; "N tekshir" means check item N and report.
-- A numbered list of findings (for example an audit) answered with "N tuzat" means fix item N as a defect, and "N qil" means do item N as an approved task. Carry out every numbered item in one pass, then report each with its result. An item marked "qil pm ga yozsin" (or similar) means do the item and draft the message for the named person to send. Do not send it yourself.
-- "shu yerda qil" ("do it here") after you proposed a separate session for a stage: do the stage in this session. If opening the session is refused, do not retry it; split the stage across parallel subagents and finish it here.
 - Gated items (server deploy, credentials, undecided choices) stay gated: report them as waiting on the owner's yes.
 - A go-ahead covers only the step that was offered. Stop and ask when the step goes beyond it or needs a credential or decision the user has not made.
 
@@ -29,20 +27,12 @@ When the user approves an offered step, or takes a step onto themselves, carry o
 - Continue every item that does not depend on that step.
 - For unanswered open questions, take the safest default (one that cannot damage live data or send messages), implement it, and list each choice with its reason so it can be reversed.
 - Never invent the result of the pending step. Mark only the dependent items as waiting, and name the exact input needed.
-- Give the location in the same message that asks for the step: the exact page or URL, the field or button, and the exact reply to send back. A message that said only "enter the token in the tex settings" got a "where?" reply on 2026-12-08.
 - Still stop for money-spending or irreversible actions, live publishing or deploys not explicitly offered, and anything that bypasses a protection gate.
 - Report only what was observed: "staged" or "pushed" is not "working". Verify live state before claiming a feature works.
 
 ## A permission check blocks an action
 
 - When the auto-mode classifier denies a step (for example adding a Startup shortcut), do not retry it through another tool or route. Give the user the exact manual steps in a few lines, keep the rest of the task going, and say the step is theirs.
-
-## Finish the leftovers, then shut down
-
-- When the owner says to finish the unfinished work and then shut the machine down, finish every in-progress item that can end in this session, and start no new long job.
-- If anything is still running, or is waiting on the owner's input, do not schedule the shutdown. Report what is open and ask. Shutting down ends open sessions and background agents.
-- A bare "davom et" is not the shutdown order. When you asked "shut the machine down now?" and the reply is "davom et" or any other reply that does not name the shutdown, keep working and ask again. Schedule it only on an explicit yes to that question.
-- When nothing is left, schedule the shutdown as ordered and report the final state in one short list.
 
 ## Your own waits stay in the turn
 
