@@ -23,6 +23,7 @@ Every module gets its own slide that says what the buyer does, what they get, an
 - Prices, seat counts, dates, contacts and guarantees come from the owner. Never invent them. Use a visible bracketed placeholder such as [sana] and list every placeholder in the final message.
 - Module outcomes the owner gave only as titles are drafts. Mark them as drafts in the final message and list every claim the brief did not contain.
 - Write in the language the buyer uses. If the request is in Uzbek, the deck is in Uzbek.
+- Any count printed on a slide (skills, modules, seats, lessons) is counted from its source on the day of publishing. Never carry it over from an earlier draft: a count copied from the previous version went stale when the source changed. Put the counted figure in the final message.
 
 ## Brand and assets
 

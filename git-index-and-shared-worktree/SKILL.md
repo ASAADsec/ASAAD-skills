@@ -1,6 +1,6 @@
 ---
 name: git-index-and-shared-worktree
-description: Use when git fails with index.lock File exists errors or Filename too long on git add, when a git stash, pull --rebase, cherry-pick, worktree remove or branch delete runs in a shared worktree, or to commit only your own hunk in a shared worktree.
+description: Use when git fails with index.lock File exists errors or Filename too long on git add, when a git stash, pull --rebase, cherry-pick, worktree remove or branch delete runs in a shared worktree, or to commit only your own hunk in a shared worktree, or when subagents edit one checkout in parallel.
 category: git-workflow
 ---
 
@@ -9,6 +9,12 @@ category: git-workflow
 Never clear a git lock while a git process is alive, and never `git add` a file that holds another session's uncommitted hunks.
 
 Staged files are not private: the index is shared by every session on the worktree, so another session's plain `git commit` sweeps everything staged into its own commit. Stage, check `git diff --cached --stat`, and commit in one step, or commit with explicit paths (`git commit -- <paths>`). If a staged file has already been swept into someone else's commit, tell that session and the owner; do not rewrite the shared history to undo it. Before any commit, run `git status`: if any path shows `UU`, `AA` or `DD`, stop. Put the gate in the same command as the commit, so an `&&` chain cannot skip it: `test -z "$(git status --porcelain | grep -E '^(UU|AA|DD)')" && test ! -e .git/MERGE_HEAD && git commit -m "..."`. A failed gate stops the chain before the commit. Another session's merge is half-finished, and a plain commit completes that merge and pushes it. Wait for that session or tell the owner. An empty `git diff --cached --name-only` does not prove the index is clean: unmerged paths are not staged, so check `git status --porcelain` for `^UU|^AA|^DD` and `.git/MERGE_HEAD` together, and re-check after the commit before pushing. A commit that already swept a merge into history is not undone here; report it to the owner and the other session.
+
+## Parallel subagents on one checkout
+
+- Split the work by path so no two agents touch the same file. Each brief lists the directories that agent owns and says it must not run `git add`, `git commit` or `git push`.
+- Subagents report the files they changed. The primary session reads each diff, runs the full test suite, then commits with explicit paths (`git commit -- <paths>`) so no other session's hunks are swept in.
+- After a session restart a background agent's report can be missing. Run `git status` and `git diff --stat` first to see what is actually on disk, then resume the agent with a message that lists what is done and what is not. Do not assume the work is missing or finished.
 
 ## Stale index.lock
 
@@ -32,6 +38,10 @@ When the local branch has commits the remote lacks (`git log --oneline origin/ma
 1. `git worktree add -b <topic> <dir> origin/master`
 2. Edit and commit inside `<dir>`, then `git push origin <topic>:master`.
 3. `git worktree remove <dir>`, then `git branch -d <topic>`. `-d` warns that the branch is not merged into HEAD; that is expected, because the local master was left as it was.
+
+## Sync with an explicit ref
+
+`git pull --rebase` can fail with `fatal: Cannot rebase onto multiple branches`, and `--autostash` adds more risk. Run `git fetch -q origin && git rebase origin/main` instead, then confirm with `git status -sb` that the branch is no longer ahead or behind.
 
 ## Never stash to sync a shared worktree
 
