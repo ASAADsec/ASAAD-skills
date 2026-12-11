@@ -1,0 +1,1 @@
+{"action": "create", "reason": "The bot silently did nothing for some clients: one had no report chat set, one lost its weekly group, one manager never pressed /start. No skill covers diagnosing a client whose delivery silently failed, so this is a new class-level skill.", "evidence": "references/evidence-cd62f45979653b1a2558d802c9d7e3b9f4841f3dfe499e71139a34da4c6f4601.md"}

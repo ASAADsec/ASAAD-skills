@@ -1,0 +1,1 @@
+{"action": "create", "reason": "amo_report hardening lesson: amoCRM switches a webhook off after a 4xx, so hook and paylink routes must not return 4xx for bad or oversized bodies, while other POST routes may return 400 JSON. Distinct from the polling-cursor skill.", "evidence": "references/evidence-0163949c8b5fce1a301651516db1acf53061cb4f92b654156c62e865cdcaf03a.md"}

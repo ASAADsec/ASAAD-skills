@@ -1,0 +1,3 @@
+{"st":89735726,"tags":["trigtest"],"notes":["Сделка распределена на Технический Пользователь (MS PLATFORM, распределение заявок).","☑️ Чек-лист этапа не выполнен (MS PLATFORM) — сделка возвращена. Отметьте пункты в карточке."]}
+[javascript_tool:javascript_exec] true,true
+Trigger ishladi: bitim «Переговоры» da qoldi va «trigtest» tegi qo'shildi. (after real checklist clicks and a page-context REST PATCH to status 89735726)

@@ -1,0 +1,1 @@
+{"action": "create", "reason": "A timed/poll-based amoCRM rule (formula or trigger) compares lead updated_at and re-ran on its own PATCH. The lesson is class-level (any rule that writes a lead it also watches) and was not covered by existing amo guard or backfill skills.", "evidence": "references/evidence-a2b0f4a51d3aacd2f5edc989eb6865d279a96ade8450f5238bf7625503cc7965.md"}

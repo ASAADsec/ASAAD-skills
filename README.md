@@ -10,5 +10,7 @@ O'rnatish: kerakli papkani `~/.claude/skills/` ichiga ko'chiring.
 `_plugins/<plagin>`: o'rnatilgan plaginlar skilllarining nusxasi (boshqa mualliflarniki).
 Video, rasm, audio, shrift va 1 MB dan katta fayllar kirmaydi: to'liq versiyasi uchun plaginni o'rnating.
 
+_project/<skill>: loyiha skilllari (amoCRM, MS Report, msolution.uz, Meta reklama). Server va mijoz ma'lumotlari yashirilgan. Sinxronlash bu papkaga tegmaydi.
+
 Kirmaganlar:
 - `gstack`: alohida repo, https://github.com/garrytan/gstack
