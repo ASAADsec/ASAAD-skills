@@ -12,5 +12,8 @@ Video, rasm, audio, shrift va 1 MB dan katta fayllar kirmaydi: to'liq versiyasi 
 
 _project/<skill>: loyiha skilllari (amoCRM, MS Report, msolution.uz, Meta reklama). Server va mijoz ma'lumotlari yashirilgan. Sinxronlash bu papkaga tegmaydi.
 
+2026-12-12: ochiq repolardan 4 979 ta skill qo'shildi (MIT / Apache-2.0). Manba va litsenziyalar: [THIRD_PARTY.md](THIRD_PARTY.md).
+Litsenziyasi tarqatishga ruxsat bermaydigan 21 tasi `.gitignore` da.
+
 Kirmaganlar:
 - `gstack`: alohida repo, https://github.com/garrytan/gstack
