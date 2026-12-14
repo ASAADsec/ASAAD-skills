@@ -1,0 +1,1 @@
+{"action": "create", "reason": "The agent navigated to a different page while the user was mid-edit in a web form, and the user's unsaved token text was lost. The rule applies to any live browser session where the user is typing into a form.", "evidence": "references/evidence-ac8ca394935e786c293f404188804e40d46a08986d27dfa57c2e91661d9570ce.md"}

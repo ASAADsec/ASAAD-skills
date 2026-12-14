@@ -14,3 +14,5 @@ _project/<skill>: loyiha skilllari (amoCRM, MS Report, msolution.uz, Meta reklam
 
 Kirmaganlar:
 - `gstack`: alohida repo, https://github.com/garrytan/gstack
+
+`_library/<egasi>__<repo>`: GitHub'dagi top skill, plagin va modlar (14.12.2026, 226 manba repo, ~8.3 ming skill, ~1.5 ming plagin). Faqat ruxsat beruvchi litsenziyalar, har papkada asl LICENSE va SOURCE.md (manba, commit). Ro'yxat va holat: `_library/INDEX.md`. Hammasini bir yo'la o'rnatmang: kerakli bittasini `~/.claude/skills/` ga ko'chiring.
