@@ -1,0 +1,15 @@
+{
+  "preset": "frontend",
+  "skills": [
+    "oma-architecture",
+    "oma-brainstorm",
+    "oma-design",
+    "oma-frontend",
+    "oma-unslop",
+    "oma-pm",
+    "oma-qa",
+    "oma-orchestration",
+    "oma-debug",
+    "oma-scm"
+  ]
+}

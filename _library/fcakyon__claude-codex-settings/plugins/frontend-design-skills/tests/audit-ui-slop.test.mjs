@@ -1,0 +1,1474 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { RULES, audit, maskSource } from "../skills/product-ui-design/scripts/audit-ui-slop.mjs";
+
+const CLI = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  "../skills/product-ui-design/scripts/audit-ui-slop.mjs",
+);
+
+function fixture(t, files) {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "ui-slop-"));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  for (const [rel, content] of Object.entries(files)) {
+    const full = path.join(root, rel);
+    fs.mkdirSync(path.dirname(full), { recursive: true });
+    fs.writeFileSync(full, content);
+  }
+  return root;
+}
+
+function runAudit(t, files, opts = {}) {
+  const root = fixture(t, files);
+  return { root, ...audit({ paths: [root], ...opts }) };
+}
+
+test("maskSource masks comments across JSX apostrophes, regex literals, switch labels, and Vue blocks", () => {
+  const src = [
+    '// .alert { border-left: 4px solid red; border-radius: 8px; }',
+    'const url = "https://example.com"; /* transition: all; */',
+    'const cls = "rounded-xl border-l-4 border-amber-500";',
+    "<!-- <aside class='border-s-2 border-primary'>ignored</aside> -->",
+    "<p>It's ready</p> {/* <div className=\"transition-all\" /> */}",
+    "const sep = /`/;",
+    "// <div className=\"rounded-xl border-l-4 border-amber-500\" />",
+    "switch (n) { case 1:// border-left: 4px solid red;\n  break; }",
+  ].join("\n");
+  const masked = maskSource(src, ".tsx");
+  assert.equal(masked.split("\n").length, src.split("\n").length);
+  assert.ok(!masked.includes("transition: all"));
+  assert.ok(!masked.includes("border-left: 4px"));
+  assert.ok(!masked.includes("border-s-2"));
+  assert.ok(!masked.includes("border-amber-500\" />"));
+  assert.ok(masked.includes("https://example.com"));
+  assert.ok(masked.includes('const cls = "rounded-xl border-l-4 border-amber-500"'));
+
+  const vueSrc = [
+    '<template><p>Don\'t break</p></template>',
+    '<script setup lang="ts">',
+    '// const old = "<div class=\\"transition-all\\" />";',
+    "</script>",
+    '<style lang="scss">',
+    "// .old { border-left: 4px solid red; }",
+    "</style>",
+  ].join("\n");
+  const vueMasked = maskSource(vueSrc, ".vue");
+  assert.equal(vueMasked.split("\n").length, vueSrc.split("\n").length);
+  assert.ok(!vueMasked.includes("transition-all"));
+  assert.ok(!vueMasked.includes("border-left: 4px"));
+});
+
+test("rounded-accent-border and left-accent-bar handle CSS cascades, @media, styled-components, Tailwind brackets, JSX expressions, and exemptions", (t) => {
+  const result = runAudit(t, {
+    "styles.css": `
+.alert {
+  border: 1px solid var(--border);
+  border-inline-start: 3px solid var(--note);
+  border-radius: 10px;
+}
+.alert--warning { border-inline-start-color: var(--warn); }
+.split-edit {
+  border-left: 2px solid var(--border);
+  border-radius: 0 999px 999px 0;
+}
+.reset-left {
+  border-left: 4px solid #3b82f6;
+  border-left: 0;
+  border-radius: 12px;
+}
+.reset-radius {
+  border-radius: 10px;
+  border-radius: 0;
+  border-left: 4px solid #3b82f6;
+}
+.caret {
+  width: 0;
+  height: 0;
+  border-top: 6px solid var(--primary);
+  border-radius: 2px;
+}
+.top-card {
+  border: 1px solid var(--border);
+  border-top: 4px solid #3b82f6;
+  border-radius: 12px;
+}
+.nested-card {
+  border-radius: 10px;
+  @media (prefers-color-scheme: dark) {
+    border-left: 4px solid #f59e0b;
+  }
+}
+.thin-accent { border-left: 1px solid #3b82f6; }
+.toc a[aria-current="true"] { border-left: 2px solid var(--accent); }
+blockquote { border-left: 3px solid var(--border-strong); padding-left: 16px; }
+.strip-card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--primary); }
+.inset-card { box-shadow: inset 4px 0 0 #3b82f6; }
+.grad-card { background: linear-gradient(90deg, #00e2b4 4px, transparent 4px); }
+`,
+    "Card.tsx": `
+import styled from "styled-components";
+const BadStyled = styled.div\`border-left: 4px solid #ef4444; border-radius: 10px;\`;
+const CommentedStyled = styled.div\`/* .fake { border-left: 4px solid #ef4444; border-radius: 10px; } */\`;
+export function Card() {
+  return (
+    <>
+      <div className="rounded-xl border border-border border-l-4 border-l-amber-500 p-4">Alert</div>
+      <div
+        style={{
+          borderRadius: 10,
+          borderLeft: "4px solid #ef4444",
+        }}
+      >Inline</div>
+      <div className="border-l border-[#3b82f6] pl-3">Arb color 1px</div>
+      <div className="rounded-r-lg border-l border-border pl-3">Right-only radius</div>
+      <div className="rounded-xl rounded-l-none border-l border-border pl-3">Split reset radius</div>
+      <div className={\`rounded-lg border \${on ? "border-primary" : "border-white/10"}\`}>All-side border</div>
+      <div className={\`prefix } \${on ? "rounded-xl border-l-4 border-amber-500" : ""}\`}>Braces inside template</div>
+      <input onChange={(e) => e.target.value.replace(/'/g, "")} className="rounded-xl border-l-4 border-amber-500" />
+      <aside className="border-s-2 border-primary ps-5">Distinction</aside>
+      <div className="ml-9 border-l-2 border-separator py-1 pl-3">Nested details</div>
+      <div className="lg:border-l lg:border-separator lg:pl-6">Column divider</div>
+      <div className="relative pl-4 before:absolute before:left-0 before:inset-y-0 before:w-1 before:bg-indigo-500" />
+      <div className="flex"><span className="w-1 self-stretch bg-rose-500" /><p>Row</p></div>
+      <div className="shadow-[inset_3px_0_0_#10b981] pl-3">Shadow bar</div>
+      <div data-style="transition: all 150ms ease;" data-class="border-l-4 border-amber-500 rounded-xl" />
+    </>
+  );
+}
+`,
+    "email.html": `<table><tr><td width="4" bgcolor="#2563eb"></td><td>Body</td></tr></table>`,
+    "Row.swift": `
+struct Row: View {
+  var body: some View {
+    HStack { Text("Title") }
+      .overlay(alignment: .leading) {
+        Rectangle().fill(Color.orange).frame(width: 3)
+      }
+    Text("Input")
+      .overlay(alignment: .leading) { Text("Placeholder") }
+    Capsule().fill(Color.gray)
+      .overlay(alignment: .leading) {
+        GeometryReader { geo in Capsule().frame(width: geo.size.width * 0.5) }
+      }
+  }
+}`,
+    "callout.svg": `<svg viewBox="0 0 320 96"><rect x="0" y="8" width="4" height="80" fill="#2563eb" /><rect x="16" y="8" width="280" height="80" fill="#f8fafc" /></svg>`,
+    "icon.svg": `<svg viewBox="0 0 24 24"><rect x="2" y="2" width="3" height="20" fill="#2563eb" /></svg>`,
+  });
+
+  const hits = result.findings.map((f) => `${path.basename(f.file)}:${f.line}:${f.rule}:${f.confidence}`);
+  assert.deepEqual(hits, [
+    "callout.svg:1:left-accent-bar:review",
+    "Card.tsx:3:rounded-accent-border:fix",
+    "Card.tsx:8:rounded-accent-border:fix",
+    "Card.tsx:12:rounded-accent-border:fix",
+    "Card.tsx:15:left-accent-bar:fix",
+    "Card.tsx:19:rounded-accent-border:fix",
+    "Card.tsx:20:rounded-accent-border:fix",
+    "Card.tsx:21:left-accent-bar:fix",
+    "Card.tsx:22:left-accent-bar:review",
+    "Card.tsx:24:left-accent-bar:fix",
+    "Card.tsx:25:left-accent-bar:fix",
+    "Card.tsx:26:left-accent-bar:fix",
+    "email.html:1:left-accent-bar:fix",
+    "Row.swift:5:left-accent-bar:fix",
+    "styles.css:4:rounded-accent-border:fix",
+    "styles.css:7:left-accent-bar:fix",
+    "styles.css:9:left-accent-bar:review",
+    "styles.css:20:left-accent-bar:fix",
+    "styles.css:30:rounded-accent-border:fix",
+    "styles.css:36:rounded-accent-border:fix",
+    "styles.css:39:left-accent-bar:fix",
+    "styles.css:42:left-accent-bar:fix",
+    "styles.css:43:left-accent-bar:fix",
+    "styles.css:44:left-accent-bar:fix",
+  ]);
+
+  const inlineHit = result.findings.find((f) => f.file.endsWith("Card.tsx") && f.line === 12);
+  assert.match(inlineHit.example, /^style=\{\{/);
+  const twHit = result.findings.find((f) => f.file.endsWith("Card.tsx") && f.line === 8);
+  assert.match(twHit.example, /className=/);
+  const swiftHit = result.findings.find((f) => f.file.endsWith("Row.swift"));
+  assert.match(swiftHit.example, /^\.background\(/);
+  const cssHit = result.findings.find((f) => f.file.endsWith("styles.css") && f.line === 4);
+  assert.match(cssHit.example, /color-mix\(/);
+});
+
+test("sibling AI-slop rules cover both Tailwind and CSS while keeping subtle highlights, nav blur, and SVG paths clean", (t) => {
+  const longPath = "M0 0 " + "L10 10 ".repeat(350);
+  const result = runAudit(t, {
+    "effects.css": `
+.grad-title { background: linear-gradient(90deg, #818cf8, #ec4899); background-clip: text; color: transparent; }
+.blob { position: absolute; filter: blur(64px); }
+.glass { backdrop-filter: blur(24px); background: rgba(255, 255, 255, 0.08); }
+header.nav-bar { position: sticky; backdrop-filter: blur(24px); }
+.neon { box-shadow: 0 0 28px 0 rgba(168, 85, 247, 0.55); }
+.neutral-zero-spread { box-shadow: 0 0 24px 0 rgba(0, 0, 0, 0.5); }
+.zero-alpha { box-shadow: 0 0 24px rgba(168, 85, 247, 0); }
+article:hover { transform: scale(1.05); }
+.avatar { &:hover { transform: scale(1.08); } }
+.reset-trans { transition: all 150ms ease; transition: opacity 150ms ease; }
+`,
+    "Landing.tsx": `
+export function Landing() {
+  return (
+    <main>
+      <svg viewBox="0 0 24 24"><path d="${longPath}" /></svg>
+      <div className="pointer-events-none fixed -top-24 left-1/2 size-96 rounded-full bg-purple-500/30 blur-3xl" />
+      <p className="inline-flex items-center gap-2 text-xs uppercase tracking-widest">
+        <span className="size-2 rounded-full bg-emerald-400 animate-ping" />
+        PLATFORM · V2
+      </p>
+      <h1 className="bg-gradient-to-r from-indigo-400 to-pink-500 bg-clip-text text-transparent">Headline</h1>
+      <div className="rounded-xl bg-white/10 backdrop-blur-xl p-6">Heavy glass card</div>
+      <div className="rounded-xl bg-white/10 backdrop-blur-none p-6">Reset blur card</div>
+      <header className="sticky top-0 border-b backdrop-blur-xl">Allowed sticky nav</header>
+      <div className="fixed inset-0 bg-black/80 backdrop-blur-2xl">Allowed modal scrim</div>
+      <div className="rounded-xl border border-primary shadow-[0_0_32px_rgba(0,226,180,0.12)]">Subtle card highlight</div>
+      <div className="rounded-xl border border-purple-500 shadow-[0_0_32px_rgba(168,85,247,0.55)]">Garish neon glow</div>
+      <a href="/go" className="rounded-xl border p-4 transition-all hover:scale-105">Zoom card</a>
+      <button type="button" className="transition-colors">🚀 Launch app</button>
+      <span className={\`size-1.5 rounded-full bg-current \${recording ? "animate-pulse" : ""}\`} />
+      <span className="size-1.5 rounded-full bg-current" />
+      <p>Copy can mention ✨ in running text.</p>
+    </main>
+  );
+}
+`,
+  });
+
+  const got = result.findings.map((f) => `${path.basename(f.file)}:${f.line}:${f.rule}:${f.confidence}`);
+  assert.deepEqual(got, [
+    "effects.css:2:gradient-text:review",
+    "effects.css:3:ambient-gradient-blob:review",
+    "effects.css:4:heavy-glass-panel:review",
+    "effects.css:6:neon-glow-shadow:review",
+    "effects.css:9:hover-scale-card:review",
+    "Landing.tsx:6:ambient-gradient-blob:review",
+    "Landing.tsx:7:pulsing-kicker-badge:review",
+    "Landing.tsx:8:pulsing-kicker-badge:review",
+    "Landing.tsx:11:gradient-text:review",
+    "Landing.tsx:12:heavy-glass-panel:review",
+    "Landing.tsx:17:neon-glow-shadow:review",
+    "Landing.tsx:18:hover-scale-card:review",
+    "Landing.tsx:18:transition-all:fix",
+    "Landing.tsx:19:emoji-as-ui-icon:review",
+    "Landing.tsx:20:pulsing-kicker-badge:review",
+  ]);
+  const coveredElsewhere = new Set([
+    "tight-label-box",
+    "rounded-accent-border",
+    "left-accent-bar",
+    "header-legal-link",
+    "decorative-brand-pill",
+    "text-only-feature-grid",
+    "crowded-row-actions",
+    "unaligned-inline-icon",
+    "detached-account-logout",
+    "layout-containment-trap",
+  ]);
+  for (const rule of RULES) {
+    assert.ok(result.findings.some((f) => f.rule === rule) || coveredElsewhere.has(rule));
+  }
+});
+
+test("review catches tactical eyebrows and decorative navigation emoji while leaving content alone", (t) => {
+  const { root, findings } = runAudit(t, {
+    "Page.tsx": [
+      '<p className="eyebrow font-mono uppercase tracking-wider">01 // OVERVIEW</p>',
+      '<p className="font-mono uppercase tracking-widest">02 — CONFIGURATION MODULE</p>',
+      '<p className="eyebrow font-mono uppercase">// SYSTEM STATUS: OPTIMAL</p>',
+      '<nav aria-label="Main"><a href="/projects"><span aria-hidden="true">🚀</span> Projects</a></nav>',
+      '<a href="/post">🚀 Launch notes</a>',
+      '<nav aria-label="Folders"><a href="/done">✅ Completed</a><a href="/favorite" aria-label="Favorites">⭐</a></nav>',
+      '<nav aria-label="Topics"><a href="/emoji">Using 🚀 in release notes</a></nav>',
+      '<p className="font-mono uppercase tracking-widest">01 / 12</p>',
+      '<p className="eyebrow font-mono uppercase">STEP 01 / PROFILE</p>',
+      '<p className="font-mono">// Example comment</p>',
+      '// <p className="eyebrow font-mono uppercase">01 // COMMENTED OUT</p>',
+      '<p className="eyebrow font-mono uppercase">',
+      '  // SYSTEM STATUS: OPTIMAL',
+      '</p>',
+      '<p className="eyebrow font-mono uppercase"><span>01</span> // OVERVIEW</p>',
+      '// <p>',
+      '// Example close </p><button>🎉 Save</button>',
+      'const snippet = "<nav>"',
+      'export const outside = <a href="/post">🚀 Launch notes</a>',
+      '<nav>{showReference && "</nav>"}Browse<a className="transition-all" href="/projects">🚀 Projects</a ></nav>',
+      'const label = <p>Projects</p> // Example close </p><button>🎉 Save</button>',
+      '<nav><p>Label // <b>notes</b></p></nav>',
+      'const small = min<nav > max',
+      '<a href="/notes">🚀 Release notes</a>',
+      '<table><tr><th>✅</th><td>Done</td></tr><tr><th>❌</th><td>Missing</td></tr></table>',
+    ].join("\n"),
+    "Text.html": '<textarea><nav><a href="/sample">🚀 Sample markup</a></nav></textarea>\n<a href="/notes">🚀 Release notes</a>',
+  });
+
+  assert.deepEqual(findings.map(({ line, rule, confidence }) => [line, rule, confidence]), [
+    [1, "pulsing-kicker-badge", "review"],
+    [2, "pulsing-kicker-badge", "review"],
+    [3, "pulsing-kicker-badge", "review"],
+    [4, "emoji-as-ui-icon", "review"],
+    [12, "pulsing-kicker-badge", "review"],
+    [15, "pulsing-kicker-badge", "review"],
+    [20, "emoji-as-ui-icon", "review"],
+    [20, "transition-all", "fix"],
+  ]);
+  assert.deepEqual(audit({ paths: [root], rules: ["transition-all"] }).findings, findings.filter(({ rule }) => rule === "transition-all"));
+});
+
+test("ui-slop-ignore, file filtering, text output, --help, --rule, --include-tests, and exit codes behave cleanly", (t) => {
+  const root = fixture(t, {
+    "Card.tsx": `
+// ui-slop-ignore: ROUNDED-ACCENT-BORDER
+export const a = <div className="rounded-xl border-l-4 border-amber-500 transition-all p-4" />;
+// ui-slop-ignore round-accent-border
+export const typo = <button className="transition-all">Typo still warns</button>;
+// ui-slop-ignore
+export const b = <button className="transition-all">Save</button>;
+<p>ui-slop-ignore should not work outside comments</p>
+export const c = <button className="transition-all">Save</button>;
+`,
+    "Card.test.tsx": `export const t = <aside className="border-s-2 border-primary ps-5" />;`,
+    "tests/fixture.css": `.x { transition: all 150ms ease; }`,
+    "vendor.min.js": `const c = "rounded-xl border-l-4 border-amber-500 transition-all";`,
+  });
+
+  const defText = spawnSync(process.execPath, [CLI, root], { encoding: "utf8" });
+  assert.equal(defText.status, 1);
+  assert.match(defText.stdout, /Card\.tsx\n\s+L3\s+transition-all\s+\[fix\]/);
+  assert.match(defText.stdout, /L5\s+transition-all\s+\[fix\]/);
+  assert.match(defText.stdout, /L9\s+transition-all\s+\[fix\]/);
+  assert.match(defText.stdout, /3 findings \(3 fix, 0 review\) across 1 of 1 files\./);
+
+  const minSkip = spawnSync(process.execPath, [CLI, path.join(root, "vendor.min.js"), "--json"], { encoding: "utf8" });
+  assert.equal(minSkip.status, 0);
+  assert.equal(JSON.parse(minSkip.stdout).files, 0);
+
+  const withTests = spawnSync(process.execPath, [CLI, root, "--include-tests", "--json"], { encoding: "utf8" });
+  assert.equal(withTests.status, 1);
+  const parsed = JSON.parse(withTests.stdout);
+  assert.equal(parsed.files, 3);
+  assert.ok(parsed.findings.some((f) => path.basename(f.file) === "fixture.css" && f.rule === "transition-all"));
+  assert.ok(parsed.findings.some((f) => path.basename(f.file) === "Card.test.tsx" && f.rule === "left-accent-bar"));
+
+  const help = spawnSync(process.execPath, [CLI, "--help"], { encoding: "utf8" });
+  assert.equal(help.status, 0);
+  assert.match(help.stdout, /Usage: audit-ui-slop\.mjs/);
+  assert.equal(RULES.every((r) => help.stdout.includes(r)), true);
+
+  const clean = spawnSync(process.execPath, [CLI, root, "--rule", "gradient-text"], { encoding: "utf8" });
+  assert.equal(clean.status, 0);
+
+  const badRule = spawnSync(process.execPath, [CLI, root, "--rule", "nonexistent"], { encoding: "utf8" });
+  assert.equal(badRule.status, 2);
+  assert.match(badRule.stderr, /Unknown rule 'nonexistent'/);
+
+  const missingPath = spawnSync(process.execPath, [CLI, path.join(root, "nope")], { encoding: "utf8" });
+  assert.equal(missingPath.status, 2);
+  assert.match(missingPath.stderr, /Path not found/);
+});
+
+test("header-legal-link catches privacy, terms, legal, and KVKK links in header or top-bar nav while sparing footer and settings", (t) => {
+  const result = runAudit(t, {
+    "HeaderCases.tsx": `
+export function HeaderCases() {
+  return (
+    <div>
+      <header className="border-b">
+        <a href="/privacy">Gizlilik Politikası</a>
+        <Link to="/terms">Terms of Service</Link>
+        <NavLink to="/legal">Legal</NavLink>
+        <button type="button" onClick={openKvkk}>KVKK</button>
+        <Button variant="ghost" onPress={openCookie}>Cookie Policy</Button>
+        <a href="/kullanim-kosullari">Kullanım Koşulları</a>
+        <button type="button" onClick={openI18n}>{t("nav.privacy")}</button>
+        <Link to={routes.legal.terms}>{copy.terms}</Link>
+        <a href="/legal-cases">Legal Cases</a>
+        <button type="button">Search terms</button>
+        <a href="/pricing">Pricing</a>
+      </header>
+      <nav className="sticky top-0 border-b bg-white px-6">
+        <Link to="/">Acme</Link>
+        <Link to="/privacy">Privacy</Link>
+      </nav>
+      <footer>
+        <nav aria-label="Legal">
+          <a href="/privacy">Privacy</a>
+          <Link to="/terms">Terms of Service</Link>
+          <a href="/kvkk">KVKK</a>
+          <a href="/gizlilik">Gizlilik Politikası</a>
+        </nav>
+      </footer>
+      <div className="border-t py-6">
+        <nav aria-label="Footer">
+          <a href="/privacy">Privacy Policy</a>
+        </nav>
+      </div>
+      <main>
+        <nav aria-label="Settings">
+          <Link to="/settings/privacy">Privacy settings</Link>
+          <button type="button">Privacy</button>
+        </nav>
+      </main>
+      <aside>
+        <nav>
+          <a href="/terms">Terms</a>
+        </nav>
+      </aside>
+      <article>
+        <header>
+          <h2>Update</h2>
+          <a href="/blog/privacy">Read more</a>
+        </header>
+      </article>
+      {/* <header><a href="/privacy">Commented out</a></header> */}
+    </div>
+  );
+}
+`,
+    "SearchNav.tsx": '<header><nav className="border-b"><a href="/">Home</a><button>{search.terms}</button></nav></header>',
+    "HeaderTemplate.vue": `
+<template>
+  <header>
+    <a href="/info">{{ t("footer.privacy") }}</a>
+  </header>
+  <footer>
+    <a href="/privacy">Privacy</a>
+  </footer>
+</template>
+`,
+  });
+
+  const hits = result.findings
+    .filter((f) => f.rule === "header-legal-link")
+    .map((f) => `${path.basename(f.file)}:${f.line}:${f.confidence}`);
+  assert.deepEqual(hits, [
+    "HeaderCases.tsx:6:fix",
+    "HeaderCases.tsx:7:fix",
+    "HeaderCases.tsx:8:fix",
+    "HeaderCases.tsx:9:fix",
+    "HeaderCases.tsx:10:fix",
+    "HeaderCases.tsx:11:fix",
+    "HeaderCases.tsx:12:fix",
+    "HeaderCases.tsx:13:fix",
+    "HeaderCases.tsx:20:fix",
+    "HeaderTemplate.vue:4:fix",
+  ]);
+});
+
+test("decorative-brand-pill catches static dot eyebrows and header lockup pills while sparing interactive triggers and semantic status", (t) => {
+  const result = runAudit(t, {
+    "BrandPills.tsx": `
+export function BrandPills() {
+  return (
+    <div>
+      <header className="border-b px-6 py-3">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-2.5">
+            <a href="/" className="flex items-center gap-2 font-semibold">
+              <BrandLogo className="size-6" />
+              <span>Acme</span>
+            </a>
+            <span className="rounded-full border border-teal-200 bg-teal-50 px-2.5 py-0.5 text-xs text-teal-800">Enterprise</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <div className="flex size-8 items-center justify-center rounded-lg bg-teal-600 font-bold text-white">A</div>
+            <span className="font-semibold">Acme</span>
+            <Chip color="success" variant="soft" className="rounded-full">Enterprise</Chip>
+          </div>
+          <div className="flex items-center gap-2">
+            <a href="/"><BrandLogo /><span>App</span><Badge color="teal" className="bg-teal-50">Workspace</Badge></a>
+            <button type="button" className="rounded-full bg-teal-50 px-2.5 py-0.5 text-xs">Enterprise</button>
+            <a href="/pricing" className="rounded-full bg-teal-50 px-3 py-1 text-xs">Pro</a>
+            <button type="button" aria-haspopup="menu" className="inline-flex items-center gap-1 rounded-full bg-teal-50 px-2.5 py-0.5 text-xs">
+              <span>Enterprise</span>
+              <ChevronDown className="size-3.5" />
+            </button>
+            <Menu.Button className="inline-flex items-center gap-1">
+              <span className="rounded-full bg-teal-50 px-2.5 py-0.5 text-xs">Enterprise</span>
+              <ChevronDown className="size-3.5" />
+            </Menu.Button>
+          </div>
+          <div className="flex items-center gap-3">
+            <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs">Synced</span>
+            <button type="button">Account</button>
+          </div>
+        </div>
+      </header>
+      <header className="flex items-center justify-between px-6 py-3">
+        <a href="/"><BrandLogo /><span>App</span></a>
+        <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs">Online</span>
+      </header>
+      <main>
+        <span className="inline-flex items-center gap-2 rounded-full border border-teal-200 bg-teal-50 px-3 py-1 text-xs">
+          <span className="size-2 rounded-full bg-teal-500" />
+          Acme Platform · Operations
+        </span>
+        <h1>Team Schedules</h1>
+        <div className="mb-3">
+          <span className="inline-flex items-center rounded-full bg-emerald-50 px-3 py-1 text-xs">• Workspace · Operations</span>
+        </div>
+        <h2>Capabilities</h2>
+        <div className="flex items-center justify-between">
+          <h2>Sync Status</h2>
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs">
+            <span className="size-1.5 rounded-full bg-emerald-500" />
+            Connected
+          </span>
+        </div>
+        <span className="size-2 rounded-full bg-teal-500" />
+        <h1>Plain heading</h1>
+      </main>
+      <footer>
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs">
+          <span className="size-1.5 rounded-full bg-emerald-500" />
+          Operational
+        </span>
+      </footer>
+    </div>
+  );
+}
+`,
+  });
+
+  const hits = result.findings
+    .filter((f) => f.rule === "decorative-brand-pill")
+    .map((f) => `${f.line}:${f.confidence}`);
+  assert.deepEqual(hits, [
+    "12:review",
+    "17:review",
+    "20:review",
+    "43:review",
+    "49:review",
+  ]);
+});
+
+test("text-only-feature-grid catches static and mapped text-only card grids while sparing icons, KPIs, and interactive cards", (t) => {
+  const result = runAudit(t, {
+    "FeatureGrids.tsx": `
+import { Shield } from "lucide-react";
+
+export function FeatureGrids({ features, stats }) {
+  return (
+    <main>
+      <div className="grid gap-4 md:grid-cols-3">
+        <div className="rounded-xl border border-slate-200 bg-white p-6">
+          <h3 className="font-semibold">Automated Checks</h3>
+          <p className="mt-2 text-sm text-slate-600">Enforce daily capacity limits and conflict alerts automatically</p>
+        </div>
+        <div className="rounded-xl border border-slate-200 bg-white p-6">
+          <h3 className="font-semibold">Team Schedules</h3>
+          <p className="mt-2 text-sm text-slate-600">1st and 15th day cycle planning windows across groups</p>
+        </div>
+        <div className="rounded-xl border border-slate-200 bg-white p-6">
+          <h3 className="font-semibold">Role Access</h3>
+          <p className="mt-2 text-sm text-slate-600">Encrypted member records with audited team permissions</p>
+        </div>
+      </div>
+
+      <div className="grid gap-4 sm:grid-cols-2">
+        {features.map((item) => (
+          <div key={item.id} className="rounded-xl border bg-white p-6">
+            <h3 className="font-semibold">{item.title}</h3>
+            <p className="mt-1 text-sm text-slate-600">{item.description}</p>
+          </div>
+        ))}
+      </div>
+
+      <div className="grid gap-4 md:grid-cols-3">
+        <div className="rounded-xl border bg-white p-6">
+          <Shield className="size-5 text-teal-600" />
+          <h3 className="font-semibold">Guarded rules</h3>
+          <p className="text-sm text-slate-600">Has imported Lucide icon.</p>
+        </div>
+        <div className="rounded-xl border bg-white p-6">
+          <CalendarIcon className="size-5 text-teal-600" />
+          <h3 className="font-semibold">Schedules</h3>
+          <p className="text-sm text-slate-600">Has *Icon component.</p>
+        </div>
+        <div className="rounded-xl border bg-white p-6">
+          <img src="/lock.svg" alt="" className="size-5" />
+          <h3 className="font-semibold">Encrypted</h3>
+          <p className="text-sm text-slate-600">Has image asset.</p>
+        </div>
+      </div>
+
+      <div className="grid gap-4 md:grid-cols-3">
+        <div className="rounded-xl border bg-white p-4">
+          <p className="text-xs text-slate-500">Active Members</p>
+          <p className="mt-1 text-2xl font-semibold tabular-nums">42</p>
+        </div>
+        <div className="rounded-xl border bg-white p-4">
+          <p className="text-xs text-slate-500">Coverage</p>
+          <p className="mt-1 text-2xl font-semibold tabular-nums">98.4%</p>
+        </div>
+        <div className="rounded-xl border bg-white p-4">
+          <p className="text-xs text-slate-500">Open Tasks</p>
+          <p className="mt-1 text-2xl font-semibold tabular-nums">{stats.open}</p>
+        </div>
+      </div>
+
+      <div className="grid gap-4 md:grid-cols-2">
+        <div className="rounded-xl border bg-white p-5">
+          <h3 className="font-semibold">Notifications</h3>
+          <p className="text-sm text-slate-600">Manage alert delivery.</p>
+          <Switch checked={true} />
+        </div>
+        <Link to="/rules" className="rounded-xl border bg-white p-5">
+          <h3 className="font-semibold">Rules</h3>
+          <p className="text-sm text-slate-600">Configure quotas.</p>
+        </Link>
+      </div>
+
+      <div className="grid gap-4 grid-cols-3">
+        {[1, 2, 3].map((idx) => (
+          <div key={idx} className="rounded-xl border bg-white p-5">
+            <div className="h-4 w-24 animate-pulse bg-slate-200" />
+            <div className="mt-2 h-3 w-full animate-pulse bg-slate-100" />
+          </div>
+        ))}
+      </div>
+
+      <div className="grid gap-4 sm:grid-cols-2">
+        {features.map((item) => (
+          <div key={item.id} className="rounded-xl border bg-white p-6">
+            <item.icon className="size-5 text-teal-600" />
+            <h3 className="font-semibold">{item.title}</h3>
+            <p className="mt-1 text-sm text-slate-600">{item.description}</p>
+          </div>
+        ))}
+      </div>
+
+      <div className="grid gap-4 md:grid-cols-2">
+        <div className="rounded-xl border bg-white p-6">
+          <h3 className="font-semibold">Single text card</h3>
+          <p className="text-sm text-slate-600">Only one text card in grid.</p>
+        </div>
+        <div className="rounded-xl border bg-white p-6">
+          <Shield className="size-5 text-teal-600" />
+          <h3 className="font-semibold">Has icon</h3>
+          <p className="text-sm text-slate-600">Sibling has icon.</p>
+        </div>
+      </div>
+
+      <dl className="grid gap-4 grid-cols-2">
+        <div className="rounded-xl border bg-white p-5"><dt className="font-semibold">Owner</dt><dd>Platform</dd></div>
+        <div className="rounded-xl border bg-white p-5"><dt className="font-semibold">Team</dt><dd>Operations</dd></div>
+      </dl>
+
+      {/* ui-slop-ignore: text-only-feature-grid */}
+      <div className="grid gap-4 grid-cols-2">
+        <div className="rounded-xl border bg-white p-5"><h3>A</h3><p>Alpha</p></div>
+        <div className="rounded-xl border bg-white p-5"><h3>B</h3><p>Beta</p></div>
+      </div>
+    </main>
+  );
+}
+`,
+    "GridTemplate.vue": `
+<template>
+  <section class="grid gap-4 md:grid-cols-3">
+    <article v-for="item in items" :key="item.id" class="rounded-xl border bg-white p-5">
+      <h3>{{ item.title }}</h3>
+      <p>{{ item.summary }}</p>
+    </article>
+  </section>
+</template>
+`,
+  });
+
+  const hits = result.findings
+    .filter((f) => f.rule === "text-only-feature-grid")
+    .map((f) => `${path.basename(f.file)}:${f.line}:${f.confidence}`);
+  assert.deepEqual(hits, [
+    "FeatureGrids.tsx:7:review",
+    "FeatureGrids.tsx:22:review",
+    "GridTemplate.vue:3:review",
+  ]);
+});
+
+test("unaligned-inline-icon catches flex icon controls missing items-center while sparing aligned, column, sr-only, and card controls", (t) => {
+  const result = runAudit(t, {
+    "Controls.tsx": `
+import { Mail } from "lucide-react";
+
+export function Controls() {
+  return (
+    <div>
+      <button type="button" className="flex gap-2"><svg className="size-4" /> Save</button>
+      <a href="/docs" className="inline-flex gap-2"><img src="/doc.svg" alt="" className="size-4" /> Docs</a>
+      <Link to="/find" className="flex gap-1.5"><SearchIcon className="size-4" /> Find</Link>
+      <label className="flex gap-2"><Mail className="size-4" /><span>Email</span></label>
+      <Button className="flex gap-2"><span><BrandLogo /></span><span>Continue</span></Button>
+
+      <button type="button" className="inline-flex items-center gap-2"><Mail className="size-4" /> Aligned</button>
+      <a href="/ok" className="flex place-items-center gap-2"><svg className="size-4" /> Centered</a>
+      <button type="button" className="flex align-center gap-2"><svg className="size-4" /> AlignCenter</button>
+      <button type="button" className="flex items-stretch gap-2"><svg className="size-4" /> Stretched</button>
+      <button type="button" className="flex gap-2" style={{ alignItems: "center" }}><svg className="size-4" /> InlineStyle</button>
+      <button type="button" className="flex flex-col gap-1"><Mail className="size-4" /><span>Tab</span></button>
+      <button type="button" className="flex gap-2"><svg className="size-4" /><span className="sr-only">Close</span></button>
+      <button type="button" className="flex justify-between gap-2">
+        <span>Ara 26</span>
+        <span className="inline-flex items-center gap-1"><CheckIcon className="size-3" /> Yayında</span>
+      </button>
+      <a href="/guide" className="flex items-start gap-3 p-4">
+        <BookIcon className="size-5 shrink-0" />
+        <div><h3>Title</h3><p>Multi-line card body</p></div>
+      </a>
+      <label className="flex gap-2"><input type="checkbox" /><span>Remember me</span></label>
+      {/* ui-slop-ignore: unaligned-inline-icon */}
+      <button type="button" className="flex gap-2"><svg className="size-4" /> Ignored</button>
+    </div>
+  );
+}
+`,
+    "Template.vue": `
+<template>
+  <button type="button" class="flex gap-2"><svg class="size-4"></svg> Save</button>
+  <button type="button" class="inline-flex items-center gap-2"><svg class="size-4"></svg> Clean</button>
+</template>
+`,
+  });
+
+  const hits = result.findings
+    .filter((f) => f.rule === "unaligned-inline-icon")
+    .map((f) => `${path.basename(f.file)}:${f.line}:${f.confidence}`);
+  assert.deepEqual(hits, [
+    "Controls.tsx:7:review",
+    "Controls.tsx:8:review",
+    "Controls.tsx:9:review",
+    "Controls.tsx:10:review",
+    "Controls.tsx:11:review",
+    "Controls.tsx:15:review",
+    "Controls.tsx:16:review",
+    "Template.vue:3:review",
+  ]);
+});
+
+test("detached-account-logout catches non-interactive chrome avatars and detached icon-only logout buttons while sparing menu triggers, tables, forms, and labeled sign-out", (t) => {
+  const result = runAudit(t, {
+    "SidebarBad.tsx": `
+export function SidebarBad({ who, signOut }) {
+  return (
+    <aside className="flex w-16 flex-col items-center justify-between border-r py-4">
+      <header>
+        <span title={who}><ResidentAvatar /></span>
+      </header>
+      <Button isIconOnly variant="ghost" aria-label="Sign out" onPress={signOut}>
+        <Icon name="logOut" />
+      </Button>
+    </aside>
+  );
+}
+`,
+    "TopbarBad.tsx": `
+export function TopbarBad({ user, signOut }) {
+  return (
+    <header className="flex items-center justify-between border-b px-6 py-3">
+      <a href="/">Acme</a>
+      <div className="flex items-center gap-2">
+        <UserAvatar user={user} />
+        <button type="button" aria-label="Log out" onClick={signOut}>
+          <LogOut className="size-4" />
+        </button>
+      </div>
+    </header>
+  );
+}
+`,
+    "HeaderAvatarOnlyBad.tsx": `
+export function HeaderAvatarOnlyBad({ user }) {
+  return (
+    <header className="flex items-center justify-between border-b px-6 py-3">
+      <a href="/">Acme</a>
+      <span><UserAvatar user={user} /></span>
+    </header>
+  );
+}
+`,
+    "MoreBadCases.tsx": `
+export function MoreBadCases({ user, signOut }) {
+  return (
+    <div>
+      <nav className="flex items-center gap-3 border-b px-4 py-2">
+        <span className="user-avatar"><img src="/me.png" alt="" /></span>
+        <button type="button" aria-label="Çıkış" onClick={signOut}>
+          <ExitIcon className="size-4" />
+        </button>
+      </nav>
+      <div className="flex items-center gap-2 p-3">
+        <a href="/account"><UserAvatar user={user} /></a>
+        <Button isIconOnly aria-label="Sign out" onPress={signOut}><LogOut /></Button>
+      </div>
+      <header>
+        <Tooltip>
+          <Tooltip.Trigger>
+            <UserAvatar user={user} />
+          </Tooltip.Trigger>
+          <Tooltip.Content>{user.name}</Tooltip.Content>
+        </Tooltip>
+      </header>
+    </div>
+  );
+}
+`,
+    "GoodCases.tsx": `
+export function GoodCases({ user, rows, open, toggle, signOut }) {
+  return (
+    <div>
+      <header className="flex items-center justify-between border-b px-6 py-3">
+        <a href="/">Acme</a>
+        <div className="relative">
+          <button type="button" aria-haspopup="menu" aria-expanded={open} onClick={toggle}>
+            <UserAvatar user={user} />
+          </button>
+          {open ? (
+            <div role="menu">
+              <div className="px-3 py-2">
+                <UserAvatar user={user} />
+                <span>{user.name}</span>
+              </div>
+              <button type="button" role="menuitem" onClick={signOut}>Sign out</button>
+            </div>
+          ) : null}
+        </div>
+      </header>
+
+      <aside>
+        <Dropdown>
+          <Dropdown.Trigger>
+            <Avatar>
+              <Avatar.Image src={user.avatarUrl} alt="" />
+              <Avatar.Fallback>{user.initials}</Avatar.Fallback>
+            </Avatar>
+          </Dropdown.Trigger>
+          <Dropdown.Popover>
+            <Dropdown.Menu>
+              <Dropdown.Item id="profile">Profile</Dropdown.Item>
+              <Dropdown.Item id="signout">Sign out</Dropdown.Item>
+            </Dropdown.Menu>
+          </Dropdown.Popover>
+        </Dropdown>
+      </aside>
+
+      <header className="flex items-center justify-between border-b px-6 py-3">
+        <a href="/">Onboarding</a>
+        <Button variant="ghost" onPress={signOut}>Sign out</Button>
+      </header>
+
+      <main>
+        <table>
+          <tbody>
+            {rows.map((row) => (
+              <tr key={row.id}>
+                <td><span><ResidentAvatar resident={row} /></span></td>
+                <td>{row.name}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <div className="rounded-xl border p-4">
+          <UserAvatar user={user} />
+        </div>
+        <form>
+          <UserAvatar user={user} />
+          <input type="text" name="displayName" />
+        </form>
+        <Modal>
+          <header>
+            <UserAvatar user={user} />
+          </header>
+        </Modal>
+        <article>
+          <header>
+            <UserAvatar user={user} />
+            <span>Author</span>
+          </header>
+        </article>
+      </main>
+    </div>
+  );
+}
+`,
+    "Suppressed.tsx": `
+export function Suppressed({ signOut }) {
+  return (
+    <header>
+      {/* ui-slop-ignore: detached-account-logout */}
+      <span><UserAvatar /></span>
+      {/* ui-slop-ignore: detached-account-logout */}
+      <Button isIconOnly aria-label="Sign out" onPress={signOut}><Icon name="logOut" /></Button>
+    </header>
+  );
+}
+`,
+    "ChromeTemplate.vue": `
+<template>
+  <header class="flex items-center justify-between border-b px-4 py-2">
+    <span class="avatar"><img src="/me.png" alt="Alice" /></span>
+    <button type="button" aria-label="Sign out" @click="logout">
+      <LogOutIcon />
+    </button>
+  </header>
+</template>
+`,
+    "GoodPopover.html": `
+<header>
+  <button type="button" aria-haspopup="menu" aria-label="Account menu">
+    <span class="avatar"><img src="/me.png" alt="Alice" /></span>
+  </button>
+  <div role="dialog" aria-label="Account menu">
+    <div class="px-3 py-2">
+      <UserAvatar></UserAvatar>
+      <span>Alice</span>
+    </div>
+    <button type="button" aria-label="Sign out"><svg></svg></button>
+  </div>
+</header>
+`,
+  });
+
+  const hits = result.findings
+    .filter((f) => f.rule === "detached-account-logout")
+    .map((f) => `${path.basename(f.file)}:${f.line}:${f.confidence}`);
+  assert.deepEqual(hits, [
+    "ChromeTemplate.vue:5:review",
+    "HeaderAvatarOnlyBad.tsx:6:review",
+    "MoreBadCases.tsx:7:review",
+    "MoreBadCases.tsx:13:review",
+    "MoreBadCases.tsx:18:review",
+    "SidebarBad.tsx:6:review",
+    "SidebarBad.tsx:8:review",
+    "TopbarBad.tsx:7:review",
+    "TopbarBad.tsx:8:review",
+  ]);
+  assert.equal(
+    result.findings.filter((f) => path.basename(f.file) === "GoodCases.tsx").length,
+    0,
+  );
+  assert.equal(
+    result.findings.filter((f) => path.basename(f.file) === "GoodPopover.html").length,
+    0,
+  );
+  assert.equal(
+    result.findings.filter((f) => path.basename(f.file) === "Suppressed.tsx").length,
+    0,
+  );
+});
+
+test("crowded-row-actions separates repeated commands from status, menus and primary controls", (t) => {
+  const { findings } = runAudit(t, {
+    "Rows.tsx": [
+      '<ul>{items.map(item => <li key={item.id}><span>{item.title}</span><div><Button>Edit</Button><Button>Remove</Button></div></li>)}</ul>',
+      '<table><tr><td><Link>Report</Link></td><td><IconButton /><IconButton /><IconButton /></td></tr></table>',
+      '<div role="listitem"><button>Edit</button><AppLink>Open</AppLink><button>Share</button></div>',
+      '<li><input type="checkbox" /><span>Draft ready</span><button aria-label="More"><Dots /></button></li>',
+      '<li><a href="/x">Title</a><Button><span className="sr-only">Copy</span></Button></li>',
+      '<li><details><summary>More</summary><button>Edit</button><button>Delete</button></details></li>',
+      '<li><div className="opacity-0 group-hover:opacity-100 group-focus-within:opacity-100"><Button>Edit</Button><Button>Copy</Button></div></li>',
+      '<li><Popover><button>Title</button><Popover.Content><Button>Edit</Button><Button>Remove</Button></Popover.Content></Popover></li>',
+      '<li><button>Parent</button><ul><li><button>Child</button></li></ul></li>',
+      '<li><button role="checkbox">Done</button><button>Open</button></li>',
+      '{/* ui-slop-ignore crowded-row-actions */}',
+      '<li><button>Accept</button><button>Decline</button></li>',
+      '<li><Popover><Button>{task.title}</Button></Popover><Button>{source.label}</Button><AppLink>Open draft</AppLink></li>',
+      '<li><Button>{task.title}</Button><span>Draft ready</span><button aria-label="More"><Dots /></button></li>',
+    ].join("\n"),
+  }, { rules: ["crowded-row-actions"] });
+  assert.deepEqual(findings.map((f) => [f.line, f.confidence]), [[1, "review"], [2, "review"], [3, "review"], [13, "review"]]);
+});
+
+test("crowded-row-actions checks visible rows without guessing conditional visibility", (t) => {
+  const actions = "<Button>Edit</Button><Button>Remove</Button>";
+  const { findings } = runAudit(t, {
+    "Visibility.tsx": [
+      `<li hidden>${actions}</li>`,
+      `<ul hidden="hidden"><li>${actions}</li></ul>`,
+      `<menu><li>${actions}</li></menu>`,
+      '<li><button>Edit</button><button hidden={true}>Remove</button></li>',
+      `<li hidden = {false}>${actions}</li>`,
+      `<li className={busy ? "hidden" : "flex"}>${actions}</li>`,
+      `<li className="hidden md:inline-flex">${actions}</li>`,
+      `<div data-role="row">${actions}</div>`,
+      '<li><button data-role="checkbox">Edit</button><button>Delete</button></li>',
+      `<li><span>{task.title}</span><div className={cn("flex gap-1 opacity-0 group-hover:opacity-100")}>${actions}</div></li>`,
+      `<li><span>{task.title}</span><div className={cn("flex gap-1 opacity-0 group-hover:opacity-100 [&_svg]:size-4 [&>button]:h-8")}>${actions}</div></li>`,
+    ].join("\n"),
+  }, { rules: ["crowded-row-actions"] });
+  assert.deepEqual(findings.map((f) => f.line), [5, 6, 7, 9]);
+});
+
+test("crowded-row-actions allows compact named icons and flags excess or ambiguous controls", (t) => {
+  const icons = '<button aria-label="Edit"><EditIcon /></button><button aria-label="Share"><svg /></button>';
+  const { findings } = runAudit(t, {
+    "Commands.tsx": [
+      `<li><a href="/item">Title</a>${icons}<IconButton aria-label="More" /></li>`,
+      `<li>${icons}<button aria-label="Delete"><TrashIcon /></button></li>`,
+      `<li>${icons}<button><TrashIcon /></button></li>`,
+      `<li>${icons}<IconButton aria-label="Copy" /><IconButton aria-label="More" /></li>`,
+      `<li>${icons}<button aria-label="Delete">Delete</button></li>`,
+      `<li>${icons}<button><TrashIcon /><span className="sr-only">Delete</span></button></li>`,
+      `<li>${icons}<IconButton aria-label={undefined} /></li>`,
+      `<li>${icons}<IconButton aria-label={""} /></li>`,
+      `<li>${icons}<IconButton aria-labelledby={null} /></li>`,
+      `<li><a href="/item">Title</a>${icons}</li>`,
+    ].join("\n"),
+  }, { rules: ["crowded-row-actions"] });
+  assert.deepEqual(findings.map((f) => f.line), [1, 2, 3, 4, 5, 6, 7, 8, 9]);
+});
+
+test("tight-label-box reviews narrow rails, fixed controls, and translated labels", (t) => {
+  const marked = [
+    ['<header className="@3xl/shell:w-[76px]"><nav><Button>{label}</Button></nav></header>', /navigation rail/],
+    ['<aside className="md:max-w-20"><Link to="/">Settings</Link></aside>', /navigation rail/],
+    ['<nav style={{maxWidth: "2rem"}}><div role="tab">Ayarlar</div></nav>', /navigation rail/],
+    ['<nav className="w-[5.25rem]"><a href="/">Settings</a></nav>', /navigation rail/],
+    ['<button className="w-8">{label}</button>', /visible control label/],
+    ['<button className="w-8">Save</button>', /visible control label/],
+    ['<Button className="md:max-w-[84px]" label="Einstellungen" />', /visible control label/],
+    ['<Link style={{width: 80}} to="/">Settings</Link>', /visible control label/],
+    ['<div role="tab" className="w-16">Settings</div>', /visible control label/],
+    ['<div role="menuitem" className="w-20">Settings</div>', /visible control label/],
+    ['<div role="option" className="w-[100px] px-4">Einstellungen</div>', /visible control label/],
+    ['<a href="/" style={{width: "7rem", padding: "2px 18px"}}>{"Yapılacaklar"}</a>', /visible control label/],
+    ['<button className="w-[27px]">Settings</button>', /visible control label/],
+    ['<button className="w-[120px]">東京都千代田区丸の内</button>', /visible control label/],
+    ['<Button className="size-16">Settings</Button>', /visible control label/],
+    ['<Button className="w-16 h-16">Einstellungen</Button>', /visible control label/],
+    ['<aside className="md:w-16"><a href="/"><span className="sm:hidden md:block">Settings</span></a></aside>', /navigation rail/],
+  ];
+  const clean = [
+    '<aside className="md:w-16"><a href="/" aria-label="Settings"><Icon /><span className="md:sr-only">Settings</span></a></aside>',
+    '<aside className="md:w-16"><a href="/" aria-label="Settings"><Icon /><span className="sm:hidden">Settings</span></a></aside>',
+    '<header className="@3xl/shell:w-[76px]"><button aria-label="Settings"><span className="@3xl/shell:hidden">Settings</span></button></header>',
+    '<nav className="w-16"><button aria-label="Settings"><Icon /><span className="sr-only">Settings</span></button></nav>',
+    '<nav className="md:w-16 lg:w-64"><button><span className="sr-only lg:not-sr-only">Settings</span></button></nav>',
+    '<nav className="@sm/rail:w-[76px] @md/rail:w-64"><button><span className="@sm/rail:hidden @md/rail:block">Settings</span></button></nav>',
+    '<aside className="w-[92px]"><button>Settings</button></aside>',
+    '<header className="w-full"><button>Settings</button></header>',
+    '<button className="max-w-16"><svg aria-hidden="true"><title>Settings</title></svg></button>',
+    '<Button isIconOnly className="w-16">Settings</Button>',
+    '<Button className="w-16 h-16"><svg aria-hidden="true" /></Button>',
+    '<Button className="size-16"><Avatar>{initials}</Avatar></Button>',
+    '<button className="w-10">OK</button>',
+    '<button className="max-w-20">EN</button>',
+    '<a className="w-10">1/8</a>',
+    '<button className="w-16">2026</button>',
+    '<button className="w-[120px] px-2">Settings</button>',
+    '<div className="w-16">Einstellungen</div>',
+  ];
+  const source = [
+    'const view = <>',
+    ...marked.map(([markup]) => markup),
+    ...clean,
+    '{/* ui-slop-ignore tight-label-box */}',
+    '<button className="w-16">Einstellungen</button>',
+    '</>',
+  ].join("\n");
+  const { findings } = runAudit(t, {"controls.tsx": source}, {rules: ["tight-label-box"]});
+  assert.equal(findings.length, marked.length);
+  for (const [index, finding] of findings.entries()) {
+    assert.equal(finding.line, index + 2);
+    assert.equal(finding.confidence, "review");
+    assert.match(finding.problem, marked[index][1]);
+  }
+});
+
+test("tight-label-box detects unbounded truncation in flex columns and growing row children", (t) => {
+  const marked = [
+    ['<div class="flex flex-col items-center"><span class="truncate">Settings</span></div>', /flex column/],
+    ['<div class="flex items-start @3xl/shell:flex-col-reverse"><span class="truncate">Settings</span></div>', /flex column/],
+    ['<div class="flex flex-col md:items-end"><span class="md:overflow-hidden md:text-ellipsis whitespace-nowrap">Settings</span></div>', /flex column/],
+    ['<div class="flex flex-col items-baseline"><span class="truncate">Settings</span></div>', /flex column/],
+    ['<div class="flex"><div class="flex-1"><span class="truncate">Settings</span></div></div>', /from shrinking/],
+    ['<div class="inline-flex"><div class="grow"><div><span class="whitespace-nowrap text-ellipsis overflow-hidden">Settings</span></div></div></div>', /from shrinking/],
+    ['<div class="md:flex"><div class="md:flex-auto"><span class="md:truncate">Settings</span></div></div>', /from shrinking/],
+    ['<div class="flex"><div class="flex-1"><span class="md:truncate">Settings</span></div></div>', /from shrinking/],
+    ['<div class="flex w-[76px]"><div class="grow overflow-clip"><span class="truncate">Settings</span></div></div>', /from shrinking/],
+  ];
+  const clean = [
+    '<div class="flex flex-col items-stretch"><span class="truncate">Settings</span></div>',
+    '<div class="flex flex-col items-center"><span class="truncate w-full">Settings</span></div>',
+    '<div class="flex flex-col items-center"><span class="truncate max-w-full">Settings</span></div>',
+    '<div class="flex flex-col items-start"><span class="truncate self-stretch">Settings</span></div>',
+    '<div class="flex flex-col items-end"><span class="truncate max-w-20">Settings</span></div>',
+    '<div class="flex flex-col md:items-center"><span class="truncate md:w-[70px]">Settings</span></div>',
+    '<div class="flex flex-col items-center"><span class="truncate" style="width: 80px">Settings</span></div>',
+    '<div class="flex flex-col items-center"><span class="overflow-hidden text-ellipsis">Settings</span></div>',
+    '<div class="flex flex-col"><div class="grow"><span class="truncate">Settings</span></div></div>',
+    '<div class="flex md:flex-col"><div class="grow"><span class="md:truncate">Settings</span></div></div>',
+    '<div class="grid"><div class="grow"><span class="truncate">Settings</span></div></div>',
+    '<div class="flex"><span class="flex-1 truncate">Settings</span></div>',
+    ...["min-w-0", "overflow-hidden", "overflow-x-hidden", "w-0", "max-w-40"].map(token =>
+      `<div class="flex"><div class="grow ${token}"><span class="truncate">Settings</span></div></div>`),
+  ];
+  const { findings } = runAudit(t, {"layout.html": [...marked.map(([markup]) => markup), ...clean].join("\n")}, {rules: ["tight-label-box"]});
+  assert.equal(findings.length, marked.length);
+  for (const [index, finding] of findings.entries()) {
+    assert.equal(finding.line, index + 1);
+    assert.match(finding.problem, marked[index][1]);
+  }
+});
+
+test("unaligned-inline-icon keeps checking base alignment with container alignment utilities", (t) => {
+  const source = '<button className="inline-flex @md:items-center"><svg />Settings</button>';
+  const { findings } = runAudit(t, {"control.tsx": source}, {rules: ["unaligned-inline-icon"]});
+  assert.deepEqual(findings.map(({rule, line}) => [rule, line]), [["unaligned-inline-icon", 1]]);
+});
+
+test("tight-label-box reports labels that reappear at inherited narrow widths", (t) => {
+  const source = [
+    '<nav className="md:w-16"><button><span className="sr-only lg:not-sr-only">Settings</span></button></nav>',
+    '<nav className="@sm/rail:w-[76px]"><button><span className="@sm/rail:hidden @md/rail:block">Settings</span></button></nav>',
+    '<nav className="@sm/rail:w-[76px]"><button><span className="@sm/rail:hidden @lg/rail:hidden">Settings</span></button></nav>',
+    '<nav className="md:w-16"><div className="hidden lg:block"><button>Settings</button></div></nav>',
+  ].join("\n");
+  const { findings } = runAudit(t, {"rails.tsx": source}, {rules: ["tight-label-box"]});
+  assert.deepEqual(findings.map(({line, problem}) => [line, problem.match(/\d+px/)?.[0]]), [[1, "64px"], [2, "76px"], [4, "64px"]]);
+});
+
+test("tight-label-box uses stylesheet cascade order and combined viewport and container variants", (t) => {
+  const marked = [
+    ['<button className="size-16 md:w-32"><span className="hidden md:inline">Settings</span></button>', /visible/],
+    ['<button className="w-[100px] px-0 md:p-6">Einstellungen</button>', /100px/],
+    ['<button className="w-20 md:w-[76px]"><span className="hidden md:inline">Settings</span></button>', /76px/],
+    ['<button className="w-[100px] md:p-6 md:ps-0 md:pr-0">Einstellungen</button>', /visible/],
+    ['<button className="w-[100px] px-0 p-6">Einstellungen</button>', /visible/],
+    ['<button className="w-[100px] p-6 px-0">Einstellungen</button>', /visible/],
+    ['<button className="w-[100px] md:px-0 md:p-6">Einstellungen</button>', /visible/],
+    ['<button className="w-32 size-16">Settings</button>', /visible/],
+    ['<button className="size-16 w-32">Settings</button>', /visible/],
+    ['<button className="w-[76px] size-32">Settings</button>', /76px/],
+    ['<button className="size-32 w-[76px]">Settings</button>', /76px/],
+    ['<nav className="md:w-16"><button><span className="@sm:hidden @md:block">Settings</span></button></nav>', /64px/],
+    ['<nav className="md:w-16"><button><span className="hidden @md:block">Settings</span></button></nav>', /64px/],
+    ['<nav className="md:w-16 @md:w-64"><button><span className="hidden @md:block">Settings</span></button></nav>', /visible/],
+  ];
+  const expected = [[2, "100px"], [3, "76px"], [10, "76px"], [11, "76px"], [12, "64px"], [13, "64px"]];
+  const source = marked.map(([markup]) => markup).join("\n");
+  const { findings } = runAudit(t, {"controls.tsx": source}, {rules: ["tight-label-box"]});
+  assert.deepEqual(findings.map(({line, problem}) => [line, problem.match(/\d+px/)?.[0]]), expected);
+});
+
+test("neutral tokens, zero chroma colors and translucent hex glows stay off accent findings", (t) => {
+  const { findings } = runAudit(t, {
+    "tokens.css": [
+      ".a { border-left: 1px solid var(--color-gray-200); }",
+      ".b { border-left: 1px solid hsl(var(--border)); }",
+      ".c { border-left: 1px solid hsl(var(--primary)); }",
+      ".d { border-left: 1px solid oklch(0.8 0 0); }",
+      ".e { border-left: 2px solid oklch(0.8 0 0); }",
+      ".f { border-left: 1px solid hsl(0 0% 80%); }",
+      ".g { border-left: 1px solid oklch(0.7 0.15 250); }",
+      ".h { box-shadow: 0 0 24px #3b82f633; }",
+      ".i { box-shadow: 0 0 24px #3b82f6cc; }",
+      ".j { border-top: 3px solid var(--color-border-accent); border-radius: 8px; }",
+      ".k { border-top: 3px solid var(--color-bg-brand); border-radius: 8px; }",
+      ".l { border-top: 3px solid var(--color-text-primary); border-radius: 8px; }",
+      ".m { border-top: 3px solid var(--color-gray-200); border-radius: 8px; }",
+      ".n { border-top: 3px solid var(--color-bg-hovered); border-radius: 8px; }",
+      ".o { border-top: 3px solid var(--bg-hovered); border-radius: 8px; }",
+      ".p { border-top: 3px solid var(--border-accent); border-radius: 8px; }",
+      ".q { border-top: 3px solid color-mix(in srgb, #cccccc 40%, transparent); border-radius: 8px; }",
+      ".r { border-top: 3px solid color-mix(in oklab, var(--border) 60%, var(--brand)); border-radius: 8px; }",
+    ].join("\n"),
+    "Glow.tsx": [
+      '<div className="rounded-xl shadow-[0_0_24px_#3b82f633]">Soft</div>',
+      '<div className="border-l border-[oklch(0.8_0_0)] pl-3">Neutral</div>',
+      '<div className="border-l border-[oklch(0.7_0.15_250)] pl-3">Accent</div>',
+    ].join("\n"),
+  });
+  assert.deepEqual(findings.map((f) => `${path.basename(f.file)}:${f.line}:${f.rule}:${f.confidence}`), [
+    "Glow.tsx:3:left-accent-bar:fix",
+    "tokens.css:3:left-accent-bar:fix",
+    "tokens.css:5:left-accent-bar:review",
+    "tokens.css:7:left-accent-bar:fix",
+    "tokens.css:9:neon-glow-shadow:review",
+    "tokens.css:10:rounded-accent-border:fix",
+    "tokens.css:11:rounded-accent-border:fix",
+    "tokens.css:16:rounded-accent-border:fix",
+    "tokens.css:18:rounded-accent-border:fix",
+  ]);
+});
+
+test("JS strings are read as class lists only when most words look like utilities", (t) => {
+  const { findings } = runAudit(t, {
+    "copy.ts": [
+      'export const help = "Do not use transition-all in production code";',
+      'export const hint = "avoid transition-all here";',
+      'export const error = "Error: transition-all";',
+      'export const card = "relative flex border rounded transition-all";',
+      'export const custom = "card-root transition-all";',
+      'export const toggle = `rounded-xl ${active ? "bg-primary text-white" : "bg-muted"} transition-all`;',
+      'export const lint = "lint transition-all";',
+    ].join("\n"),
+  });
+  assert.deepEqual(findings.map((f) => [f.line, f.rule]), [[4, "transition-all"], [5, "transition-all"], [6, "transition-all"]]);
+});
+
+test("CSS and Tailwind share thresholds for hover scale, top borders, blur and left border width", (t) => {
+  const { findings } = runAudit(t, {
+    "parity.css": [
+      "a.card:hover { transform: scale(1.05); }",
+      ".top { border-top: 4px solid #ddd; border-radius: 8px; }",
+      ".top-accent { border-top: 4px solid #3b82f6; border-radius: 8px; }",
+      ".cover { filter: blur(60px); }",
+      ".orb { position: absolute; filter: blur(60px); }",
+      ".pop { backdrop-filter: blur(16px); }",
+      ".side { border-left: 3px solid #ddd; }",
+    ].join("\n"),
+    "Parity.tsx": [
+      '<a href="/go" className="rounded-xl hover:scale-105">Card</a>',
+      '<div className="rounded-xl border-t-4 border-gray-300">Top</div>',
+      '<div className="rounded-xl backdrop-blur-[16px]">Glass</div>',
+      '<div className="border-l-[3px] border-gray-300">Side</div>',
+    ].join("\n"),
+  });
+  assert.deepEqual(findings.map((f) => `${path.basename(f.file)}:${f.line}:${f.rule}:${f.confidence}`), [
+    "parity.css:1:hover-scale-card:review",
+    "parity.css:3:rounded-accent-border:fix",
+    "parity.css:5:ambient-gradient-blob:review",
+    "parity.css:7:left-accent-bar:fix",
+    "Parity.tsx:1:hover-scale-card:review",
+    "Parity.tsx:4:left-accent-bar:fix",
+  ]);
+});
+
+test("folders named analysis or output are audited and indented Sass is not counted", (t) => {
+  const { files, findings } = runAudit(t, {
+    "src/features/analysis/a.css": ".x { transition: all 1s; }",
+    "src/output/b.css": ".y { transition: all 1s; }",
+    "c.sass": ".z\n  border-left: 4px solid red",
+  });
+  assert.equal(files, 2);
+  assert.deepEqual(findings.map((f) => `${path.basename(f.file)}:${f.rule}`), ["a.css:transition-all", "b.css:transition-all"]);
+});
+
+test("ambient-gradient-blob flags colored blur orbs positioned elsewhere and spares media and plain blurs", (t) => {
+  const { findings } = runAudit(t, {
+    "blob.css": [
+      ".orb { filter: blur(90px); width: 500px; height: 500px; background: #a855f7; }",
+      ".orb2 { filter: blur(90px); background: #a855f7; z-index: -1; }",
+      '.hero::before { content: ""; filter: blur(90px); background: radial-gradient(#a855f7, transparent); inset: 0; }',
+      ".glow { pointer-events: none; filter: blur(90px); }",
+      ".cover { filter: blur(60px); }",
+      ".photo img { filter: blur(90px); background: #ccc; }",
+      "video { filter: blur(90px); background: #000; }",
+      ".hero-backdrop { position: absolute; filter: blur(90px); background: #a855f7; }",
+      ".hero-art { filter: blur(90px); background-image: url(a.jpg); }",
+      ".panel { filter: blur(60px); background: var(--surface); }",
+      ".orb3, img { position: absolute; filter: blur(90px); }",
+    ].join("\n"),
+    "Art.tsx": '<img className="absolute blur-3xl rounded-full" src="a.png" />',
+  });
+  assert.deepEqual(findings.map((f) => [f.line, f.rule]), [1, 2, 3, 4, 8, 11].map((line) => [line, "ambient-gradient-blob"]));
+});
+
+test("pb_data folders hold runtime data and are never audited", (t) => {
+  const { files } = runAudit(t, {
+    "apps/server/pb_data/storage/a.css": ".x { transition: all 1s; }",
+    "src/b.css": ".y { transition: all 1s; }",
+  });
+  assert.equal(files, 1);
+});
+
+test("tight-label-box flags unwrapped multi-button action rows while sparing wrapped, stacked, scrolling, and single/icon rows", (t) => {
+  const marked = [
+    '<div className="rounded-xl border p-4"><div className="flex gap-2"><Button>Einstellungen speichern</Button><Button>Abbrechen</Button></div></div>',
+    '<div className="inline-flex items-center gap-2"><PrimaryButton>Save changes</PrimaryButton><SecondaryButton>Cancel</SecondaryButton></div>',
+    '<div className="flex sm:flex-wrap gap-2"><button type="button">Approve</button><button type="button">Reject</button></div>',
+    '<div className="flex gap-2"><Tooltip><Button>Export CSV</Button></Tooltip><Button>Print report</Button></div>',
+    '<div role="dialog"><div className="flex justify-end gap-2"><Button>Cancel</Button><Button>Delete permanently</Button></div></div>',
+    '<div className="flex flex-wrap flex-nowrap gap-2"><button type="button">Save</button><button type="button">Discard</button></div>',
+  ];
+  const clean = [
+    '<div className="flex flex-wrap gap-2"><Button>Edit</Button><Button>Delete</Button></div>',
+    '<div className="flex flex-wrap-reverse gap-2"><Button>Edit</Button><Button>Delete</Button></div>',
+    '<div className="flex flex-col sm:flex-row gap-2"><Button>Save</Button><Button>Cancel</Button></div>',
+    '<div className="flex flex-col-reverse md:flex-row gap-2"><Button>Save</Button><Button>Cancel</Button></div>',
+    '<div className="flex overflow-x-auto gap-2"><Button>First</Button><Button>Second</Button></div>',
+    '<div className="flex overflow-x-scroll gap-2"><Button>First</Button><Button>Second</Button></div>',
+    '<div className="flex gap-2" style={{ flexWrap: "wrap" }}><Button>Save</Button><Button>Cancel</Button></div>',
+    '<div className="sm:flex gap-2"><Button>Save</Button><Button>Cancel</Button></div>',
+    '<div className="hidden sm:flex gap-2"><Button>Save</Button><Button>Cancel</Button></div>',
+    '<div className="flex invisible gap-2"><Button>Save</Button><Button>Cancel</Button></div>',
+    '<div className="flex sr-only gap-2"><Button>Save</Button><Button>Cancel</Button></div>',
+    '<div className="flex gap-2"><Button>Save</Button></div>',
+    '<div className="flex gap-2"><Button>Save</Button><Button isIconOnly aria-label="More"><Dots /></Button></div>',
+    '<div className="flex gap-2"><IconButton aria-label="Edit"><EditIcon /></IconButton><button type="button" aria-label="Delete"><TrashIcon /><span className="sr-only">Delete</span></button></div>',
+    '<nav className="flex gap-2"><button type="button">Previous</button><button type="button">Next</button></nav>',
+    '<header className="flex gap-2"><button type="button">Sign in</button><button type="button">Get started</button></header>',
+    '<ul className="flex gap-2"><li><button type="button">One</button></li><li><button type="button">Two</button></li></ul>',
+    '<li><div className="flex gap-2"><Button>Edit</Button><Button>Delete</Button></div></li>',
+    '<div role="row"><div className="flex gap-2"><Button>Edit</Button><Button>Delete</Button></div></div>',
+    '<div role="tablist" className="flex gap-2"><button type="button" role="tab">General</button><button type="button" role="tab">Billing</button></div>',
+    '<div role="toolbar" className="flex gap-2"><button type="button">Bold</button><button type="button">Italic</button></div>',
+    '<div role="menubar" className="flex gap-2"><button type="button">File</button><button type="button">Edit</button></div>',
+    '<Popover.Content className="flex gap-2"><Button>Apply</Button><Button>Reset</Button></Popover.Content>',
+    '<Popover.Dialog><div className="flex gap-2"><Button>Apply</Button><Button>Reset</Button></div></Popover.Dialog>',
+    '<div className="flex gap-2"><p><Button>First</Button></p><p><Button>Second</Button></p></div>',
+    '<div className="flex gap-2"><Dropdown><Dropdown.Trigger><Button>Actions</Button></Dropdown.Trigger><Dropdown.Popover><Button>Edit</Button><Button>Delete</Button></Dropdown.Popover></Dropdown></div>',
+    '<div className="flex gap-4"><div className="rounded-xl border p-4"><Button>Plan A</Button></div><div className="rounded-xl border p-4"><Button>Plan B</Button></div></div>',
+    '<div className="flex items-center justify-between gap-4"><div><h3>Title</h3></div><div className="flex flex-wrap gap-2"><Button>Save</Button><Button>Cancel</Button></div></div>',
+    '{/* ui-slop-ignore tight-label-box */}',
+    '<div className="flex gap-2"><Button>Save</Button><Button>Cancel</Button></div>',
+  ];
+  const { findings } = runAudit(
+    t,
+    {
+      "actions.tsx": [...marked, ...clean].join("\n"),
+      "actions.html": '<div class="flex gap-2" style="flex-wrap: wrap;"><button>Save</button><button>Cancel</button></div>\n<div class="flex gap-2"><button>Save</button><button>Cancel</button></div>',
+    },
+    { rules: ["tight-label-box"] },
+  );
+  const tsxHits = findings.filter((f) => path.basename(f.file) === "actions.tsx");
+  assert.deepEqual(
+    tsxHits.map((f) => f.line),
+    marked.map((_, i) => i + 1),
+  );
+  for (const finding of tsxHits) {
+    assert.equal(finding.confidence, "review");
+    assert.match(finding.problem, /no wrap/i);
+    assert.match(finding.suggestion, /flex-wrap/);
+  }
+  const htmlHits = findings.filter((f) => path.basename(f.file) === "actions.html");
+  assert.deepEqual(
+    htmlHits.map((f) => f.line),
+    [2],
+  );
+});
+
+test("tight-label-box flags multi-column base date/month/time grids while sparing responsive and 1-column grids", (t) => {
+  const marked = [
+    '<div className="grid grid-cols-2 gap-3"><input type="date" /><input type="date" /></div>',
+    '<div className="inline-grid grid-cols-3 gap-2"><input type="month" /><div><button>Save</button></div></div>',
+    '<div className="grid grid-cols-[1fr_1fr] gap-2"><Input type="time" /><input type="text" /></div>',
+    '<div className="grid gap-2" style={{ gridTemplateColumns: "1fr 1fr" }}><input type="datetime-local" /><input type="text" /></div>',
+    '<form className="grid grid-cols-2 gap-2"><div><label>Week<input type={x ? "week" : "text"} /></label></div><div><button>Go</button></div></form>',
+    '<div className="grid grid-cols-2 gap-2"><div><div><div><div><div><input type="date" /></div></div></div></div></div><div><button>Ok</button></div></div>',
+    '<div className="grid grid-cols-2 grid-cols-1 gap-2"><input type="date" /><input type="date" /></div>',
+    '<div className="grid grid-cols-2 gap-2"><div className="grid grid-cols-1"><input type="month" /></div><div><button>1</button></div></div>',
+    '<div aria-hidden="false" className="grid grid-cols-2 gap-2"><input type="date" /><input type="date" /></div>',
+    '<div className="grid gap-2" style={{ gridTemplateColumns: "repeat(1, 5rem 5rem)" }}><input type="date" /><button>1</button></div>',
+    '<div className="grid gap-2" style={{ gridTemplateColumns: "180px repeat(auto-fit, minmax(160px, 1fr))" }}><input type="date" /><button>1</button></div>',
+  ];
+  const clean = [
+    '<div className="grid grid-cols-1 gap-3 sm:grid-cols-2"><input type="date" /><input type="date" /></div>',
+    '<div className="grid grid-cols-1 gap-2 min-[360px]:grid-cols-2"><input type="month" /><button>1</button></div>',
+    '<div className="grid grid-cols-1 gap-2 @sm:grid-cols-2"><input type="time" /><button>Now</button></div>',
+    '<div className="grid grid-cols-2 grid-cols-[1fr] gap-2"><input type="date" /><input type="date" /></div>',
+    '<div className="grid gap-2" style={{ gridTemplateColumns: "[start] 1fr [end]" }}><input type="date" /></div>',
+    '<div className="grid grid-cols-2 gap-2"><div className="col-span-full"><input type="date" /></div><div><button>Go</button></div></div>',
+    '<div className="grid gap-2" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))" }}><input type="date" /><input type="date" /></div>',
+    '<div className="hidden sm:grid grid-cols-2 gap-2"><input type="date" /><input type="date" /></div>',
+    '<div className="sm:grid grid-cols-2 gap-2"><input type="date" /><input type="date" /></div>',
+    '<div className="grid invisible grid-cols-2 gap-2"><input type="date" /><input type="date" /></div>',
+    '<div className="grid grid-cols-2 gap-2"><input type="text" /><input type="email" /></div>',
+    '<section className="grid grid-cols-2"><div className="rounded-xl border p-4"><div className="grid grid-cols-1"><input type="date" /></div></div></section>',
+    '{/* ui-slop-ignore tight-label-box */}',
+    '<div className="grid grid-cols-2 gap-2"><input type="date" /><input type="date" /></div>',
+  ];
+  const { findings } = runAudit(
+    t,
+    {
+      "dates.tsx": [...marked, ...clean].join("\n"),
+      "dates.html": '<div class="grid" style="grid-template-columns: 1fr 1fr;"><input type="date"><input type="date"></div>',
+    },
+    { rules: ["tight-label-box"] },
+  );
+  const tsxHits = findings.filter((f) => path.basename(f.file) === "dates.tsx");
+  assert.deepEqual(
+    tsxHits.map((f) => f.line),
+    marked.map((_, i) => i + 1),
+  );
+  for (const finding of tsxHits) {
+    assert.equal(finding.confidence, "review");
+    assert.match(finding.problem, /native date, month, or time input/i);
+    assert.match(finding.suggestion, /grid-cols-1/);
+  }
+  const htmlHits = findings.filter((f) => path.basename(f.file) === "dates.html");
+  assert.deepEqual(
+    htmlHits.map((f) => f.line),
+    [1],
+  );
+});
+
+test("layout-containment-trap flags layout/paint containment across CSS, inline styles, and Tailwind while sparing safe values", (t) => {
+  const { findings } = runAudit(
+    t,
+    {
+      "contain.css": [
+        ".frame-a { contain: layout; }",
+        ".frame-b { contain: paint; }",
+        ".frame-c { contain: strict; }",
+        ".frame-d { contain: content; }",
+        ".frame-e { contain: layout style; }",
+        ".frame-imp { contain: layout !important; contain: none; }",
+        ".safe-none { contain: none; }",
+        ".safe-size { contain: size; }",
+        ".safe-inline { contain: inline-size; }",
+        ".safe-style { contain: style; }",
+        ".safe-reset { contain: layout; contain: none; }",
+        ".safe-imp-reset { contain: layout; contain: none !important; }",
+        ".safe-fit { object-fit: contain; overscroll-behavior: contain; }",
+        ".safe-var { contain: var(--layout-containment); }",
+        ".safe-var-fallback { contain: var(--paint-mode, none); }",
+        "/* ui-slop-ignore layout-containment-trap */",
+        ".ignored { contain: layout; }",
+      ].join("\n"),
+      "Contain.tsx": [
+        '<div className="contain-layout">A</div>',
+        '<div className="contain-paint">B</div>',
+        '<div className="contain-strict">C</div>',
+        '<div className="contain-content">D</div>',
+        '<div className="[contain:layout_style]">E</div>',
+        '<div className="md:contain-layout">F</div>',
+        '<div className="contain-none md:contain-layout">G</div>',
+        '<div className="md:contain-layout contain-none">H</div>',
+        '<div className="contain-layout contain-size">I</div>',
+        '<div className="contain-layout contain-style">J</div>',
+        '<div className="contain-none contain-layout!">K</div>',
+        '<div style={{ contain: "layout" }}>L</div>',
+        '<div className="contain-layout contain-none">Safe reset</div>',
+        '<div className="contain-none contain-layout">Safe order independent reset</div>',
+        '<div className="contain-layout [contain:none]">Safe arb reset</div>',
+        '<div className="contain-style contain-size">Safe style/size</div>',
+        '<div className="[contain:var(--layout)]">Safe var</div>',
+        '<img className="object-contain bg-contain overscroll-contain" alt="x" />',
+        "{/* ui-slop-ignore layout-containment-trap */}",
+        '<div className="contain-paint">Ignored</div>',
+      ].join("\n"),
+    },
+    { rules: ["layout-containment-trap"] },
+  );
+  assert.deepEqual(
+    findings.map((f) => `${path.basename(f.file)}:${f.line}:${f.confidence}`),
+    [
+      "contain.css:1:review",
+      "contain.css:2:review",
+      "contain.css:3:review",
+      "contain.css:4:review",
+      "contain.css:5:review",
+      "contain.css:6:review",
+      "Contain.tsx:1:review",
+      "Contain.tsx:2:review",
+      "Contain.tsx:3:review",
+      "Contain.tsx:4:review",
+      "Contain.tsx:5:review",
+      "Contain.tsx:6:review",
+      "Contain.tsx:7:review",
+      "Contain.tsx:8:review",
+      "Contain.tsx:9:review",
+      "Contain.tsx:10:review",
+      "Contain.tsx:11:review",
+      "Contain.tsx:12:review",
+    ],
+  );
+});

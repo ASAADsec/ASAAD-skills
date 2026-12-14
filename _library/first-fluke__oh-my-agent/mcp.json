@@ -1,0 +1,31 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "serena": {
+      "type": "stdio",
+      "command": "serena",
+      "args": [
+        "start-mcp-server",
+        "--context",
+        "oma",
+        "--project-from-cwd",
+        "--agent-interface",
+        "repl",
+        "--add-mode",
+        "no-memories",
+        "--open-web-dashboard",
+        "false"
+      ],
+      "env": {
+        "SERENA_LOG_LEVEL": "info"
+      }
+    },
+    "aside": {
+      "type": "stdio",
+      "command": "aside",
+      "args": [
+        "mcp"
+      ]
+    }
+  }
+}

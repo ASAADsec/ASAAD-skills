@@ -1,0 +1,2323 @@
+{
+ "morluto/rea": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 498975,
+  "sha": "2b7c92e2cdbaa4657c7ffdba06bd0d9e74775e6e",
+  "files": 82,
+  "skills": 7,
+  "plugins": 1
+ },
+ "n8n-io/n8n": {
+  "status": "link-only",
+  "license": "NOASSERTION",
+  "stars": 214110,
+  "skills": 48,
+  "plugins": 1
+ },
+ "DietrichGebert/ponytail": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 212816,
+  "sha": "5cc61361772831d090f2f4c37129580d3be692ff",
+  "files": 23,
+  "skills": 8,
+  "plugins": 1
+ },
+ "anthropics/skills": {
+  "status": "link-only",
+  "license": "NONE",
+  "stars": 207915,
+  "skills": 20,
+  "plugins": 0
+ },
+ "garrytan/gstack": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 143959,
+  "sha": "49d578f30f09ee5577d86009296d3c14a06ccb87",
+  "files": 1335,
+  "skills": 76,
+  "plugins": 1
+ },
+ "Leonxlnx/taste-skill": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 129136,
+  "sha": "952435f63acece7d2fcb4b4d3c1786c1c43603e0",
+  "files": 1482,
+  "skills": 1,
+  "plugins": 0
+ },
+ "pbakaus/impeccable": {
+  "status": "copied",
+  "license": "Apache-2.0",
+  "stars": 126348,
+  "sha": "f62fb69834780a3794a15656a1121ed51e915c05",
+  "files": 150,
+  "skills": 2,
+  "plugins": 2
+ },
+ "addyosmani/agent-skills": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 124678,
+  "sha": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+  "files": 62,
+  "skills": 25,
+  "plugins": 1
+ },
+ "thedotmack/claude-mem": {
+  "status": "copied",
+  "license": "Apache-2.0",
+  "stars": 122861,
+  "sha": "5a022cac2a9624ab6e31b7f5cad677dda566d356",
+  "files": 340,
+  "skills": 38,
+  "plugins": 3
+ },
+ "paperclipai/paperclip": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 121758,
+  "sha": "3ebafbfb78ab17d2d92ffb85b51cb0c15018117e",
+  "files": 265,
+  "skills": 79,
+  "plugins": 1
+ },
+ "nexu-io/open-design": {
+  "status": "copied",
+  "license": "Apache-2.0",
+  "stars": 112190,
+  "sha": "b7b1fc18b5e15c70f8fc50b183a04c4325bcea8b",
+  "files": 1691,
+  "skills": 398,
+  "plugins": 2
+ },
+ "tt-a1i/archify": {
+  "status": "copied",
+  "license": "Apache-2.0",
+  "stars": 109981,
+  "sha": "3383334ae2d443457af080e4f611e94c26cf12a6",
+  "files": 704,
+  "skills": 6,
+  "plugins": 0
+ },
+ "google-gemini/gemini-cli": {
+  "status": "copied",
+  "license": "Apache-2.0",
+  "stars": 109961,
+  "sha": "1ae374fd57f77d95d0860c506b7e0c235cc0e085",
+  "files": 44,
+  "skills": 23,
+  "plugins": 0
+ },
+ "D4Vinci/Scrapling": {
+  "status": "copied",
+  "license": "BSD-3-Clause",
+  "stars": 109388,
+  "sha": "47eb841fe5c8873d629f9dc5b5a09dddedc0f259",
+  "files": 27,
+  "skills": 1,
+  "plugins": 0
+ },
+ "heygen-com/hyperframes": {
+  "status": "copied",
+  "license": "Apache-2.0",
+  "stars": 102590,
+  "sha": "23bea59cbd6abd2234ec7df76b9630187db6f2ef",
+  "files": 445,
+  "skills": 23,
+  "plugins": 1
+ },
+ "Egonex-AI/Understand-Anything": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 96377,
+  "sha": "0d4ee57b5a517e674684ed7a14e027924878b1c2",
+  "files": 410,
+  "skills": 9,
+  "plugins": 2
+ },
+ "koala73/worldmonitor": {
+  "status": "copied",
+  "license": "AGPL-3.0",
+  "stars": 94621,
+  "sha": "0fda4f25283276461f9a0a15c1bb057663854f3d",
+  "files": 102,
+  "skills": 44,
+  "plugins": 1
+ },
+ "career-ops-hq/career-ops": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 88365,
+  "sha": "51f070815866c31d53b59750bc60e1df2cb54af3",
+  "files": 275,
+  "skills": 1,
+  "plugins": 2
+ },
+ "mvanhorn/last30days-skill": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 84304,
+  "sha": "5a014cefb19d0078a3e30d5a921b368126744490",
+  "files": 32,
+  "skills": 0,
+  "plugins": 1
+ },
+ "ruvnet/ruflo": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 84294,
+  "sha": "9c032d260830b225d9c75e995d664b1a8cdfe625",
+  "files": 2578,
+  "skills": 311,
+  "plugins": 52
+ },
+ "cathrynlavery/diagram-design": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 82036,
+  "sha": "649625125295c9befca4151a6c06838d2f735fd4",
+  "files": 356,
+  "skills": 1,
+  "plugins": 1
+ },
+ "ComposioHQ/awesome-claude-skills": {
+  "status": "link-only",
+  "license": "NONE",
+  "stars": 81616,
+  "skills": 847,
+  "plugins": 1
+ },
+ "blader/humanizer": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 80534,
+  "sha": "a7d8ee075f06e624024beac0d4485b179a5e16ab",
+  "files": 7,
+  "skills": 0,
+  "plugins": 1
+ },
+ "code-yeongyu/oh-my-openagent": {
+  "status": "link-only",
+  "license": "NOASSERTION",
+  "stars": 71516,
+  "skills": 48,
+  "plugins": 0
+ },
+ "shanraisshan/claude-code-best-practice": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 69875,
+  "sha": "d11e0dbca44b0cda9c080759be61adfa1ec98082",
+  "files": 14,
+  "skills": 8,
+  "plugins": 0
+ },
+ "ayghri/i-have-adhd": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 66424,
+  "sha": "658a9d0ff51e087300d864d8fa3569426337f997",
+  "files": 16,
+  "skills": 1,
+  "plugins": 1
+ },
+ "upstash/context7": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 66385,
+  "sha": "9ff8295b8bb4a2be626396ad502943d98c291dad",
+  "files": 11,
+  "skills": 4,
+  "plugins": 1
+ },
+ "coreyhaines31/marketingskills": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 66235,
+  "sha": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+  "files": 448,
+  "skills": 48,
+  "plugins": 1
+ },
+ "emilkowalski/skills": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 65267,
+  "sha": "8660acef2380863cd8a6f40febd208e4f396d0d2",
+  "files": 33,
+  "skills": 19,
+  "plugins": 1
+ },
+ "ChromeDevTools/chrome-devtools-mcp": {
+  "status": "copied",
+  "license": "BSD-3-Clause",
+  "stars": 63608,
+  "sha": "111def7863257b7a41e67f84f6a59dbb005f639a",
+  "files": 43,
+  "skills": 8,
+  "plugins": 1
+ },
+ "K-Dense-AI/scientific-agent-skills": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 60521,
+  "sha": "157fc7be3a4b6784821be0b58fa19d69b26990e0",
+  "files": 2019,
+  "skills": 176,
+  "plugins": 0
+ },
+ "hesreallyhim/awesome-claude-code": {
+  "status": "link-only",
+  "license": "NOASSERTION",
+  "stars": 60007,
+  "skills": 0,
+  "plugins": 0
+ },
+ "alibaba/open-code-review": {
+  "status": "copied",
+  "license": "Apache-2.0",
+  "stars": 59402,
+  "sha": "c1786c228e66477ab8dad8a6731b1491686b5c05",
+  "files": 8,
+  "skills": 2,
+  "plugins": 1
+ },
+ "obsidianmd/obsidian-skills": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 58735,
+  "sha": "9c9560a870fd490b0e1a847f2c8401a50e2d931d",
+  "files": 21,
+  "skills": 7,
+  "plugins": 1
+ },
+ "CherryHQ/cherry-studio": {
+  "status": "copied",
+  "license": "AGPL-3.0",
+  "stars": 54416,
+  "sha": "7b5479c08b614194ecdbc5ca58bd57ff46d660a7",
+  "files": 163,
+  "skills": 39,
+  "plugins": 1
+ },
+ "sickn33/agentic-awesome-skills": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 51479,
+  "sha": "7104b62a71894b8bb52876c2e7add687eb7a97c4",
+  "files": 5768,
+  "skills": 3623,
+  "plugins": 37
+ },
+ "DeusData/codebase-memory-mcp": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 50008,
+  "sha": "6e4a1b2635c35af2c0cf4ec674bd6ba97d0f46f7",
+  "files": 4,
+  "skills": 0,
+  "plugins": 1
+ },
+ "reactive-resume/reactive-resume": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 46602,
+  "sha": "649d04bc5e832822f12f6603e1c0ca8187254ea3",
+  "files": 5,
+  "skills": 1,
+  "plugins": 0
+ },
+ "wshobson/agents": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 43574,
+  "sha": "36715e2bc3094d584612ec4cf91d290bfb526ac8",
+  "files": 1006,
+  "skills": 64,
+  "plugins": 92
+ },
+ "github/awesome-copilot": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 42114,
+  "sha": "1db13942ffcb54ad2ebe87ce36d0683a898050e1",
+  "files": 1516,
+  "skills": 474,
+  "plugins": 0
+ },
+ "alchaincyf/nuwa-skill": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 40424,
+  "sha": "f6bd92f972c79cf40b967551170be16c8b2b0e51",
+  "files": 173,
+  "skills": 16,
+  "plugins": 0
+ },
+ "virgiliojr94/book-to-skill": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 40329,
+  "sha": "9b81bceb3ea9637e1aaadc600957753a462c0054",
+  "files": 19,
+  "skills": 1,
+  "plugins": 0
+ },
+ "mksglu/context-mode": {
+  "status": "link-only",
+  "license": "NOASSERTION",
+  "stars": 39858,
+  "skills": 3,
+  "plugins": 2
+ },
+ "elementalsouls/Claude-BugHunter": {
+  "status": "link-only",
+  "license": "MIT",
+  "stars": 38268,
+  "skills": 3,
+  "plugins": 1
+ },
+ "DayuanJiang/next-ai-draw-io": {
+  "status": "copied",
+  "license": "Apache-2.0",
+  "stars": 37554,
+  "sha": "de622acf32337e7310ad6c5503300d78efd125f1",
+  "files": 5,
+  "skills": 0,
+  "plugins": 1
+ },
+ "github/github-mcp-server": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 35268,
+  "sha": "f5e452b455dea3a18ff0a1db53e8e5881e66e888",
+  "files": 25,
+  "skills": 18,
+  "plugins": 0
+ },
+ "davila7/claude-code-templates": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 35003,
+  "sha": "8e02b47a7fa395e067f325b6355e45a93f7d04bf",
+  "files": 2262,
+  "skills": 406,
+  "plugins": 54
+ },
+ "zarazhangrui/frontend-slides": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 34469,
+  "sha": "9906a34d640d2111f724544cbc50f7f130569ae1",
+  "files": 82,
+  "skills": 0,
+  "plugins": 1
+ },
+ "topoteretes/cognee": {
+  "status": "copied",
+  "license": "Apache-2.0",
+  "stars": 33995,
+  "sha": "7b4d03450ac09b0fbeafca5c0b58eef668a3b3c4",
+  "files": 30,
+  "skills": 26,
+  "plugins": 0
+ },
+ "googleworkspace/cli": {
+  "status": "copied",
+  "license": "Apache-2.0",
+  "stars": 32765,
+  "sha": "8e945eed02a8230af122ec6247cc218d28c1f1ce",
+  "files": 97,
+  "skills": 95,
+  "plugins": 0
+ },
+ "alchaincyf/huashu-design": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 32257,
+  "sha": "43dc901889c24750a5661fd8defdd98695c57155",
+  "files": 11,
+  "skills": 1,
+  "plugins": 0
+ },
+ "nanocoai/nanoclaw": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 31276,
+  "sha": "b2b45869519bfc889fab26896228bfd499de0590",
+  "files": 383,
+  "skills": 61,
+  "plugins": 0
+ },
+ "alirezarezvani/claude-skills": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 31263,
+  "sha": "40b19f35dbeb989f87fae219f700cbc7af635a61",
+  "files": 2485,
+  "skills": 368,
+  "plugins": 123
+ },
+ "assafelovic/gpt-researcher": {
+  "status": "copied",
+  "license": "Apache-2.0",
+  "stars": 31176,
+  "sha": "38bfe6814ef48dd9b8787b5f851a3c18236848ef",
+  "files": 20,
+  "skills": 2,
+  "plugins": 0
+ },
+ "NVIDIA/SkillSpector": {
+  "status": "copied",
+  "license": "Apache-2.0",
+  "stars": 29671,
+  "sha": "5100e4c075bd6a1853b36719fa8606342a684ded",
+  "files": 53,
+  "skills": 34,
+  "plugins": 0
+ },
+ "lemomo-ai/lemo-opuscar": {
+  "status": "link-only",
+  "license": "NOASSERTION",
+  "stars": 29604,
+  "skills": 2,
+  "plugins": 1
+ },
+ "yikart/AiToEarn": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 29307,
+  "sha": "86c5dbc1e422fcc2f71e72cbc52f77192c468c6b",
+  "files": 171,
+  "skills": 30,
+  "plugins": 1
+ },
+ "phuryn/pm-skills": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 28752,
+  "sha": "9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef",
+  "files": 143,
+  "skills": 59,
+  "plugins": 9
+ },
+ "OthmanAdi/planning-with-files": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 28564,
+  "sha": "e19a7a10a201e7affea7ff00c1a6bfb21a2444e5",
+  "files": 149,
+  "skills": 5,
+  "plugins": 1
+ },
+ "JimLiu/baoyu-skills": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 28415,
+  "sha": "bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c",
+  "files": 493,
+  "skills": 23,
+  "plugins": 0
+ },
+ "citrolabs/ego-lite": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 27829,
+  "sha": "aa6659cf86bb3e0e16625baa1d5785bbad0e38f5",
+  "files": 38,
+  "skills": 3,
+  "plugins": 1
+ },
+ "VoltAgent/awesome-claude-code-subagents": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 27254,
+  "sha": "d58092ecba03def44ffe690bd7deeecef6f01a07",
+  "files": 194,
+  "skills": 0,
+  "plugins": 10
+ },
+ "xerj-org/xerj": {
+  "status": "copied",
+  "license": "Apache-2.0",
+  "stars": 27220,
+  "sha": "4206aa77642eb823dd0dcada40050191ffd403b6",
+  "files": 49,
+  "skills": 3,
+  "plugins": 2
+ },
+ "titanwings/distilly": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 27154,
+  "sha": "0afc45c29c360ba7bc8260f1bb0bf34e9155f4fa",
+  "files": 14,
+  "skills": 1,
+  "plugins": 0
+ },
+ "google/elephant-goldfish-model": {
+  "status": "copied",
+  "license": "Apache-2.0",
+  "stars": 27100,
+  "sha": "0ea9ff6db731676878ede3385cf99a2e4fdf0c16",
+  "files": 65,
+  "skills": 10,
+  "plugins": 1
+ },
+ "Vincentwei1021/video-shotcraft": {
+  "status": "copied",
+  "license": "Apache-2.0",
+  "stars": 27003,
+  "sha": "16e66b021d9d33096c06a45afcfe5615e581dc72",
+  "files": 12,
+  "skills": 1,
+  "plugins": 0
+ },
+ "pascalorg/editor": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 26218,
+  "sha": "d1b6ab781218f73050a9439492c125f069ca9118",
+  "files": 28,
+  "skills": 4,
+  "plugins": 1
+ },
+ "activepieces/activepieces": {
+  "status": "link-only",
+  "license": "NOASSERTION",
+  "stars": 26088,
+  "skills": 14,
+  "plugins": 0
+ },
+ "modelcontextprotocol/python-sdk": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 25150,
+  "sha": "51a5962b1e246802a2cca54e8fdf81799c2a30fb",
+  "files": 3,
+  "skills": 1,
+  "plugins": 0
+ },
+ "latent-spaces/brag": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 24166,
+  "sha": "06379432a9243c951dfcc051153be18d2d261044",
+  "files": 32,
+  "skills": 2,
+  "plugins": 1
+ },
+ "zhouxiaoka/autoclip": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 24142,
+  "sha": "eb8184348123a0e491f999f4b7bfcd42e4dd6087",
+  "files": 31,
+  "skills": 3,
+  "plugins": 1
+ },
+ "KKKKhazix/khazix-skills": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 23792,
+  "sha": "d7d6b2b20e6372e9be012d57897b7113d49b4f96",
+  "files": 129,
+  "skills": 7,
+  "plugins": 0
+ },
+ "czlonkowski/n8n-mcp": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 23384,
+  "sha": "e3e70ba11af4621674179a659451806da9801739",
+  "files": 17,
+  "skills": 1,
+  "plugins": 0
+ },
+ "eclipse-theia/theia": {
+  "status": "copied",
+  "license": "EPL-2.0",
+  "stars": 21824,
+  "sha": "d4adb12bed8a8486bcf78a86e885f4edb939dfeb",
+  "files": 19,
+  "skills": 2,
+  "plugins": 0
+ },
+ "wanshuiyin/Auto-claude-code-research-in-sleep": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 20844,
+  "sha": "676f77f0b4bb0d6e76a9188517f550d60fe4b1e6",
+  "files": 153,
+  "skills": 85,
+  "plugins": 1
+ },
+ "apify/apify-mcp-server": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 20733,
+  "sha": "20b6b3db361c83a22f6c5c226ba2b828e3a64fae",
+  "files": 6,
+  "skills": 3,
+  "plugins": 0
+ },
+ "teng-lin/notebooklm-py": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 20587,
+  "sha": "f72b808af26004b34bf2e350470bdb48450c4535",
+  "files": 17,
+  "skills": 1,
+  "plugins": 0
+ },
+ "microsoft/SkillOpt": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 19916,
+  "sha": "002710aaaaa7ba86391c615ea4d40b06b45c551a",
+  "files": 13,
+  "skills": 0,
+  "plugins": 1
+ },
+ "rocketride-org/rocketride-server": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 19872,
+  "sha": "8f3377c2e6b05658f9dfd3fed79e7cb891e046a0",
+  "files": 50,
+  "skills": 5,
+  "plugins": 1
+ },
+ "nexu-io/openmotion": {
+  "status": "copied",
+  "license": "Apache-2.0",
+  "stars": 19870,
+  "sha": "e71c2b6c21e99085bcd6e338b6f3af7a5b37a18c",
+  "files": 447,
+  "skills": 120,
+  "plugins": 0
+ },
+ "nukeop/nuclear": {
+  "status": "copied",
+  "license": "AGPL-3.0",
+  "stars": 19165,
+  "sha": "b5aea35263b03fe2425c4c31eaa249d03507e908",
+  "files": 32,
+  "skills": 11,
+  "plugins": 0
+ },
+ "JuneYaooo/rea-video": {
+  "status": "copied",
+  "license": "Apache-2.0",
+  "stars": 18979,
+  "sha": "d209d14f9bbe7bdced321b2fa5ef58eb7652381c",
+  "files": 6,
+  "skills": 0,
+  "plugins": 1
+ },
+ "xpzouying/xiaohongshu-mcp": {
+  "status": "copied",
+  "license": "Apache-2.0",
+  "stars": 17710,
+  "sha": "9aa836622fd496c74d2fe04c38c0a8be082e59f5",
+  "files": 13,
+  "skills": 1,
+  "plugins": 0
+ },
+ "dreammis/social-auto-upload": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 17522,
+  "sha": "ea113097bd14956975129f0008ecccd221d02218",
+  "files": 66,
+  "skills": 19,
+  "plugins": 0
+ },
+ "MODSetter/SurfSense": {
+  "status": "copied",
+  "license": "Apache-2.0",
+  "stars": 17502,
+  "sha": "5d9e1294f59d58e8f037072fff5501885380101c",
+  "files": 118,
+  "skills": 14,
+  "plugins": 0
+ },
+ "AgriciDaniel/claude-obsidian": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 17142,
+  "sha": "c4caf861f34bb53a6ee427b3722775e9a6122334",
+  "files": 48,
+  "skills": 9,
+  "plugins": 1
+ },
+ "kubesphere/kubesphere": {
+  "status": "link-only",
+  "license": "NOASSERTION",
+  "stars": 17100,
+  "skills": 32,
+  "plugins": 0
+ },
+ "triggerdotdev/trigger.dev": {
+  "status": "copied",
+  "license": "Apache-2.0",
+  "stars": 16949,
+  "sha": "f1e751773861292588add64c488f27a3bb11b158",
+  "files": 23,
+  "skills": 13,
+  "plugins": 0
+ },
+ "nidhinjs/prompt-master": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 16890,
+  "sha": "b9f82f6173b93bc6a2663c131262aa49150ca045",
+  "files": 3,
+  "skills": 1,
+  "plugins": 0
+ },
+ "erkamyaman/rust-anything": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 16641,
+  "sha": "b0c5c87ed55a0eb49534fbedda618f1cc3e63dac",
+  "files": 34,
+  "skills": 1,
+  "plugins": 2
+ },
+ "kajisho5/ffmpeg-skill": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 16606,
+  "sha": "041d3f3a8ef97c76a248ea68db72eff2271f3cf9",
+  "files": 36,
+  "skills": 16,
+  "plugins": 1
+ },
+ "open-metadata/OpenMetadata": {
+  "status": "copied",
+  "license": "Apache-2.0",
+  "stars": 16029,
+  "sha": "3801426288f044b7861342f5bf247dbf4d5985b5",
+  "files": 184,
+  "skills": 20,
+  "plugins": 1
+ },
+ "yusufkaraaslan/Skill_Seekers": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 15506,
+  "sha": "7c9da8f5baeb99c1e99f73641eb5ff51ed4b6d23",
+  "files": 129,
+  "skills": 23,
+  "plugins": 1
+ },
+ "Orchestra-Research/AI-Research-SKILLs": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 15223,
+  "sha": "773a52944ba4747a18bd4ae9ade53fff041adcbc",
+  "files": 366,
+  "skills": 94,
+  "plugins": 0
+ },
+ "gamedev-skills/awesome-gamedev-agent-skills": {
+  "status": "copied",
+  "license": "Apache-2.0",
+  "stars": 15207,
+  "sha": "88cd631ecabee53d1a5d0bdb3e05bfab095249a8",
+  "files": 7,
+  "skills": 1,
+  "plugins": 0
+ },
+ "krillinai/OpenCreator": {
+  "status": "copied",
+  "license": "Apache-2.0",
+  "stars": 15077,
+  "sha": "a0793dbeeaf4f05b97771301cca924e2b613d77c",
+  "files": 12,
+  "skills": 8,
+  "plugins": 0
+ },
+ "NevaMind-AI/memU": {
+  "status": "link-only",
+  "license": "NOASSERTION",
+  "stars": 14671,
+  "skills": 1,
+  "plugins": 0
+ },
+ "OpenByteInc/QuantDinger": {
+  "status": "copied",
+  "license": "Apache-2.0",
+  "stars": 14375,
+  "sha": "b840fcfab5132327bb665ad35a8e5838f7e84027",
+  "files": 15,
+  "skills": 1,
+  "plugins": 0
+ },
+ "modelcontextprotocol/typescript-sdk": {
+  "status": "link-only",
+  "license": "NOASSERTION",
+  "stars": 13914,
+  "skills": 4,
+  "plugins": 0
+ },
+ "mrexodia/ida-pro-mcp": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 13753,
+  "sha": "127f4da7aaad8a5eceee98b28a82f7387d22cb4f",
+  "files": 107,
+  "skills": 1,
+  "plugins": 0
+ },
+ "ccfos/nightingale": {
+  "status": "copied",
+  "license": "Apache-2.0",
+  "stars": 13580,
+  "sha": "1729f122fb6546d2f20259f586a4cac602473e4c",
+  "files": 58,
+  "skills": 22,
+  "plugins": 0
+ },
+ "tw93/Kami": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 12830,
+  "sha": "e2e167c17a0646d49504cb030e044bc6cf659cb0",
+  "files": 132,
+  "skills": 1,
+  "plugins": 0
+ },
+ "patch-gg/pixelfx": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 12755,
+  "sha": "5294518ce7c72e48b6100a744596e0acf57f2826",
+  "files": 3,
+  "skills": 1,
+  "plugins": 0
+ },
+ "Jeffallan/claude-skills": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 12695,
+  "sha": "06f89ecb6b66044e720cc2d8c082546ee1c1e038",
+  "files": 658,
+  "skills": 55,
+  "plugins": 1
+ },
+ "Jakeschincariol/replica-skill": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 12201,
+  "sha": "77c9436fb3d18c3d58169efb8caf4fe906b0dc51",
+  "files": 29,
+  "skills": 11,
+  "plugins": 0
+ },
+ "SnailSploit/Claude-Red": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 12150,
+  "sha": "6196ba7464662de34e8744d359f175d1a7bca530",
+  "files": 80,
+  "skills": 78,
+  "plugins": 0
+ },
+ "Jakeschincariol/day-trader-skill": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 12048,
+  "sha": "3d0f4ef6986f4984b7c6bd46f7ff4f87744c3abd",
+  "files": 63,
+  "skills": 10,
+  "plugins": 0
+ },
+ "trailhq/Trail-Code": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 11790,
+  "sha": "79c3b288cffd4719dcdce683f0d2a1a96c583578",
+  "files": 6,
+  "skills": 4,
+  "plugins": 0
+ },
+ "Ryze-AI-Adgent/open-seo-mcp-claude-skills": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 11786,
+  "sha": "8a417253da24e8378b609f71fd68411e42d7da7f",
+  "files": 9,
+  "skills": 7,
+  "plugins": 0
+ },
+ "AgriciDaniel/claude-ads": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 11762,
+  "sha": "c2b4bd3f2194a4d8de8b9f015d9806b0cb71f9e8",
+  "files": 221,
+  "skills": 33,
+  "plugins": 2
+ },
+ "doorlessai/stickman-video-director": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 11682,
+  "sha": "912bd3bc3e2d0e80f8a98a9346e2ffc5ca0d35e8",
+  "files": 953,
+  "skills": 1,
+  "plugins": 0
+ },
+ "miqdadbadjuber/anti-slop": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 11395,
+  "sha": "823aa67efe896817bc6699769dd778f0dea04059",
+  "files": 29,
+  "skills": 7,
+  "plugins": 0
+ },
+ "mobile-next/mobile-mcp": {
+  "status": "copied",
+  "license": "Apache-2.0",
+  "stars": 11339,
+  "sha": "fb3478ae3c65f9d5d3c67eadd2abf1ea5394178d",
+  "files": 5,
+  "skills": 1,
+  "plugins": 0
+ },
+ "Agents365-ai/drawio-skill": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 11279,
+  "sha": "29d31383a52a0b0093455e20690a77fb15d77bcb",
+  "files": 83,
+  "skills": 1,
+  "plugins": 0
+ },
+ "aden-hive/hive": {
+  "status": "copied",
+  "license": "Apache-2.0",
+  "stars": 11215,
+  "sha": "7a96ac2b50f2d2c4a59c5ebed3ccb93ac88d6868",
+  "files": 37,
+  "skills": 20,
+  "plugins": 0
+ },
+ "mcp-use/mcp-use": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 11074,
+  "sha": "3e92b854a8ddee2b7a0dcaa25345124d0a21a595",
+  "files": 41,
+  "skills": 7,
+  "plugins": 0
+ },
+ "alchaincyf/zhangxuefeng-skill": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 10907,
+  "sha": "38bbd944e2ecbd7ec0232a7448fcb27ab4710da0",
+  "files": 4,
+  "skills": 1,
+  "plugins": 0
+ },
+ "mutonby/openshorts": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 10555,
+  "sha": "d8bb1665cc87458fa06748f24f3ea9a561c5472e",
+  "files": 7,
+  "skills": 2,
+  "plugins": 0
+ },
+ "anbeime/skill": {
+  "status": "link-only",
+  "license": "NOASSERTION",
+  "stars": 10447,
+  "skills": 110,
+  "plugins": 1
+ },
+ "rehan-remade/universal-modder": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 10179,
+  "sha": "a34eae75732d7fd5e7810abde188063e72829525",
+  "files": 55,
+  "skills": 12,
+  "plugins": 1
+ },
+ "awslabs/mcp": {
+  "status": "copied",
+  "license": "Apache-2.0",
+  "stars": 10026,
+  "sha": "db0dfd8453bfa9135cf2c6e25395d384bab30d17",
+  "files": 28,
+  "skills": 8,
+  "plugins": 0
+ },
+ "Gentleman-Programming/gentle-ai": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 9977,
+  "sha": "16285a75b0058a8adbd56e2a3d1b26292ead7a04",
+  "files": 25,
+  "skills": 16,
+  "plugins": 0
+ },
+ "tigerless-labs/autoharness": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 9963,
+  "sha": "9e75f5643d185b31cd31bf491b8c043371f23f51",
+  "files": 6,
+  "skills": 0,
+  "plugins": 1
+ },
+ "revfactory/harness": {
+  "status": "copied",
+  "license": "Apache-2.0",
+  "stars": 9463,
+  "sha": "92d9f1b29e7af81acebf51a9fcd1832e739a1414",
+  "files": 14,
+  "skills": 2,
+  "plugins": 0
+ },
+ "ScrapeCreators/social-media-research-skills": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 9458,
+  "sha": "20905eda7cf7f77c806479e74f0cc7f98be41258",
+  "files": 15,
+  "skills": 13,
+  "plugins": 0
+ },
+ "zenstory-ai/oh-story-claudecode": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 9405,
+  "sha": "6eae52dc5797b48c9a489de58146b67d3df86fef",
+  "files": 355,
+  "skills": 14,
+  "plugins": 1
+ },
+ "openstatusHQ/openstatus": {
+  "status": "copied",
+  "license": "AGPL-3.0",
+  "stars": 9309,
+  "sha": "0a1194b3a131c111beb639b45788355799e7c7c8",
+  "files": 5,
+  "skills": 3,
+  "plugins": 0
+ },
+ "Ryze-AI-Adgent/marketing-engineering-skills": {
+  "status": "link-only",
+  "license": "NONE",
+  "stars": 9304,
+  "skills": 49,
+  "plugins": 0
+ },
+ "kaankiziltug/logo-design-skill": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 9263,
+  "sha": "9e92d677c1c4b971c13f492d62d81a3de7d27442",
+  "files": 1464,
+  "skills": 1,
+  "plugins": 0
+ },
+ "WenyuChiou/awesome-agentic-ai-zh": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 9254,
+  "sha": "d3439742a85cdb15ca2db57db8113f067e803a2e",
+  "files": 21,
+  "skills": 1,
+  "plugins": 0
+ },
+ "mvschwarz/openrig": {
+  "status": "copied",
+  "license": "Apache-2.0",
+  "stars": 9091,
+  "sha": "4dc52547e43f07348066f364e2d33721c0109c40",
+  "files": 139,
+  "skills": 51,
+  "plugins": 3
+ },
+ "qybaihe/bla": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 8820,
+  "sha": "a46c63ace833713cda2f7fd5f9688a8fb43675fc",
+  "files": 8,
+  "skills": 1,
+  "plugins": 0
+ },
+ "trailofbits/skills": {
+  "status": "copied",
+  "license": "CC-BY-SA-4.0",
+  "stars": 8815,
+  "sha": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+  "files": 1640,
+  "skills": 81,
+  "plugins": 51
+ },
+ "gosom/google-maps-scraper": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 8778,
+  "sha": "1a83deeb304fb83afe33057e4f9c60b5a9134ee3",
+  "files": 21,
+  "skills": 1,
+  "plugins": 0
+ },
+ "jnMetaCode/superpowers-zh": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 8720,
+  "sha": "f5489c1ade04a6361687e2994b555dab739bc677",
+  "files": 40,
+  "skills": 6,
+  "plugins": 1
+ },
+ "repowise-dev/repowise": {
+  "status": "copied",
+  "license": "AGPL-3.0",
+  "stars": 8600,
+  "sha": "3441d0eac5713418e78e0ac95f8153a30a0ee5d5",
+  "files": 11,
+  "skills": 8,
+  "plugins": 0
+ },
+ "JetBrains/thinkrail": {
+  "status": "copied",
+  "license": "Apache-2.0",
+  "stars": 8593,
+  "sha": "7b9f96f7dfce8b758a62bfbc68cb714b19263227",
+  "files": 48,
+  "skills": 17,
+  "plugins": 0
+ },
+ "ningzimu/codex-ppt-skill": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 8535,
+  "sha": "781c3cc1a29fe91bda3392b684d104a13342dace",
+  "files": 44,
+  "skills": 1,
+  "plugins": 0
+ },
+ "Oldcircle/geo-sleuth": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 8522,
+  "sha": "4f62919e0df45241148ccdd681bf51521a644534",
+  "files": 135,
+  "skills": 1,
+  "plugins": 0
+ },
+ "op7418/guizang-social-card-skill": {
+  "status": "copied",
+  "license": "AGPL-3.0",
+  "stars": 8516,
+  "sha": "64d02d435fb092d3b403455a875e842fc8f29b8b",
+  "files": 12,
+  "skills": 1,
+  "plugins": 0
+ },
+ "deanpeters/Product-Manager-Skills": {
+  "status": "link-only",
+  "license": "NOASSERTION",
+  "stars": 8364,
+  "skills": 90,
+  "plugins": 8
+ },
+ "osaurus-ai/osaurus": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 8304,
+  "sha": "7d22e8bc96f01b580d44bb8720245ebbc83cb33a",
+  "files": 54,
+  "skills": 50,
+  "plugins": 0
+ },
+ "haydenschmitty/floorplan": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 8210,
+  "sha": "94f81b463b7617e06d873ac71323ce71644c8399",
+  "files": 49,
+  "skills": 1,
+  "plugins": 0
+ },
+ "Adkid-Zephyr/anti-defensive-writing-Skill": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 8122,
+  "sha": "e65bd9d8bf8ed8b9af809e5aff8237d76370876d",
+  "files": 5,
+  "skills": 2,
+  "plugins": 0
+ },
+ "gepa-ai/gepa": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 7823,
+  "sha": "a1c0d0339aaac1b547448c3b7f0aa7eab63ecc47",
+  "files": 9,
+  "skills": 1,
+  "plugins": 1
+ },
+ "tw93/Waza": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 7733,
+  "sha": "2f8342772cb4bd42625604e75f04d26f94c973d1",
+  "files": 60,
+  "skills": 5,
+  "plugins": 0
+ },
+ "htdt/godogen": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 7683,
+  "sha": "07eaa1d11e82dc15bfdee1fcda994ec09cb6d965",
+  "files": 18,
+  "skills": 2,
+  "plugins": 0
+ },
+ "arjun988/blender-skills": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 7641,
+  "sha": "7b6c2b12b00c9774d4e504f785db32ce9761f250",
+  "files": 253,
+  "skills": 91,
+  "plugins": 0
+ },
+ "Devin-AXIS/iPolloWork": {
+  "status": "link-only",
+  "license": "NOASSERTION",
+  "stars": 7616,
+  "skills": 64,
+  "plugins": 0
+ },
+ "refly-ai/refly": {
+  "status": "link-only",
+  "license": "NOASSERTION",
+  "stars": 7580,
+  "skills": 0,
+  "plugins": 0
+ },
+ "EL4CTEO/fast-anything": {
+  "status": "copied",
+  "license": "Apache-2.0",
+  "stars": 7524,
+  "sha": "77167b987b3c7a76488c108a3254a2ec99c476f5",
+  "files": 11,
+  "skills": 4,
+  "plugins": 0
+ },
+ "Zipstack/unstract": {
+  "status": "copied",
+  "license": "AGPL-3.0",
+  "stars": 7513,
+  "sha": "7061a2d100fcffcac1622e84788918c26056cc3f",
+  "files": 35,
+  "skills": 4,
+  "plugins": 0
+ },
+ "internet-court/internet-court-skill": {
+  "status": "link-only",
+  "license": "NOASSERTION",
+  "stars": 7326,
+  "skills": 125,
+  "plugins": 0
+ },
+ "alchaincyf/darwin-skill": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 7291,
+  "sha": "92669bde044441ad025b7ea223ae5523b84642b9",
+  "files": 7,
+  "skills": 1,
+  "plugins": 0
+ },
+ "backnotprop/pstack": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 7266,
+  "sha": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37",
+  "files": 657,
+  "skills": 56,
+  "plugins": 0
+ },
+ "larashero3-dotcom/lieflat-charts": {
+  "status": "link-only",
+  "license": "NOASSERTION",
+  "stars": 7153,
+  "skills": 1,
+  "plugins": 0
+ },
+ "epoko77-ai/im-not-ai": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 7060,
+  "sha": "06e8c3d63007343b04bc2640420b551dce3d27c0",
+  "files": 29,
+  "skills": 5,
+  "plugins": 1
+ },
+ "Marker-Inc-Korea/AutoRAG": {
+  "status": "copied",
+  "license": "Apache-2.0",
+  "stars": 6983,
+  "sha": "7cc431cd3ac805d20c5ed298e8675379edd3bbd1",
+  "files": 16,
+  "skills": 7,
+  "plugins": 0
+ },
+ "QingYunA/answer-me-with-html": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 6960,
+  "sha": "a827df4b7e6f4d717b852ddb9c2c4bf3218f5461",
+  "files": 14,
+  "skills": 1,
+  "plugins": 1
+ },
+ "DeadInternetStudios/100x-engineer-skill": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 6922,
+  "sha": "09aefcb502e00eb500818ca362036ba99d082f98",
+  "files": 108,
+  "skills": 15,
+  "plugins": 0
+ },
+ "nexu-io/opengame": {
+  "status": "copied",
+  "license": "Apache-2.0",
+  "stars": 6879,
+  "sha": "608324cc29c67772c94c44b5ba7d3e04a43a9e7c",
+  "files": 230,
+  "skills": 30,
+  "plugins": 0
+ },
+ "0x0funky/agent-sprite-forge": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 6788,
+  "sha": "7c9266a681eb78b0061fe3a497274b4576acf71a",
+  "files": 190,
+  "skills": 5,
+  "plugins": 0
+ },
+ "dmmulroy/anti-slop": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 6730,
+  "sha": "63dbb09f73438e550a6991dc6d778f979ffbf183",
+  "files": 43,
+  "skills": 1,
+  "plugins": 0
+ },
+ "getsentry/MobileBuildMCP": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 6648,
+  "sha": "2998ac77ebbca59544e88a27f34bfb830db9d924",
+  "files": 29,
+  "skills": 13,
+  "plugins": 0
+ },
+ "Jakeschincariol/founder-skill": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 6607,
+  "sha": "fd9385b0cfe1b96bebce3898fbd506d73eff5a9d",
+  "files": 21,
+  "skills": 11,
+  "plugins": 0
+ },
+ "sergebulaev/linkedin-skills": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 6592,
+  "sha": "5fee38cb1736ff6e28d6cb2360fd04239622517f",
+  "files": 52,
+  "skills": 10,
+  "plugins": 0
+ },
+ "htmlstreamofficial/preline": {
+  "status": "link-only",
+  "license": "NOASSERTION",
+  "stars": 6565,
+  "skills": 1,
+  "plugins": 0
+ },
+ "dotnet/skills": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 6560,
+  "sha": "37a179da5f5bde4db2f24956afc9f58e933a095d",
+  "files": 410,
+  "skills": 95,
+  "plugins": 17
+ },
+ "melonjs/melonJS": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 6560,
+  "sha": "db8b57a622d3ffe5db42d40b384474f0f599e35e",
+  "files": 48,
+  "skills": 27,
+  "plugins": 1
+ },
+ "browser-act/skills": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 6515,
+  "sha": "593316aa0f8ccd88bdf745c92b24a50641701973",
+  "files": 271,
+  "skills": 100,
+  "plugins": 0
+ },
+ "ThinkInAIXYZ/deepchat": {
+  "status": "copied",
+  "license": "Apache-2.0",
+  "stars": 6441,
+  "sha": "28bcdd34dc71b7f8fe43d68376e62b0ec344371a",
+  "files": 30,
+  "skills": 12,
+  "plugins": 0
+ },
+ "54yyyu/zotero-mcp": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 6423,
+  "sha": "9c67ea98631ccecb9090d048a8f91cbb1d6382b6",
+  "files": 5,
+  "skills": 2,
+  "plugins": 0
+ },
+ "nateherkai/scroll-craft": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 6374,
+  "sha": "75d81f74e83692add18cd7a8a8e078b8a887a579",
+  "files": 26,
+  "skills": 1,
+  "plugins": 0
+ },
+ "wuyoscar/GPT-Image2-Skill": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 6345,
+  "sha": "3ed58c7600d79f296a756dc979e7b4c39870469f",
+  "files": 52,
+  "skills": 2,
+  "plugins": 0
+ },
+ "shinyobjectz/raea": {
+  "status": "link-only",
+  "license": "NOASSERTION",
+  "stars": 6343,
+  "skills": 59,
+  "plugins": 1
+ },
+ "OpenSenseNova/SenseNova-Skills": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 6156,
+  "sha": "1c63018ada0ed60f1f7f4b3dda1589d29f8a115e",
+  "files": 665,
+  "skills": 86,
+  "plugins": 0
+ },
+ "onehumanbeing/esp32-iphone-agent": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 6156,
+  "sha": "a1d76cc81486d295c9c1f3661446edc3a7554f29",
+  "files": 115,
+  "skills": 3,
+  "plugins": 0
+ },
+ "antfu/skills": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 6148,
+  "sha": "816b8d1a39fb785ebfc3a4f37fa0f3eab759e2eb",
+  "files": 163,
+  "skills": 18,
+  "plugins": 0
+ },
+ "Appllama/appllama-skills": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 6119,
+  "sha": "7682d2c38224e35366029dfac57e22d64d17f9f8",
+  "files": 13,
+  "skills": 2,
+  "plugins": 0
+ },
+ "EL4CTEO/blender-skills": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 5896,
+  "sha": "ab56338e2c785a959d99fbaf31424e3dbae301fd",
+  "files": 14,
+  "skills": 3,
+  "plugins": 0
+ },
+ "Klavis-AI/klavis": {
+  "status": "copied",
+  "license": "Apache-2.0",
+  "stars": 5824,
+  "sha": "7cab53e9434b76f74112fd3303152c668d6dd2dc",
+  "files": 3,
+  "skills": 1,
+  "plugins": 0
+ },
+ "zenstory-ai/drama-skills": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 5764,
+  "sha": "fae8c424cfce276224f8368ae8c311e2225d3546",
+  "files": 161,
+  "skills": 13,
+  "plugins": 0
+ },
+ "TabularisDB/tabularis": {
+  "status": "copied",
+  "license": "Apache-2.0",
+  "stars": 5745,
+  "sha": "6b6b532127e4a68de5238752fc484bb2a8c1346e",
+  "files": 21,
+  "skills": 9,
+  "plugins": 0
+ },
+ "eugeniughelbur/obsidian-second-brain": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 5687,
+  "sha": "34277225c014762985d25187213ac45e2749d273",
+  "files": 27,
+  "skills": 1,
+  "plugins": 1
+ },
+ "JerBouma/FinanceToolkit": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 5628,
+  "sha": "33ec2d0b759c8a46b7bc2d23ef3fea74d422ba1a",
+  "files": 3,
+  "skills": 1,
+  "plugins": 0
+ },
+ "KnockOutEZ/wigolo": {
+  "status": "link-only",
+  "license": "NOASSERTION",
+  "stars": 5624,
+  "skills": 12,
+  "plugins": 0
+ },
+ "brycewang-stanford/Auto-Empirical-Research-Skills": {
+  "status": "link-only",
+  "license": "NOASSERTION",
+  "stars": 5599,
+  "skills": 119,
+  "plugins": 9
+ },
+ "michael-denyer/pstack-claude": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 5578,
+  "sha": "8d24912110966c8c470bff32079c6fdcb4216c47",
+  "files": 789,
+  "skills": 0,
+  "plugins": 1
+ },
+ "breaking-brake/cc-wf-studio": {
+  "status": "link-only",
+  "license": "NOASSERTION",
+  "stars": 5470,
+  "skills": 0,
+  "plugins": 0
+ },
+ "metalbear-co/mirrord": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 5457,
+  "sha": "6c52343d434f0788624cef54529d84450326307e",
+  "files": 80,
+  "skills": 0,
+  "plugins": 1
+ },
+ "zenbu-labs/terminal-browser": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 5391,
+  "sha": "a128a5cf18fe9bdbf7c18ecb51b7cd79914b32dd",
+  "files": 12,
+  "skills": 0,
+  "plugins": 1
+ },
+ "tinyplex/tinybase": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 5227,
+  "sha": "540cd40789a2745a6244ef42d29d83b144d5e6ae",
+  "files": 18,
+  "skills": 0,
+  "plugins": 1
+ },
+ "inkeep/open-knowledge": {
+  "status": "copied",
+  "license": "GPL-3.0",
+  "stars": 5004,
+  "sha": "02a6b1ac541449ccb35234d057751d453d31b5bc",
+  "files": 6,
+  "skills": 0,
+  "plugins": 1
+ },
+ "NVIDIA/SkillEvaluator": {
+  "status": "copied",
+  "license": "Apache-2.0",
+  "stars": 4969,
+  "sha": "e5893f2133553fc1b681e9342b1b877fc49daaca",
+  "files": 7,
+  "skills": 0,
+  "plugins": 1
+ },
+ "nyldn/claude-octopus": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 4570,
+  "sha": "b07c2db2cc6cef23f3a33c8f88a56a0b1f43ae90",
+  "files": 87,
+  "skills": 0,
+  "plugins": 2
+ },
+ "nykooi1/vibe-wise": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 4543,
+  "sha": "eefb53df406ab89e31444684ff32c1df205221f8",
+  "files": 2,
+  "skills": 0,
+  "plugins": 1
+ },
+ "Jakeschincariol/linkedin-agent-skill": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 4500,
+  "sha": "add2c23882fe79180737d242ff80a5da205eda6a",
+  "files": 3,
+  "skills": 0,
+  "plugins": 1
+ },
+ "NVIDIA/skills": {
+  "status": "copied",
+  "license": "Apache-2.0",
+  "stars": 4455,
+  "sha": "3b9c41a7e9054376580266d1b228b4e3cdaa3f23",
+  "files": 2001,
+  "skills": 0,
+  "plugins": 7
+ },
+ "lennney/stop-that-shit": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 4245,
+  "sha": "acbb267723452d3b0c94eb60784f3fa508403aed",
+  "files": 20,
+  "skills": 0,
+  "plugins": 1
+ },
+ "rebelytics/one-skill-to-rule-them-all": {
+  "status": "copied",
+  "license": "CC-BY-4.0",
+  "stars": 4184,
+  "sha": "407f62489d7553c67e7579c4f16ecd20f05371c2",
+  "files": 14,
+  "skills": 0,
+  "plugins": 2
+ },
+ "Ar9av/obsidian-wiki": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 3987,
+  "sha": "9882997bc454841955b5bd7eb20153e6fd60b4cc",
+  "files": 16,
+  "skills": 0,
+  "plugins": 1
+ },
+ "gnekt/My-Brain-Is-Full-Crew": {
+  "status": "link-only",
+  "license": "NOASSERTION",
+  "stars": 3968,
+  "skills": 0,
+  "plugins": 1
+ },
+ "parcadei/Continuous-Claude-v3": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 3959,
+  "sha": "d07ff4b06b62f43771bc0c927d0211b734d6149e",
+  "files": 10,
+  "skills": 0,
+  "plugins": 1
+ },
+ "wesammustafa/Claude-Code-Quest": {
+  "status": "link-only",
+  "license": "NOASSERTION",
+  "stars": 3778,
+  "skills": 0,
+  "plugins": 4
+ },
+ "agenticnotetaking/arscontexta": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 3528,
+  "sha": "2acfd5cc4473c4d06c46be63df748e77e00e2746",
+  "files": 3,
+  "skills": 0,
+  "plugins": 1
+ },
+ "Natively-AI-assistant/natively-cluely-ai-assistant": {
+  "status": "link-only",
+  "license": "NOASSERTION",
+  "stars": 3524,
+  "skills": 0,
+  "plugins": 0
+ },
+ "codeaashu/claude-code": {
+  "status": "link-only",
+  "license": "NOASSERTION",
+  "stars": 3477,
+  "skills": 0,
+  "plugins": 0
+ },
+ "taishi-i/awesome-ChatGPT-repositories": {
+  "status": "copied",
+  "license": "CC0-1.0",
+  "stars": 3427,
+  "sha": "0c32776586e4f8c491181b2525dbba07a02af034",
+  "files": 30,
+  "skills": 0,
+  "plugins": 2
+ },
+ "microsoft/skills": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 3338,
+  "sha": "97ff865966d669c47be27703977f30df64d3533b",
+  "files": 2213,
+  "skills": 0,
+  "plugins": 17
+ },
+ "alexgreensh/token-optimizer": {
+  "status": "link-only",
+  "license": "NOASSERTION",
+  "stars": 3328,
+  "skills": 0,
+  "plugins": 4
+ },
+ "plugin87/ux-ui-agent-skills": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 3310,
+  "sha": "d0ee2fa38edea5eba0b3d3a4a43f6b7e9ab923a6",
+  "files": 14,
+  "skills": 0,
+  "plugins": 1
+ },
+ "aaron-he-zhu/aaron-marketing-skills": {
+  "status": "copied",
+  "license": "Apache-2.0",
+  "stars": 3268,
+  "sha": "f820d239950cbb2f29eb9a49f0e1d3208ad29125",
+  "files": 15,
+  "skills": 0,
+  "plugins": 1
+ },
+ "AgriciDaniel/claude-blog": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 3105,
+  "sha": "3bb50bcca2e96dbee5dd8edcb7745df818fe4319",
+  "files": 19,
+  "skills": 0,
+  "plugins": 1
+ },
+ "jeremylongshore/tons-of-skills-marketplace": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 2992,
+  "sha": "25f3863b7d6bc36d68b805821ee8de595de4b908",
+  "files": 6794,
+  "skills": 0,
+  "plugins": 592
+ },
+ "rohitg00/pro-workflow": {
+  "status": "link-only",
+  "license": "NONE",
+  "stars": 2987,
+  "skills": 0,
+  "plugins": 1
+ },
+ "cisco-ai-defense/skill-scanner": {
+  "status": "link-only",
+  "license": "NOASSERTION",
+  "stars": 2836,
+  "skills": 0,
+  "plugins": 0
+ },
+ "Vincentwei1021/video-talkcraft": {
+  "status": "link-only",
+  "license": "NOASSERTION",
+  "stars": 2832,
+  "skills": 0,
+  "plugins": 0
+ },
+ "amontlabs/lcu": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 2637,
+  "sha": "5e1aecbc18750c4452ff266fa69629f0deff2c75",
+  "files": 12,
+  "skills": 0,
+  "plugins": 2
+ },
+ "cbrock84/headcount": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 2630,
+  "sha": "c2566d47fdf7392ca24cc7fb4aee4a7197a0d0e8",
+  "files": 551,
+  "skills": 0,
+  "plugins": 16
+ },
+ "apify/agent-skills": {
+  "status": "link-only",
+  "license": "NONE",
+  "stars": 2540,
+  "skills": 0,
+  "plugins": 1
+ },
+ "Jesseovo/last30days-skill-cn": {
+  "status": "link-only",
+  "license": "NOASSERTION",
+  "stars": 2392,
+  "skills": 0,
+  "plugins": 1
+ },
+ "datopian/portaljs": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 2376,
+  "sha": "fc7ccd651459549a962c8b7aa08f60f8849fd9a5",
+  "files": 19,
+  "skills": 0,
+  "plugins": 1
+ },
+ "tractorjuice/arc-kit": {
+  "status": "link-only",
+  "license": "NOASSERTION",
+  "stars": 2296,
+  "skills": 0,
+  "plugins": 47
+ },
+ "LeoYeAI/agent-master-skills": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 2264,
+  "sha": "510a0744aebe2e40e8a6a5fb606a3965b5b929fe",
+  "files": 173,
+  "skills": 0,
+  "plugins": 16
+ },
+ "kenryu42/cc-safety-net": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 2229,
+  "sha": "172968fa252ba2bd720943d20c9b31e25f95fd6d",
+  "files": 23,
+  "skills": 0,
+  "plugins": 1
+ },
+ "maxritter/qualitylayer": {
+  "status": "link-only",
+  "license": "NOASSERTION",
+  "stars": 2182,
+  "skills": 0,
+  "plugins": 1
+ },
+ "Klotzkette/claude-fuer-deutsches-recht": {
+  "status": "copied",
+  "license": "Apache-2.0",
+  "stars": 2047,
+  "sha": "704014ada1a48cd522a632092ef741ad61e7358a",
+  "files": 4749,
+  "skills": 0,
+  "plugins": 221
+ },
+ "yuezhiai/jonex": {
+  "status": "link-only",
+  "license": "NOASSERTION",
+  "stars": 2043,
+  "skills": 0,
+  "plugins": 0
+ },
+ "BayramAnnakov/claude-reflect": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 2028,
+  "sha": "b6c42326903af3dd2bf3772b979730a44d8548ca",
+  "files": 15,
+  "skills": 0,
+  "plugins": 2
+ },
+ "composio-community/awesome-claude-plugins": {
+  "status": "link-only",
+  "license": "NONE",
+  "stars": 2024,
+  "skills": 0,
+  "plugins": 25
+ },
+ "a5c-ai/babysitter": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 1962,
+  "sha": "feb68abe397acc14f32b34984975c48fedba2b33",
+  "files": 131,
+  "skills": 0,
+  "plugins": 1
+ },
+ "ReScienceLab/opc-skills": {
+  "status": "copied",
+  "license": "Apache-2.0",
+  "stars": 1961,
+  "sha": "3c177629b5608f30e13d040076f07c7ef7470209",
+  "files": 102,
+  "skills": 0,
+  "plugins": 9
+ },
+ "vshulcz/deja-vu": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 1859,
+  "sha": "b9991454f40d21223be0ab220654288ca7dafd65",
+  "files": 26,
+  "skills": 0,
+  "plugins": 2
+ },
+ "quemsah/awesome-claude-plugins": {
+  "status": "link-only",
+  "license": "NONE",
+  "stars": 1794,
+  "skills": 0,
+  "plugins": 0
+ },
+ "microsoft/azure-skills": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 1711,
+  "sha": "6ba8673946c3571c5b0dcf51fe0422cc26d2ada6",
+  "files": 1703,
+  "skills": 0,
+  "plugins": 10
+ },
+ "feiskyer/claude-code-settings": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 1696,
+  "sha": "ca920a07d9f39415894d1744a7be6be9dde314d2",
+  "files": 11,
+  "skills": 0,
+  "plugins": 4
+ },
+ "undefined-ui/second-brain-os": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 1681,
+  "sha": "53aea8231aff3024352e21839dc08668f7ecc0b9",
+  "files": 9,
+  "skills": 0,
+  "plugins": 1
+ },
+ "codeaholicguy/ai-devkit": {
+  "status": "copied",
+  "license": "Apache-2.0",
+  "stars": 1676,
+  "sha": "3285c33b8b3d2e1e2fc40a253563d0274a8fbfda",
+  "files": 18,
+  "skills": 0,
+  "plugins": 1
+ },
+ "activeloopai/hivemind": {
+  "status": "copied",
+  "license": "Apache-2.0",
+  "stars": 1675,
+  "sha": "438796a1f243f075a45cf5ca5f0c19d8cb72432f",
+  "files": 21,
+  "skills": 0,
+  "plugins": 2
+ },
+ "alexgreensh/attention-span": {
+  "status": "copied",
+  "license": "AGPL-3.0",
+  "stars": 1656,
+  "sha": "0a5b7387b1f4d16a36f238d8d55a54ee3fac7f68",
+  "files": 20,
+  "skills": 0,
+  "plugins": 1
+ },
+ "silverstein/minutes": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 1652,
+  "sha": "a8991d064c66cf4f4603c8f962408122a98a6f1e",
+  "files": 52,
+  "skills": 0,
+  "plugins": 1
+ },
+ "openqodex/openqodex": {
+  "status": "copied",
+  "license": "Apache-2.0",
+  "stars": 1636,
+  "sha": "f1483b093757e8466c7d97f7d296ab9db054126b",
+  "files": 7,
+  "skills": 0,
+  "plugins": 1
+ },
+ "hyhmrright/brooks-lint": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 1617,
+  "sha": "7fc67a915be1707e2d5ae142a116f3df04bd24c6",
+  "files": 23,
+  "skills": 0,
+  "plugins": 1
+ },
+ "huytieu/COG-second-brain": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 1587,
+  "sha": "e4ad25dd4dafae9aa42a10e4279b16482b00ca69",
+  "files": 20,
+  "skills": 0,
+  "plugins": 1
+ },
+ "openartifactsai/open-artifacts": {
+  "status": "copied",
+  "license": "Apache-2.0",
+  "stars": 1555,
+  "sha": "e1f1eab28131d1aee78512414dd0f2ebc8f47ac6",
+  "files": 12,
+  "skills": 0,
+  "plugins": 4
+ },
+ "evo-hq/evo": {
+  "status": "copied",
+  "license": "Apache-2.0",
+  "stars": 1539,
+  "sha": "ef9d8695b04a65e1aa958c94a987cbb0f2b6296f",
+  "files": 152,
+  "skills": 0,
+  "plugins": 1
+ },
+ "agentplugins/agent-plugins-spec": {
+  "status": "link-only",
+  "license": "NOASSERTION",
+  "stars": 1518,
+  "skills": 0,
+  "plugins": 0
+ },
+ "first-fluke/oh-my-agent": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 1511,
+  "sha": "060d77d29a2c1af6166c457c10a2f7049013f87c",
+  "files": 615,
+  "skills": 0,
+  "plugins": 5
+ },
+ "everyinfra/seo-skills": {
+  "status": "copied",
+  "license": "Apache-2.0",
+  "stars": 1505,
+  "sha": "6a7da164cb7c57ec4f495fd3c730366a7026811b",
+  "files": 17,
+  "skills": 0,
+  "plugins": 1
+ },
+ "nagisanzenin/engram": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 1500,
+  "sha": "0590eb8f008680acbfb5aaa4dbc73bf63ca643dd",
+  "files": 20,
+  "skills": 0,
+  "plugins": 1
+ },
+ "GanyuanRan/Aegis": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 1482,
+  "sha": "9c3b4c643d7ad3ea55de6da74220f909ce289186",
+  "files": 21,
+  "skills": 0,
+  "plugins": 1
+ },
+ "nucliweb/webperf-snippets": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 1463,
+  "sha": "e5d961fbde3cb09c9caba518ca63d9a2fcd42bec",
+  "files": 4,
+  "skills": 0,
+  "plugins": 1
+ },
+ "CloudAI-X/claude-workflow-v2": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 1425,
+  "sha": "3b5a89ec1c106dd387e372aec073f9401336382a",
+  "files": 14,
+  "skills": 0,
+  "plugins": 1
+ },
+ "gooseworks-ai/goose-skills": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 1401,
+  "sha": "885edb542d6e4e526d4a9ad2844a3771be248810",
+  "files": 17,
+  "skills": 0,
+  "plugins": 1
+ },
+ "specstoryai/getspecstory": {
+  "status": "copied",
+  "license": "Apache-2.0",
+  "stars": 1395,
+  "sha": "dc921b2711a96516a0e9ba9f6ef6a4d518234063",
+  "files": 45,
+  "skills": 0,
+  "plugins": 1
+ },
+ "renezander030/capcut-cli": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 1364,
+  "sha": "af6007a58c795a17698d6bdcda17bfd9b6841044",
+  "files": 16,
+  "skills": 0,
+  "plugins": 1
+ },
+ "JayPokale/Chisle": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 1360,
+  "sha": "904811c85e1a34b466af3daf7dc97e536fbb41b1",
+  "files": 17,
+  "skills": 0,
+  "plugins": 1
+ },
+ "Paradigm-Study/claude-share": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 1343,
+  "sha": "9d88f996ac4245c756a89b34e98cfde375028950",
+  "files": 51,
+  "skills": 0,
+  "plugins": 1
+ },
+ "alexeyw/lot-map": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 1295,
+  "sha": "55768fe68a5fcb04785f99094bbfbfed1ccf04ac",
+  "files": 9,
+  "skills": 0,
+  "plugins": 1
+ },
+ "feimacode/open-design-agent-kit": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 1260,
+  "sha": "3895810316e7265233acce9a792985c589708192",
+  "files": 124,
+  "skills": 0,
+  "plugins": 3
+ },
+ "hoangsonww/Claude-Code-Agent-Monitor": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 1258,
+  "sha": "d0af34a68472921bd7e1689a67d2e2a1702800aa",
+  "files": 228,
+  "skills": 0,
+  "plugins": 14
+ },
+ "microsoft/power-platform-skills": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 1230,
+  "sha": "c97df8b5b94eabf6ffbbbc5a4546de3977cdc7e8",
+  "files": 1486,
+  "skills": 0,
+  "plugins": 10
+ },
+ "Innei/artideck": {
+  "status": "link-only",
+  "license": "NOASSERTION",
+  "stars": 1229,
+  "skills": 0,
+  "plugins": 1
+ },
+ "fcakyon/claude-codex-settings": {
+  "status": "copied",
+  "license": "Apache-2.0",
+  "stars": 1228,
+  "sha": "77189eb104867ee27ede7b5807384af710315e1c",
+  "files": 1729,
+  "skills": 0,
+  "plugins": 49
+ },
+ "dabingfy-dot/solo-to-team-skills": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 1221,
+  "sha": "fedfd4e299f0f0ad9ecd0d3106668f1c4d060576",
+  "files": 11,
+  "skills": 0,
+  "plugins": 1
+ },
+ "ctxrs/ctx": {
+  "status": "copied",
+  "license": "Apache-2.0",
+  "stars": 1220,
+  "sha": "ba0052855d72cfc4b4496ad3c39ca0767c2ab98b",
+  "files": 9,
+  "skills": 0,
+  "plugins": 1
+ },
+ "Aryanutkarsh/SeeCode": {
+  "status": "copied",
+  "license": "MIT",
+  "stars": 1218,
+  "sha": "99252b42731e049fc1bbe093c4e508450750b0c7",
+  "files": 12,
+  "skills": 0,
+  "plugins": 1
+ }
+}

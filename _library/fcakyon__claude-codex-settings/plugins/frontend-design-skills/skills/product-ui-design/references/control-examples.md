@@ -1,0 +1,1074 @@
+# Control examples
+
+These React examples use native controls and HeroUI v3 component names. Adapt them to the installed design system instead of installing HeroUI to copy them.
+
+## Bad vs good: OTP verification codes
+
+Render `3 + 3` slots backed by one native `one-time-code` input, say where the code went, and keep secondary actions as quiet links.
+
+```tsx
+// Bad: duplicate placeholder and caption, three stacked buttons
+<form>
+  <input type="text" placeholder="123456" className="w-full text-center" />
+  <p>Enter the 6-digit code from your email.</p>
+  <button type="submit">Verify</button>
+  <button type="button" className="btn-outline">Resend code</button>
+  <button type="button" className="btn-outline">Back to sign in</button>
+</form>
+
+// Good: no maxLength, so a pasted 123-456 survives the digit strip
+<p className="text-sm text-muted">Sent to {email}</p>
+<div className="otp-group">
+  <input
+    type="text"
+    inputMode="numeric"
+    autoComplete="one-time-code"
+    aria-label="6-digit verification code"
+    value={code}
+    onChange={(e) => setCode(e.target.value.replace(/\D/g, "").slice(0, 6))}
+    className="otp-native-overlay"
+  />
+  {[0, 1, 2, -1, 3, 4, 5].map((slot) =>
+    slot < 0 ? (
+      <span key="dash" className="otp-dash" aria-hidden="true" />
+    ) : (
+      <span key={slot} data-filled={Boolean(code[slot])} className="otp-slot">
+        {code[slot] ?? ""}
+      </span>
+    )
+  )}
+</div>
+```
+
+## Bad vs good: alerts, callouts, and status blocks
+
+A thick single-side border on a rounded box bends into a crescent. Use a uniform `1px` tinted border with a quiet fill, or a hairline top divider for a standalone note.
+
+```tsx
+// Bad: a flat left bar, and a rounded card with a thick left stripe
+<aside className="border-s-2 border-primary ps-5">
+  <h2>Before you start</h2>
+  <p>Export your data first.</p>
+</aside>
+<div className="rounded-xl border border-l-4 border-l-warning bg-surface p-4">
+  <p className="font-semibold">Pending verification</p>
+</div>
+
+// Good: a hairline top divider for the note, a uniform tinted border for the callout
+<aside className="border-t border-border pt-7">
+  <h2>Before you start</h2>
+  <p>Export your data first.</p>
+</aside>
+<div className="rounded-xl border border-warning/30 bg-warning/8 p-4">
+  <p className="font-semibold text-warning">Pending verification</p>
+</div>
+```
+
+## Bad vs good: consent notes
+
+A note that always appears teaches people to skip it. Show a caution such as the return address only when it is unusual or unverified, and keep raw codes behind a disclosure.
+
+```tsx
+// Bad: the same note on every screen, raw scope codes beside each label
+<p>Returns to {host}</p>
+<ul>{scopes.map((s) => <li key={s.code}>{s.label} <code>{s.code}</code></li>)}</ul>
+
+// Good
+{!trustedHost && <p>Returns to {host}</p>}
+<ul>{scopes.map((s) => <li key={s.code}>{s.label}</li>)}</ul>
+<details>
+  <summary>Technical details</summary>
+  <code>{scopes.map((s) => s.code).join(" ")}</code>
+</details>
+```
+
+## Compact preferences and collection entry points
+
+Use a direct control for one value and a count plus Manage for a collection. The host supplies the control and opens its existing manager.
+
+```tsx
+<section aria-label="Preferences" className="divide-y divide-separator">
+  <div className="flex flex-wrap items-center justify-between gap-3 py-4">
+    <div>
+      <h3 className="text-sm font-medium">Time format</h3>
+      <p className="text-sm text-muted">{timeExample}</p>
+    </div>
+    <TimeFormatControl value={timeFormat} onChange={setTimeFormat} />
+  </div>
+  <div className="flex items-center justify-between gap-3 py-4">
+    <div>
+      <h3 className="text-sm font-medium">Hidden items</h3>
+      <p className="text-sm text-muted">{hiddenCount} hidden</p>
+    </div>
+    <Button variant="secondary" onPress={openHiddenItems}>
+      Manage
+    </Button>
+  </div>
+</section>
+```
+
+## Scrollable manager
+
+Inside the host's dialog, give the results the scrolling space. The query and final action stay reachable as the list grows.
+
+```jsx
+<section className="grid max-h-[80dvh] grid-rows-[auto_minmax(0,1fr)_auto]" aria-label="Manage items">
+  <label>
+    Find an item <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} />
+  </label>
+  <ul className="overflow-y-auto">{matchingItems.map(renderRow)}</ul>
+  <button type="button" onClick={close}>
+    Done
+  </button>
+</section>
+```
+
+On a page, never nest a fixed-height scroll box. It traps the wheel and hides most of its content. Lead with a summary count, list groups as flat rows that start collapsed, and show readable names with any raw identifier as quiet secondary text.
+
+```tsx
+// Bad: a scroll box inside the page, with bordered groups and mono count pills
+<div className="max-h-[26rem] overflow-y-auto rounded-xl border p-2.5">
+  {groups.map((g) => (
+    <section key={g.id} className="rounded-xl border p-2.5">
+      <h4>{g.label} <Pill mono>{g.active}/{g.total}</Pill></h4>
+      {g.items.map(renderItem)}
+    </section>
+  ))}
+</div>
+
+// Good: a summary line, then collapsed groups with readable counts
+<p className="text-xs tabular-nums text-muted">{enabled} of {total} allowed</p>
+<div className="divide-y">
+  {groups.map((g) => (
+    <section key={g.id} aria-label={g.label}>
+      <button type="button" aria-expanded={open.has(g.id)} onClick={() => toggle(g.id)}>
+        {g.label} <span className="tabular-nums text-muted">{g.active} of {g.total}</span>
+      </button>
+      {open.has(g.id) ? g.items.map(renderItem) : null}
+    </section>
+  ))}
+</div>
+```
+
+In a chat or step log, bound the page to the viewport and give the log the only scroll. Suggested answers scroll with their question while the message box stays pinned. Follow a new message only, never an edit or status change in an earlier step.
+
+```tsx
+// Bad: suggestions pinned with the composer, and any status change yanks the scroll
+useLayoutEffect(() => {
+  log.current.scrollTop = log.current.scrollHeight
+}, [messages, status])
+<div className="log">{messages}</div>
+<div className="dock"><Suggestions /><Composer /></div>
+
+// Good: inside a 100dvh flex column, only the composer is pinned
+useLayoutEffect(() => {
+  log.current.scrollTop = log.current.scrollHeight
+}, [messages.at(-1)?.id])
+<div className="log min-h-0 flex-1 overflow-y-auto">{messages}<Suggestions /></div>
+<div className="dock"><Composer /></div>
+```
+
+## Account identity and action
+
+Give the account identifier room and keep only the actions people need on that row.
+
+**Bad**
+
+The logo comes from the email domain, and an occasional action sits beside the frequent one.
+
+```tsx
+<div className="account-row">
+  <LogoForEmail email={account.email} />
+  <span>{account.email}</span>
+  <Button onPress={sync}>Sync</Button>
+  <Button onPress={openDisconnectConfirmation}>Disconnect</Button>
+</div>
+```
+
+**Good**
+
+Take the logo from the integration, not the email domain. One sync action handles authorized updates, and an expired connection offers Reconnect in its place. Disconnect is occasional, so it lives in the row menu.
+
+```tsx
+const actionLabel = account.needsReconnect ? "Reconnect" : "Sync"
+
+<li className="flex min-h-12 items-center gap-3 border-b border-separator py-2">
+  <ServiceLogo service={account.service} className="size-5 shrink-0" />
+  <p className="min-w-0 flex-1 truncate text-sm font-medium" title={account.email}>
+    {account.email}
+  </p>
+  <Button variant="ghost" size="sm" aria-label={`${actionLabel} ${account.email}`} onPress={account.needsReconnect ? reconnect : sync}>
+    {actionLabel}
+  </Button>
+  <RowMenu aria-label={`More actions for ${account.email}`} items={[{ id: "disconnect", label: "Disconnect" }]} />
+</li>
+```
+
+Use the same sync path for a manual refresh and a scheduled run, and let the background job own its retries. If similar addresses differ only at the end, allow a deliberate line break on mobile or provide an accessible detail view instead of hiding the distinguishing part.
+
+## Bad vs good: sidebar and topbar user menu
+
+People expect their avatar to open account details and session controls, while a bare exit icon makes them guess what it signs out of. Turn the avatar into the trigger of the design system's menu, with the user's identity, settings and a labeled `Sign out`.
+
+```tsx
+// Bad: a non-interactive avatar beside a detached icon-only sign-out button
+<span title={user.name}><UserAvatar user={user} /></span>
+<Button isIconOnly variant="ghost" aria-label="Sign out" onPress={signOut}><LogOutIcon aria-hidden="true" /></Button>
+
+// Good: the avatar opens a menu that handles keys, Escape and focus return
+<Dropdown>
+  <Dropdown.Trigger aria-label={`Account menu for ${user.name}`}><UserAvatar user={user} /></Dropdown.Trigger>
+  <Dropdown.Popover>
+    <Dropdown.Menu aria-label="Account" onAction={(key) => key === "sign-out" && signOut()}>
+      <Dropdown.Item href="/settings/profile">Profile and settings</Dropdown.Item>
+      <Dropdown.Item id="sign-out" variant="danger">Sign out</Dropdown.Item>
+    </Dropdown.Menu>
+  </Dropdown.Popover>
+</Dropdown>
+```
+
+When a page renders no user avatar, such as an onboarding screen with only a brand link, a labeled text `Sign out` button works on its own.
+
+## Bulk selection
+
+| Avoid                                                                         | Prefer                                                                                                                                               |
+| ----------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Two `Report.pdf` rows with nothing to tell them apart.                        | `Report.pdf · Finance`, with the folder beside the name and a disclosure for more detail on each row.                                                |
+| Select all far from the row boxes, and the final action scrolled off a phone. | Select all aligned with the row boxes and showing a mixed state, plus a sticky footer with `Delete 3 files` and the choices that change its outcome. |
+
+```tsx
+<input
+  type="checkbox"
+  checked={allSelected}
+  ref={(box) => {
+    if (box) box.indeterminate = count > 0 && !allSelected;
+  }}
+  onChange={() => setSelectedIds(allSelected ? [] : files.map((file) => file.id))}
+/>
+```
+
+## Save and retry
+
+| Avoid                                                | Prefer                                                                             |
+| ---------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| A failed save closes the editor and loses the draft. | The editor stays open with the draft, and the button reads `Retry save`.           |
+| A failed load shows an empty list.                   | Retry the current request in place and keep the query.                             |
+| Switching records keeps the previous record's draft. | Key the editor by the record ID, and use the service's retry-safe write for saves. |
+
+Name the cause and offer the action that can fix it. Offer Try again only when a retry can succeed, say when the app retries on its own, and never show raw provider error text.
+
+```tsx
+// Bad: raw provider text, and the same Try again for every cause
+<p role="alert">{error.message} <button onClick={retry}>Try again</button></p>
+
+// Good: one plain sentence and one fitting action per cause
+const FAILED = {
+  busy: { text: "The service is busy. It retries on its own." },
+  no_key: { text: "Add your API key to continue.", action: <a href="/settings/keys">Add key</a> },
+  expired: { text: "Your session ended.", action: <button onClick={signInAndResume}>Sign in to continue</button> },
+  unreadable: { text: "This source can't be read.", action: <button onClick={chooseAnother}>Choose another source</button> },
+  other: { text: "Couldn't load this item.", action: <button onClick={retry}>Try again</button> },
+}
+const f = FAILED[error.cause] ?? FAILED.other
+<p role="status">{f.text} {f.action}</p>
+```
+
+Accept a pasted list in a multi-line field. Save each item, report how many saved, and leave only the failures in the field, so a retry never resends the saved ones.
+
+```tsx
+// Bad: a single-line URL field flattens a pasted list into one value
+<input type="url" value={url} onChange={(e) => setUrl(e.target.value)} />
+
+// Good
+<textarea value={links} onChange={(e) => setLinks(e.target.value)} />
+async function submit() {
+  const failed = []
+  const urls = new Set(links.split(/\s+/).filter(Boolean))
+  for (const url of urls) {
+    await save(url).catch(() => failed.push(url))
+  }
+  setLinks(failed.join("\n"))
+  setNote(`${urls.size - failed.length} saved` + (failed.length ? `, ${failed.length} need a fix` : ""))
+}
+```
+
+## Resume after sign-in
+
+Return someone to the item and action they chose. This client-side example uses the host's sign-in route. Its handler validates the return path and stores it with the login transaction before leaving the site.
+
+```js
+const { pathname, search, hash } = window.location;
+const query = new URLSearchParams({ returnTo: pathname + search + hash });
+window.location.assign("/sign-in?" + query);
+```
+
+After the session is ready, the host returns to the validated destination. A restricted action still requires its own authorization. Keep the progress state up until that destination renders, and restore the form only when the attempt fails, so it never flashes during the handoff.
+
+```tsx
+// Bad: the form flashes back before the next page loads
+const result = await exchange(ticket);
+setFinishing(false);
+if (result.ok) onSignedIn(result.user);
+else showError(result);
+
+// Good: the host navigates next, so the status stays up
+const result = await exchange(ticket);
+if (result.ok) return onSignedIn(result.user);
+setFinishing(false);
+showError(result);
+```
+
+## Bad vs good: fresh data and unknown readings
+
+Refresh lists that mirror outside state when the tab returns and on a slow timer while visible, so nobody needs a Sync button. Keep the current rows on screen during a background refresh.
+
+```tsx
+// Bad: rows stay stale until someone presses Sync, and every reload blanks the list
+const list = loading ? <Spinner /> : <ItemList rows={rows} />;
+const sync = <Button onPress={() => reload()}>Sync</Button>;
+
+// Good: a quiet reload keeps the rows and shows no spinner
+useEffect(() => {
+  const refresh = () => !document.hidden && reload({ quiet: true });
+  document.addEventListener("visibilitychange", refresh);
+  const timer = setInterval(refresh, 60_000);
+  return () => {
+    document.removeEventListener("visibilitychange", refresh);
+    clearInterval(timer);
+  };
+}, [reload]);
+```
+
+If you also listen for window focus, skip a refresh that follows another within a second or two and one that starts while a read is in flight.
+
+When a view merges several feeds, show when each one updated and keep a feed's warning until that feed recovers, so one failing feed never freezes the others.
+
+```tsx
+// Bad: one timestamp for everything
+<time dateTime={lastRefresh}>Updated {ago(lastRefresh)}</time>
+
+// Good
+<time dateTime={calendar.at}>Calendar {ago(calendar.at)}</time> ·{" "}
+<time dateTime={mail.at}>Mail {ago(mail.at)}</time>
+{mail.warning && <button aria-haspopup="dialog" onClick={openMailIssues}>Mail warning</button>}
+```
+
+Show a missing or non-numeric reading as unknown, never as the good default. Render nothing while a check runs, so a Connect label never flashes on and off.
+
+```tsx
+// Bad: an unreadable value reads as ok, and Connect flashes during the check
+const status = reading === "error" ? "error" : "ok";
+const badge = !connected && <Badge>Connect</Badge>;
+
+// Good: connected stays undefined while checking
+const status =
+  reading === "error" ? "error" : typeof reading === "number" && Number.isFinite(reading) ? "ok" : "unknown";
+const badge = connected === false && <Badge>Connect</Badge>;
+```
+
+## Result with evidence
+
+Two actions can share a row. The link opens the record. The disclosure explains why this result matched, and works with a keyboard or touch.
+
+```html
+<article>
+  <a href="/guides/packing">Packing guide</a>
+  <details>
+    <summary>Matching passage</summary>
+    <p>Use a <mark>double-wall carton</mark> for fragile items.</p>
+  </details>
+</article>
+```
+
+## Linked previews
+
+A preview earns its space when it answers a question before someone opens the item. Give each sample its own link and let the grid size its contents.
+
+```html
+<nav aria-label="Sample pages" class="samples">
+  <a href="/manual/pages/1"><img src="/thumbs/cover.webp" alt="Cover page" width="80" height="80" /></a>
+  <a href="/manual/pages/2"><img src="/thumbs/assembly.webp" alt="Assembly diagram" width="80" height="80" /></a>
+</nav>
+```
+
+```css
+.samples {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(5rem, 100%), 1fr));
+  gap: 0.5rem;
+  max-width: 12rem;
+}
+.samples img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+```
+
+Use a crop only when the distinguishing detail remains visible. A muted inline video can still refuse to play, for example in a low power mode, so swap in a still image instead of leaving an empty frame.
+
+```js
+video.play().catch(() => video.replaceWith(stillImage));
+```
+
+## Bad vs good: hover previews
+
+Open a preview card only on bare triggers such as mentions, chips, names and citations, never on rows that already show the summary. Open after about 400 ms and close 150 ms after leaving. Open on keyboard focus, close on Escape, never open on touch, where a tap does what the trigger does, and keep buttons out of the card. For trigger mechanics, see `modern-web-guidance` (`hovercard`).
+
+```tsx
+// Bad: a rich row that already shows its summary, opens at once, holds an action
+<Tooltip delay={0}>
+  <Tooltip.Trigger><ItemRow item={item} /></Tooltip.Trigger>
+  <Tooltip.Content>
+    <Summary item={item} />
+    <Button>Open</Button>
+  </Tooltip.Content>
+</Tooltip>
+
+// Good: a bare mention, a short rest before opening, nothing to press inside
+<Tooltip delay={400} closeDelay={150}>
+  <Tooltip.Trigger><span className="mention">{person.name}</span></Tooltip.Trigger>
+  <Tooltip.Content className="hover-card max-w-[min(300px,calc(100vw-2rem))]">
+    <PreviewBody target={person} />
+  </Tooltip.Content>
+</Tooltip>
+```
+
+In dark themes shadows barely read and overlay tokens often match the page. Lift the card one surface step above the page and row fills, add a hairline, and check it over each fill it can cover.
+
+```css
+/* Bad: the dark overlay equals the surface, so the card blends into the page */
+.dark .hover-card {
+  background: var(--overlay);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.2);
+}
+
+/* Good: one step above the surface and row fills */
+.dark .hover-card {
+  background: var(--surface-tertiary);
+  border: 1px solid var(--border-secondary);
+}
+```
+
+## Bad vs good: view headings and toolbars
+
+Do not repeat the active tab as a visible `H1`. Put live context such as the date range there, or keep an `sr-only` `H1`.
+
+```tsx
+// Bad: the active Schedule tab repeated as the page heading
+<h1 className="text-2xl font-semibold">Schedule</h1>
+
+// Good: live context in the heading
+const rangeLabel = new Intl.DateTimeFormat(locale, { month: "short", day: "numeric" }).formatRange(start, end)
+<h1 className="min-w-0 truncate text-xl font-semibold sm:text-2xl">{rangeLabel}</h1>
+```
+
+A reusable panel inside a page that already gives the heading and surface drops its own card and visible title, and keeps the title for screen readers.
+
+```tsx
+// Bad: a card and a second title inside the page's own
+<section className="page">
+  <h1>Welcome back</h1>
+  <div className="card">
+    <h2>Sign in</h2>
+    <ProviderButtons />
+  </div>
+</section>
+
+// Good
+<section className="page" aria-labelledby="sign-in">
+  <h1>Welcome back</h1>
+  <h2 id="sign-in" className="sr-only">Sign in</h2>
+  <ProviderButtons />
+</section>
+```
+
+Keep frequent toolbar commands as named buttons. Put only variants of one verb in a labeled menu such as `Copy as`, and on narrow screens hide the label visually instead of moving the command into **More**.
+
+```tsx
+// Bad: a catch-all menu mixes refresh, copy formats, show all and a device toggle
+<Dropdown>
+  <Button isIconOnly aria-label="Actions"><MoreIcon aria-hidden="true" /></Button>
+  <Dropdown.Popover><Dropdown.Menu onAction={runAny}>{/* five unrelated commands */}</Dropdown.Menu></Dropdown.Popover>
+</Dropdown>
+
+// Good
+<Button isIconOnly aria-label="Refresh" onPress={reload}><RefreshIcon aria-hidden="true" /></Button>
+<Dropdown>
+  <Button><CopyIcon aria-hidden="true" /><span className="max-sm:sr-only">Copy as</span></Button>
+  <Dropdown.Popover>
+    <Dropdown.Menu aria-label="Copy as" onAction={copy}>
+      <Dropdown.Item id="text">Text</Dropdown.Item>
+      <Dropdown.Item id="markdown">Markdown</Dropdown.Item>
+    </Dropdown.Menu>
+  </Dropdown.Popover>
+</Dropdown>
+```
+
+A shortcut such as View all that changes sort or filters writes the state to the URL, so it survives Back and can be shared. Move focus to the control that now shows the state, so people see what changed and can undo it.
+
+```tsx
+// Bad: local state that Back forgets, and nothing shows what changed
+const [sort, setSort] = useState("popular")
+<button onClick={() => setSort("recent")}>View all</button>
+
+// Good
+const sort = params.get("sort") === "recent" ? "recent" : "popular"
+<select ref={sortRef} aria-label="Sort" value={sort} onChange={(e) => setParam("sort", e.target.value)}>…</select>
+<button
+  onClick={() => {
+    setParam("sort", "recent")
+    sortRef.current.focus()
+  }}
+>
+  View all
+</button>
+```
+
+## Bad vs good: compact count triggers
+
+Keep a short visible noun beside the count, since a bare number explained only by a hover tooltip fails on touch. Pair the accent fill with its foreground token and keep the focus ring.
+
+```tsx
+// Bad: a bare number with dark ink on a saturated fill
+<Tooltip>
+  <Button className="bg-accent text-black" aria-label={`${n} pending items`}>{n}</Button>
+  <Tooltip.Content>{n} pending items</Tooltip.Content>
+</Tooltip>
+
+// Good
+<Button variant="secondary" size="sm">
+  Pending <span className="rounded-full bg-accent px-1.5 text-accent-foreground tabular-nums">{n}</span>
+</Button>
+```
+
+If you drop the button shadow, keep it under `:focus-visible` so the focus ring survives.
+
+## Bad vs good: embedded input and composer actions
+
+Keep dictation, attachment, mode and send actions inside one bordered container, on the trailing edge of a single-line input or in an inset bottom bar of a composer. Never float them outside or nest borders.
+
+```tsx
+// Bad: double border plus a detached mic floating outside the text box
+<div className="rounded-xl border p-3">
+  <div className="flex items-start gap-2">
+    <TextArea aria-label="New item" className="min-w-0 flex-1 border" />
+    <Button type="button" isIconOnly variant="ghost" aria-label="Dictate">
+      <MicIcon aria-hidden="true" />
+    </Button>
+  </div>
+  <Button type="button" variant="primary">Save</Button>
+</div>
+
+// Good (single-line): actions docked on the trailing edge inside one container
+<form className="input-shell flex items-center gap-2 px-3 py-1.5">
+  <Input aria-label="Quick note" placeholder="Add a note…" className="input-field min-w-0 flex-1" />
+  <Button type="button" isIconOnly size="sm" variant="ghost" aria-label="Dictate">
+    <MicIcon aria-hidden="true" />
+  </Button>
+  <Button type="submit" size="sm" variant="primary">Save</Button>
+</form>
+```
+
+A composer puts the same actions in an inset bottom bar inside the shell. The shell owns the border, radius, surface and a focus ring scoped to the text field, so tabbing onto an inner button never draws a double ring. The field stays borderless.
+
+```css
+.input-shell {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-field, 12px);
+  background: var(--surface);
+}
+.input-shell:has(:is(input, textarea):focus-visible) {
+  border-color: var(--focus);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--focus) 22%, transparent);
+}
+.input-field {
+  border: 0;
+  outline: none;
+  background: transparent;
+}
+```
+
+While an answer streams, the same trailing button turns into Stop. It ends only that answer and marks it stopped while earlier turns stay. Before the first words arrive, show a short status of what the system is doing. One button node across both states keeps focus in place.
+
+```tsx
+// Bad: Stop renders in another wrapper, so React mounts a new node and focus falls to the page
+{pending ? (
+  <span className="busy"><Spinner /><button onClick={stop}>Stop</button></span>
+) : (
+  <button type="submit">Send</button>
+)}
+
+// Good
+<button
+  type={pending ? "button" : "submit"}
+  aria-label={pending ? "Stop answer" : "Send"}
+  disabled={!pending && !draft.trim()}
+  onClick={pending ? () => pending.controller.abort() : undefined}
+>
+  {pending ? <StopIcon aria-hidden="true" /> : <ArrowUpIcon aria-hidden="true" />}
+</button>
+<p role="status">{pending && !firstToken ? statusText : null}</p>
+```
+
+Reserve padding for an overlaid copy button and let long commands wrap, so text never runs under the button and the button stays on screen at `390 px`.
+
+```tsx
+// Bad: the command runs under the absolutely positioned copy button
+<pre className="overflow-hidden whitespace-pre">{command}</pre>
+
+// Good
+<pre className="pe-14">
+  <code className="wrap-anywhere whitespace-pre-wrap">{command}</code>
+</pre>
+```
+
+## Bad vs good: row actions
+
+Scan ten rows with the pointer outside the list. Can you tell which items need work? Then move to one row. Keep **More** visible on every row. Show the one frequent shortcut at rest on touch, and on hover or keyboard focus on hover-capable devices. A row never shows more than two icons at once.
+
+| Avoid                                                               | Prefer                                                                                                                              |
+| ------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| Every row has **Open**, **Edit**, **Share** and **Delete** buttons. | Keep **Overdue** visible as status. Delete and other occasional commands go in **More**.                                            |
+| A row of unlabeled icons replaces the row of buttons.               | Keep a familiar icon only when its meaning is clear, and give it an item-specific accessible name. Use a labeled menu for the rest. |
+| An external-link arrow on a page inside the app.                    | No icon on in-app links. Keep the arrow for links that open another site or app.                                                    |
+
+Use matching monochrome strokes, modest spacing and no permanent fills. Provide tooltips on hover and focus and generous targets around small glyphs. Reserve danger color for a destructive interaction.
+
+```tsx
+<li className="task-row">
+  <TaskCheckbox task={task} />
+  <a href={task.href}>{task.title}</a>
+  {task.overdue && <span>Overdue</span>}
+  <RowMenu task={task} aria-label={`More actions for ${task.title}`} />
+</li>
+```
+
+Navigation is an anchor and an action is a button, so new tab and copy link keep working.
+
+```tsx
+// Bad: a button that navigates inside the app, dressed as an external link
+<button onClick={() => navigate(eventPath)}>Open event <ExternalLinkIcon aria-hidden="true" /></button>
+
+// Good
+<a href={eventPath}>Open event</a>
+<a href={calendarUrl} target="_blank" rel="noreferrer">
+  View in calendar <ExternalLinkIcon aria-label="opens in a new tab" />
+</a>
+```
+
+Reserve the shortcut's space and hide it only where hover exists. Touch browsers keep `:hover` after a tap, so a plain hover reveal sticks open or flickers on phones. When script reacts to the same condition, give `matchMedia` the same query as the CSS.
+
+```css
+/* Bad: hidden on touch until a tap, which then leaves :hover stuck */
+.row .row-shortcut {
+  opacity: 0;
+}
+.row:hover .row-shortcut {
+  opacity: 1;
+}
+
+/* Good: shown at rest on touch, revealed by hover or keyboard focus elsewhere */
+@media (hover: hover) {
+  .row:not(:hover, :focus-within) .row-shortcut {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+```
+
+## Bad vs good: in-place editing
+
+A `Reschedule` button under an overdue date repeats the date, doubles the row height and pushes the next item off screen. Make the visible value the edit trigger, and put Dismiss in the row menu.
+
+```tsx
+// Bad: a stacked action row repeats the visible due date
+<p className="text-danger">Overdue · Fri, Jan 10</p>
+<Button size="sm" variant="secondary" onPress={() => openRescheduleModal(task)}>Reschedule</Button>
+<Button size="sm" variant="ghost" onPress={() => dismiss(task.id)}>Dismiss</Button>
+
+// Good: the visible date opens the date picker, Dismiss lives in the row menu with Undo
+<div className="flex min-w-0 items-start gap-2">
+  <p className="min-w-0 flex-1 wrap-anywhere">{task.title}</p>
+  <RowMenu task={task} aria-label={`More actions for ${task.title}`} onDismiss={() => dismissWithUndo(task)} />
+</div>
+<DuePicker value={task.due} onChange={(due) => reschedule(task.id, due)}>
+  <button
+    className="-ms-1 inline-flex items-center gap-1 rounded-md px-1 text-xs text-muted hover:bg-subtle data-overdue:text-danger"
+    data-overdue={overdue || undefined}
+    aria-label={`Due ${dueLabel}, change`}
+  >
+    {overdue ? <ClockAlertIcon aria-hidden="true" /> : null}
+    {dueLabel}
+  </button>
+</DuePicker>
+```
+
+Keep the menu trigger at its natural size and give the title `min-width: 0`, so the title wraps first. Give the date trigger a quiet hover surface instead of a border, and line its glyph up with the title above, as `-ms-1` does here. The overdue icon keeps the state readable without relying on red alone. Check the row at `320 px`.
+
+When a row has no date, keep its `No date` trigger focusable at rest. Clip it instead of using `display: none`, so focus can return to it when its picker closes. Show it while its picker is open and at rest on touch screens.
+
+```css
+/* Bad: gone from the tab order, so focus falls to the page when the picker closes */
+.row:not(:hover) .empty-date {
+  display: none;
+}
+
+/* Good: clipped at rest, shown on hover, focus or while its picker is open */
+@media (hover: hover) {
+  .row:not(:hover, :focus-within) .empty-date:not([aria-expanded="true"]) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+```
+
+## Bad vs good: answered choices
+
+After a single choice such as an RSVP, show only the chosen answer with a quiet way to change it. Hover, focus or a tap on the answer opens the other options as an overlay, so nearby text never reflows. Show every option while unanswered. Keep each option mounted and hide it with CSS, so focus stays on the button just pressed.
+
+```tsx
+// Bad: three equal buttons stay after the answer, so the event still looks unanswered
+<Button>Yes</Button>
+<Button>No</Button>
+<Button>Maybe</Button>
+
+// Good: one node per option, hidden by the answered state
+<div role="group" aria-label="Going?" className={answer ? "choices answered" : "choices"}>
+  {OPTIONS.map((option) => (
+    <button key={option} className="choice" aria-pressed={answer === option} onClick={() => choose(option)}>
+      {option}
+    </button>
+  ))}
+</div>
+```
+
+Place each hidden option beside the answer with your own offsets. Keyboard focus and a tap state reveal them, and a mouse pick keeps them shut until the pointer leaves, so reshuffled options never land under the cursor. While a pick is sent, keep the others hidden instead of dimming them, since a dim rule can outrank the hide rule by specificity.
+
+```css
+/* Bad: the dim (0,3,0) beats the hide rule (0,2,0), so hidden options show at 60% while busy */
+.choice[aria-disabled]:not([aria-pressed="true"]) {
+  opacity: 0.6;
+}
+.answered > [aria-pressed="false"] {
+  opacity: 0;
+}
+
+/* Good: hidden options leave the flow and reveal as an overlay, never while a pick is sent */
+.answered {
+  position: relative;
+}
+.answered > [aria-pressed="false"] {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.answered:not([aria-busy]):is(:has(:focus-visible), [data-open]) > [aria-pressed="false"] {
+  opacity: 1;
+  pointer-events: auto;
+}
+@media (hover: hover) {
+  .answered:not([aria-busy], [data-held]):hover > [aria-pressed="false"] {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+```
+
+## Bad vs good: row metadata
+
+People scan a list for who owns each item, so never hide the owner behind a click or hover card. Do not repeat the same person on every row when the list is already filtered to them. Show one quiet metadata line under the title and drop the part the page scope already answers.
+
+```tsx
+// Bad: assignee hidden behind a popover, owner repeated on every row of their own page
+<li className="task-row">
+  <p className="task-title">{task.title}</p>
+  <p className="text-xs">Owner: {person.name}</p>
+  <InfoPopover aria-label="Details">Assigned to {task.assignee?.name ?? "nobody"}</InfoPopover>
+</li>
+
+// Good: one scannable line, owner omitted when the list is scoped to that person
+const showAssignee = scope.personId !== task.assignee?.id
+const assigneeName = !task.assignee ? "Unassigned" : task.assignee.isSelf ? "You" : task.assignee.name
+
+<div className="flex min-w-0 items-center gap-1.5 text-xs text-muted">
+  {showAssignee ? (
+    <span className="inline-flex min-w-0 items-center gap-1">
+      {task.assignee ? <PersonAvatar person={task.assignee} className="size-4" /> : null}
+      <span className="min-w-0 truncate">{assigneeName}</span>
+    </span>
+  ) : null}
+  {showAssignee && task.due ? <span aria-hidden="true">·</span> : null}
+  {task.due ? <DueTrigger task={task} className="shrink-0" /> : null}
+</div>
+```
+
+The date does not shrink, so the name truncates first.
+
+Draw every person through one avatar component with a fixed size scale. Beside a printed name the avatar is decorative, so hide it from assistive tech, and load third-party photos with no referrer.
+
+```tsx
+// Bad: the initials join the accessible name, read as "JD Jane Doe"
+<button>
+  <Avatar><Avatar.Image src={person.photoUrl} /><Avatar.Fallback>JD</Avatar.Fallback></Avatar>
+  Jane Doe
+</button>
+
+// Good
+<button>
+  <Avatar aria-hidden="true" className="size-6 shrink-0">
+    <Avatar.Image src={person.photoUrl} alt="" referrerPolicy="no-referrer" className="object-cover" />
+    <Avatar.Fallback>JD</Avatar.Fallback>
+  </Avatar>
+  Jane Doe
+</button>
+```
+
+## Bad vs good: adding to a record
+
+Use typed fields for values with a known type, such as an email or a date, so they validate without guessing. Keep one free-form notes input that saves with Undo. Never infer links or guests from typed names in a field whose effects leave the app, such as an invitation description. Act there only on an explicit pick.
+
+```tsx
+// Bad: a menu of typed items, each opening its own multi-field modal
+<Dropdown>
+  <Button variant="secondary">Add detail</Button>
+  <Dropdown.Popover>
+    <Dropdown.Menu onAction={(key) => openFieldModal(String(key))}>
+      <Dropdown.Item id="role">Add role</Dropdown.Item>
+      <Dropdown.Item id="email">Add email</Dropdown.Item>
+      <Dropdown.Item id="note">Add note</Dropdown.Item>
+    </Dropdown.Menu>
+  </Dropdown.Popover>
+</Dropdown>
+
+// Good: typed fields edited in place, one notes input that saves with Undo
+<TextField type="email" defaultValue={record.email} onChange={saveEmail}>
+  <Label>Email</Label>
+  <Input />
+</TextField>
+<form className="input-shell" onSubmit={saveNoteWithUndo}>
+  <TextArea aria-label={`Note on ${record.name}`} placeholder="Add a note" className="input-field" />
+</form>
+```
+
+## Bad vs good: reversible deletion
+
+Show `Delete` in the record menu only where it is allowed. Delete at once with an Undo toast when the record can be restored, and ask for a one-line confirmation only when it cannot. Skip warning walls that list every child item.
+
+```tsx
+// Bad: a warning wall before a delete that could be undone anyway
+<AlertDialog.Body>
+  <p className="font-bold uppercase">Warning! This action is permanent!</p>
+  <ul>{children.map((child) => <li key={child.id}>{child.title}</li>)}</ul>
+</AlertDialog.Body>
+
+// Good: a guarded menu item that deletes at once and offers Undo
+<Dropdown.Menu onAction={(key) => (key === "delete" ? deleteWithUndo(record) : runAction(key))}>
+  <Dropdown.Item id="rename">Rename</Dropdown.Item>
+  {canDeleteRecord(record) ? <Dropdown.Item id="delete" variant="danger">Delete</Dropdown.Item> : null}
+</Dropdown.Menu>
+
+const deleteWithUndo = async (record: RecordItem) => {
+  await deleteRecord(record.id)
+  navigate(listPath)
+  const undo = () => restoreRecord(record.id).then(() => navigate(recordPath(record.id)))
+  toast("Deleted", { timeout: 8000, actionProps: { children: "Undo", onPress: undo } })
+}
+```
+
+Hide the item rather than disabling it for records that can never be deleted, since no action on the page can make it available.
+
+## Bad vs good: placing a new item
+
+When a saved item belongs further down a sorted list, show it first with a brief tint, hold it about 300 ms, then slide every moved row into place with transforms only. Place rows at once under reduced motion, keep the item when a refreshed first page omits it, and offer Open in the save toast.
+
+```tsx
+// Bad: the new row may sort off screen or past the refreshed first page
+await createItem(draft);
+setRows(await fetchFirstPage(sort));
+
+// Good
+const saved = await createItem(draft);
+setRows((rows) => [saved, ...rows.filter((r) => r.id !== saved.id)]); // first, tinted by markFresh
+markFresh(saved.id);
+setTimeout(() => setRows((rows) => sortRows(rows, sort)), 300); // then a FLIP slide per moved row
+toast("Added", { actionProps: { children: "Open", onPress: () => open(saved.id) } });
+
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (!reduced) row.animate([{ transform: `translateY(${dy}px)` }, { transform: "none" }], { duration: 440 });
+```
+
+## Bad vs good: keyboard handlers and client search
+
+For Enter on text fields during IME composition, see `modern-web-guidance` (`ime-safe-enter-submit`). Global shortcuts skip events that are already handled, repeated or composing, yield while a modal dialog is open, and leave Ctrl+letter alone on macOS, where it edits text.
+
+```tsx
+// Bad: the shortcut fires over dialogs and during composition
+window.addEventListener("keydown", (e) => {
+  if ((e.metaKey || e.ctrlKey) && e.key === "k") togglePanel();
+});
+
+// Good
+const onKey = (e: KeyboardEvent) => {
+  if (!(isMac ? e.metaKey : e.ctrlKey) || e.key.toLowerCase() !== "k") return;
+  if (e.defaultPrevented || e.repeat || e.isComposing) return;
+  if (document.querySelector('[role="alertdialog"], [role="dialog"][aria-modal="true"]')) return;
+  e.preventDefault();
+  togglePanel();
+};
+```
+
+Client-side filters and mention pickers fold accents and locale casing for matching, match every word of the query, rank exact and prefix matches above inner ones, and announce the count. The displayed text keeps its original spelling.
+
+```tsx
+// Bad: "jose" misses "José", "isik" misses "Işık", and a second word ends every match
+const hits = items.filter((i) => i.name.toLowerCase().includes(query.toLowerCase()))
+
+// Good
+const fold = (s: string) => s.normalize("NFD").replace(/\p{M}/gu, "").replace(/ı/g, "i").toLowerCase()
+const words = fold(query.trim()).split(/\s+/)
+const hits = items
+  .filter((i) => words.every((w) => fold(`${i.name} ${i.email}`).includes(w)))
+  .sort((a, b) => Number(fold(b.name).startsWith(words[0])) - Number(fold(a.name).startsWith(words[0]))) // prefix matches first
+<output aria-live="polite">{hits.length ? `${hits.length} matches` : "No matches"}</output>
+```
+
+## Bad vs good: touch sizes and phone sheets
+
+Size controls through one token that grows under a coarse pointer, and keep input text at `16 px` on every device so phones do not zoom on focus.
+
+```css
+/* Bad: 36 px targets on touch, and 14 px input text */
+.input {
+  height: 36px;
+  font-size: 14px;
+}
+
+/* Good */
+:root {
+  --control: 38px;
+}
+@media (pointer: coarse) {
+  :root {
+    --control: 44px;
+  }
+}
+.button,
+.input {
+  min-height: var(--control);
+}
+.input,
+textarea {
+  font-size: 16px;
+}
+```
+
+A side panel docks beside the page on desktop, where the page reflows and never overflows. On phones it rises as a bottom sheet over a scrim that closes it, with a grab handle, rounded top corners and safe-area padding.
+
+```css
+/* Bad: a 380 px side panel is wider than a 360 px phone */
+.panel {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: 380px;
+}
+
+/* Good: the same panel becomes a bottom sheet on phones */
+@media (max-width: 767px) {
+  .panel {
+    inset: 72px 0 0;
+    width: auto;
+    border-radius: 18px 18px 0 0;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+```
+
+## Bad vs good: label target controls
+
+The square and its text must both toggle. In compound checkboxes, put the visual control inside the label part.
+
+```tsx
+// Bad: the control is a sibling outside the label, so clicking the square does nothing
+<Checkbox isSelected={done} onChange={setDone}>
+  <Checkbox.Control className="checkbox__control">
+    <Checkbox.Indicator />
+  </Checkbox.Control>
+  <Checkbox.Content>
+    <Label>{task.title}</Label>
+  </Checkbox.Content>
+</Checkbox>
+
+// Good: the control sits inside the label target, so the square and the text both toggle
+<Checkbox isSelected={done} onChange={setDone}>
+  <Checkbox.Content className="flex min-h-11 items-center gap-2.5">
+    <Checkbox.Control className="checkbox__control">
+      <Checkbox.Indicator />
+    </Checkbox.Control>
+    <Label>{task.title}</Label>
+  </Checkbox.Content>
+</Checkbox>
+```
+
+Keep descriptions and field errors outside the label part so they do not toggle the box.
+
+## Bad vs good: narrow rails and translated labels
+
+A Settings menu label reads `Settings`, `Einstellungen` or `Ayarlar`. A fixed 76 px rail can clip or crowd translated labels even when the viewport itself fits.
+
+```jsx
+// Bad
+<nav aria-label={t.navigation} className="flex w-[76px] flex-col">
+  <a href="/settings" className="flex flex-col items-center px-2 py-2">
+    <SettingsIcon aria-hidden="true" />
+    <span className="truncate">{t.settings}</span>
+  </a>
+</nav>
+
+// Good
+<nav aria-label={t.navigation} className="flex w-max min-w-[76px] flex-col">
+  <a href="/settings" className="flex flex-col items-center px-2 py-2">
+    <SettingsIcon aria-hidden="true" />
+    <span>{t.settings}</span>
+  </a>
+</nav>
+```
+
+Let a labeled rail grow with its content. If the design calls for an icon-only rail at a breakpoint, hide the visual labels for as long as the rail stays narrow and retain accessible names. Widen the rail when the labels reappear.
+
+A URL that names its language serves that language and never redirects. Negotiate from headers or a saved choice only at the root.
+
+```ts
+// Bad: every page, including /en/privacy, redirects to the preferred language
+export const config = { matcher: ["/", "/privacy", "/terms", "/en", "/en/privacy", "/en/terms"] };
+
+// Good: only the root picks a language
+export const config = { matcher: ["/"] };
+```
+
+## Bad vs good: mobile date grids and overlay containment
+
+Native `date`, `month`, and `time` inputs enforce wider intrinsic widths in iOS Safari than desktop browsers. Start date/time form grids at `grid-cols-1` on phones and add `min-w-0` so inputs never overflow bordered cards or overlap neighboring columns. Never place `contain: layout`, `paint`, `strict`, or `content` (`contain-layout`, `contain-content`) on an ancestor that renders `position: fixed` sheets or dialogs, because layout containment traps fixed positioning inside that box and misaligns pointer hit targets.
+
+```tsx
+// Bad: 2 columns at 390px and layout containment around a fixed modal/sheet
+<section style={{ contain: "layout paint" }}>
+  <div className="grid grid-cols-2 gap-3">
+    <input type="month" />
+    <div className="flex gap-2"><Button>1</Button><Button>2</Button></div>
+  </div>
+  <div className="fixed inset-0" role="dialog">...</div>
+</section>
+
+// Good: 1 column on narrow phones, shrinkable grid items, and overflow-x-clip without containment
+<section className="overflow-x-clip">
+  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+    <input type="month" className="w-full min-w-0" />
+    <div className="flex flex-wrap gap-2"><Button>1</Button><Button>2</Button></div>
+  </div>
+</section>
+```

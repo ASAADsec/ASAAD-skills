@@ -1,0 +1,22 @@
+# oh-my-agent
+
+Repository instructions for developing `oh-my-agent` itself.
+
+## Source of Truth & Emitted Artifacts
+
+- `.agents/` is the canonical source of truth for shipped skills, workflows, roles, rules, hooks, and config. Edit `.agents/` or the emitters under `cli/platform/emit/` and re-run `bun cli/cli.ts emit --target all` — never hand-edit committed emitted outputs (`skills/`, `plugin.json`, `mcp.json`, `.claude-plugin/`, `.grok-plugin/`, `.zcode-plugin/`, `.kimi-plugin/`, `com.github.copilot/`, `cli/AGENTS.md`).
+- Do not edit gitignored per-vendor copies (`.claude/`, `.codex/`, `.cursor/`, etc.) as sources.
+
+## Migrations & Vendor Changes
+
+- Changes to a vendor's config/settings layout usually need both a `cli/vendors/<vendor>/` update and a numbered, idempotent, vendor-gated migration in `cli/commands/migrations/` (`allowsVendor(ctx, vendor)`).
+
+## Testing & Releases
+
+- Colocate unit tests next to the unit under test (`<slice>/<name>.test.ts`); cross-cutting infrastructure tests live in `cli/__tests__/`.
+- Never place tests that mutate process-global state (`process.env`, `process.cwd`) in the `daemon-threads` vitest project (`cli/vitest.config.ts`).
+- Add new Windows-specific (`win32`) test files to the `Test win32-only code paths` step in `.github/workflows/test.yml` (full vitest is skipped on Windows).
+- Do not run `build` unless explicitly requested. Do not bump versions by hand; release-please owns releases.
+- Write code, comments, commit messages, and PRs in English.
+
+See `cli/ARCHITECTURE.md` for CLI slice ownership and concurrency conventions.
