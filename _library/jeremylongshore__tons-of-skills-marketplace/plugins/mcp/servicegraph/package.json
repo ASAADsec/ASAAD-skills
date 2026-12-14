@@ -1,0 +1,45 @@
+{
+  "name": "@intentsolutionsio/servicegraph",
+  "private": true,
+  "version": "0.2.1",
+  "description": "Drive the ServiceGraph API — metrics-enriched business datasets for founders (agencies, directories, newsletters, and more). Ships a branded `servicegraph` skill that works against any dataset, plus 1",
+  "keywords": [
+    "servicegraph",
+    "service-providers",
+    "agencies",
+    "law-firms",
+    "consulting",
+    "accounting",
+    "marketing",
+    "lead-generation",
+    "professional-services",
+    "us-firms",
+    "product-directories",
+    "saas-directories",
+    "mcp-directories",
+    "ai-directories",
+    "product-launch",
+    "backlinks",
+    "claude-code",
+    "claude-plugin",
+    "tonsofskills"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jeremylongshore/tons-of-skills-marketplace.git",
+    "directory": "plugins/mcp/servicegraph"
+  },
+  "homepage": "https://tonsofskills.com/plugins/servicegraph",
+  "bugs": "https://github.com/jeremylongshore/tons-of-skills-marketplace/issues",
+  "license": "MIT",
+  "author": {
+    "name": "Artur Briugeman",
+    "email": "artur@nostr.band",
+    "url": "https://servicegraph.co"
+  },
+  "files": [
+    "README.md",
+    ".claude-plugin",
+    "skills"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "name": "@intentsolutionsio/skillcrossroads",
+  "version": "0.11.4",
+  "private": true,
+  "description": "Audit Claude Code artifacts from inside Claude Code: the audit-skill runs the free skillcrossroads CLI to grade skills, subagents, slash commands, MCP configs, and plugins with an evidence-cited file:",
+  "keywords": [
+    "audit",
+    "quality",
+    "linter",
+    "scorecard",
+    "skills",
+    "agent-skills",
+    "ci",
+    "claude-code",
+    "claude-plugin",
+    "tonsofskills"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jeremylongshore/tons-of-skills-marketplace.git",
+    "directory": "plugins/community/skillcrossroads"
+  },
+  "homepage": "https://tonsofskills.com/plugins/skillcrossroads",
+  "bugs": "https://github.com/jeremylongshore/tons-of-skills-marketplace/issues",
+  "license": "MIT",
+  "author": {
+    "name": "Steve Harlow",
+    "email": "sgharlow@users.noreply.github.com"
+  },
+  "files": [
+    "README.md",
+    ".claude-plugin",
+    "skills"
+  ]
+}

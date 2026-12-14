@@ -1,0 +1,44 @@
+{
+  "name": "@intentsolutionsio/aomi",
+  "private": true,
+  "version": "1.0.10",
+  "description": "Aomi for AI agents — drive the Aomi CLI from natural-language prompts (chat, simulate, sign on-chain transactions with account-abstraction-first execution) and scaffold new Aomi apps from API specs. B",
+  "keywords": [
+    "aomi",
+    "ai-agents",
+    "account-abstraction",
+    "intent",
+    "natural-language",
+    "transactions",
+    "simulation",
+    "evm",
+    "defi",
+    "cli",
+    "sdk",
+    "scaffold",
+    "openapi",
+    "rust",
+    "code-generation",
+    "claude-code",
+    "claude-plugin",
+    "tonsofskills"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jeremylongshore/tons-of-skills-marketplace.git",
+    "directory": "plugins/crypto/aomi"
+  },
+  "homepage": "https://tonsofskills.com/plugins/aomi",
+  "bugs": "https://github.com/jeremylongshore/tons-of-skills-marketplace/issues",
+  "license": "MIT",
+  "author": {
+    "name": "Aomi Labs",
+    "url": "https://aomi.dev",
+    "email": "info@aomi.dev"
+  },
+  "files": [
+    "README.md",
+    ".claude-plugin",
+    "skills"
+  ]
+}

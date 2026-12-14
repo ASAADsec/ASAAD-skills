@@ -1,0 +1,43 @@
+{
+  "name": "@intentsolutionsio/tonone",
+  "private": true,
+  "version": "0.9.21",
+  "description": "Engineering + Product team — 23 agents as Claude Code specialists. Infrastructure, DevOps, backend, security, ML/AI, mobile, UX, analytics, growth, strategy, and more.",
+  "keywords": [
+    "agents",
+    "engineering-team",
+    "infrastructure",
+    "devops",
+    "backend",
+    "security",
+    "observability",
+    "frontend",
+    "ml",
+    "mobile",
+    "embedded",
+    "analytics",
+    "testing",
+    "platform",
+    "claude-code",
+    "claude-plugin",
+    "tonsofskills"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jeremylongshore/tons-of-skills-marketplace.git",
+    "directory": "plugins/ai-agency/tonone"
+  },
+  "homepage": "https://tonsofskills.com/plugins/tonone",
+  "bugs": "https://github.com/jeremylongshore/tons-of-skills-marketplace/issues",
+  "license": "MIT",
+  "author": {
+    "name": "tonone-ai",
+    "url": "https://tonone.ai"
+  },
+  "files": [
+    "README.md",
+    ".claude-plugin",
+    "skills",
+    "agents"
+  ]
+}

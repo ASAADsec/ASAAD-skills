@@ -1,0 +1,19 @@
+{
+  "synced_from": {
+    "repo": "ejentum/ejentum-mcp",
+    "path": "skills/code",
+    "branch": "main"
+  },
+  "last_sync": "2026-12-10T12:29:48.521Z",
+  "author": {
+    "name": "Ejentum",
+    "github": "ejentum",
+    "email": "info@ejentum.com"
+  },
+  "license": "MIT",
+  "files_synced": 2,
+  "files": [
+    "LICENSE",
+    "SKILL.md"
+  ]
+}
