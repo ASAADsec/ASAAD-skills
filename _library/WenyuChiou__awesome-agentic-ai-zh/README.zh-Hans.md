@@ -1,0 +1,259 @@
+<div align="right">
+  <a href="./README.md">繁體中文</a> | <strong>简体中文</strong> | <a href="./README.en.md">English</a>
+</div>
+
+<div align="center" markdown="1">
+
+![两条路线共用 Stage 0–2。走 A 使用现成的 Agent，走 B 打造自己的 Agent。五个角色按需选读。](resources/diagrams/banner.zh-Hans.svg)
+
+# awesome-agentic-ai-zh
+
+**🤖 一张从“AI Agent 是什么”走到“能做出可靠系统”的学习地图**
+
+**先选一条路，再一步一步走。重要概念、动手练习与精选资源都帮你排好顺序。**
+
+[![License](https://img.shields.io/badge/license-MIT-blue?style=flat)](LICENSE)
+[![繁中](https://img.shields.io/badge/語言-繁體中文-red?style=flat)](README.md)
+[![简中](https://img.shields.io/badge/語言-简体中文-orange?style=flat)](README.zh-Hans.md)
+[![EN](https://img.shields.io/badge/lang-English-blue?style=flat)](README.en.md)
+![GitHub stars](https://img.shields.io/github/stars/WenyuChiou/awesome-agentic-ai-zh?style=flat&logo=github)
+[![在线文档站](https://img.shields.io/badge/線上閱讀-立即開始-2ea44f?style=flat)](https://wenyuchiou.github.io/awesome-agentic-ai-zh/)
+
+[![Star History 全球排名](https://api.star-history.com/badge?repo=WenyuChiou/awesome-agentic-ai-zh&type=rank)](https://www.star-history.com/wenyuchiou/awesome-agentic-ai-zh)
+
+</div>
+
+> 📱 手机阅读请使用[在线文档站](https://wenyuchiou.github.io/awesome-agentic-ai-zh/)。
+
+## 🎯 这份地图帮你做什么？
+
+**AI Agent**（AI 智能体）是能根据你的目标，在你允许的范围内自主执行任务的 AI 系统。
+
+从零开始，逐步学会**用现成的 AI Agent 完成工作**，或**动手打造自己的 AI Agent**。
+
+## 🚀 现在就开始
+
+你想使用现成的 AI Agent，还是打造自己的 Agent？
+
+<div class="reader-route-table" role="region" tabindex="0" aria-label="你想使用现成的 AI Agent，还是打造自己的 Agent？">
+<table align="center">
+<thead><tr><th scope="col">学习路线</th><th scope="col">你想做什么？</th><th scope="col">从这里开始</th></tr></thead>
+<tbody>
+<tr><td><strong>Track A · 使用 Agent</strong></td><td>用现成的 Agent 整理文档、列出待办事项</td><td><a href="branches/for-everyday-users.zh-Hans.md#-个人-agent先说明目标与边界">认识个人 Agent</a></td></tr>
+<tr><td><strong>Track B · 打造 Agent</strong></td><td>连接自己的工具和数据，让 Agent 按你或团队的流程工作</td><td><a href="stages/01-llm-basics.zh-Hans.md">认识语言模型</a></td></tr>
+</tbody>
+</table>
+</div>
+
+- 想先试用？[把一条消息写成提醒草稿](branches/for-everyday-users.zh-Hans.md#-第一个练习把虚构消息变成可核对的提醒)，不用写代码。
+- 第一次接触 AI Agent？从 [Stage 1 认识语言模型（LLM）](stages/01-llm-basics.zh-Hans.md)。
+- 还不熟悉 Python、Git 或 API？从 [Stage 0](stages/00-foundations.zh-Hans.md) 开始，[用 Python 读取公开数据](stages/00-foundations.zh-Hans.md#first-local-exercise)。
+- 想在终端里用 Agent（CLI Agent），或用 API 让程序调用模型？看[设置指南](resources/setup-guide.zh-Hans.md)。
+
+<details markdown="1">
+<summary>💻 展开：下载到本机</summary>
+
+```powershell
+git clone https://github.com/WenyuChiou/awesome-agentic-ai-zh.git
+cd awesome-agentic-ai-zh
+```
+
+下载后先打开 `stages/00-foundations.zh-Hans.md`，或依上表直接前往适合你的第一站。
+
+</details>
+
+<a id="从-stage-0-到-stage-8另有-stage-75-阅读站"></a>
+## 🗺️ 课程地图
+
+- 想先动手？[从五个练习里挑一个](#依你的身份继续走)。
+- 想按章节学？先看 **Stage 0–2**，再选一条路。如果熟悉 Python、Git 和 API，直接做 Stage 0 的自我检查。
+
+### 共用基础：Stage 0–2
+
+<div class="reader-route-table" role="region" tabindex="0" aria-label="共用基础路线比较">
+<table align="center">
+<thead><tr><th scope="col" width="260">Stage</th><th scope="col">想解决什么？</th><th scope="col">你会做什么？</th></tr></thead>
+<tbody>
+<tr><td><strong>0</strong> · <a href="stages/00-foundations.zh-Hans.md">基础准备</a></td><td>这个 GitHub 账号有多少人关注？</td><td>用 Python 读取 JSON（JavaScript Object Notation）数据，再用 Git 保存程序</td></tr>
+<tr><td><strong>1</strong> · <a href="stages/01-llm-basics.zh-Hans.md">LLM 基础</a></td><td>模型怎么回答问题？</td><td>选本地或云端模型，用程序问它一个问题</td></tr>
+<tr><td><strong>2</strong> · <a href="stages/02-prompt-engineering.zh-Hans.md">Prompt 设计</a></td><td>给示例，答案会更准吗？</td><td>用同一道题比较有无示例的回答，再试试分步推理 CoT（Chain-of-Thought）</td></tr>
+</tbody>
+</table>
+</div>
+
+### Track A：使用 CLI Agent 把工作做完
+
+<div class="reader-route-table" role="region" tabindex="0" aria-label="Track A 路线比较">
+<table align="center">
+<thead><tr><th scope="col" width="260">顺序</th><th scope="col">想解决什么？</th><th scope="col">你会做什么？</th></tr></thead>
+<tbody>
+<tr><td><strong>A1</strong> · <a href="tracks/cli/A1-cli-intro.zh-Hans.md">选一个 CLI Agent</a></td><td>第一次能放心让它改文件吗？</td><td>让它先读文件，再改一行，确认能还原</td></tr>
+<tr><td><strong>A2</strong> · <a href="tracks/cli/A2-cli-workflow.zh-Hans.md">建立可重复流程</a></td><td>每次都要重说规则吗？</td><td>把规则写进项目，换个任务再试一次</td></tr>
+<tr><td><strong>5</strong> · <a href="stages/05-claude-code-ecosystem.zh-Hans.md">Claude Code 生态</a></td><td>怎么让它按步骤做？</td><td>像写菜谱一样，把步骤写成 <strong>Skill</strong>。先读 5.1–5.4，5.5–5.8 选读</td></tr>
+<tr><td><strong>A3</strong> · <a href="tracks/cli/A3-cli-production.zh-Hans.md">接进真实工作</a></td><td>怎么让它只看不改？</td><td>只给读取权限，查看它做了哪些检查</td></tr>
+<tr><td><strong>8</strong> · <a href="stages/08-agent-interfaces.zh-Hans.md">Agent 操作界面</a></td><td>怎么让它用浏览器？</td><td>请它打开指定的示例网页，核对网址</td></tr>
+</tbody>
+</table>
+</div>
+
+### Track B：从零打造 Agent
+
+<div class="reader-route-table" role="region" tabindex="0" aria-label="Track B 路线比较">
+<table align="center">
+<thead><tr><th scope="col">顺序</th><th scope="col">想解决什么？</th><th scope="col">你会做什么？</th></tr></thead>
+<tbody>
+<tr><td><strong>3</strong> · <a href="stages/03-tool-use-and-hello-agent.zh-Hans.md">工具使用与第一个 Agent Loop</a></td><td>台北现在几度？</td><td>让程序先检查城市名称，再查天气。限制查询次数</td></tr>
+<tr><td><strong>4</strong> · <a href="stages/04-agent-frameworks.zh-Hans.md">Workflow Graph 与 Agent 框架</a></td><td>写草稿前要先查资料吗？</td><td>画出“先查再写”和“直接写”两条路，再用框架实现。两条路都要等人确认</td></tr>
+<tr><td><strong>5</strong> · <a href="stages/05-claude-code-ecosystem.zh-Hans.md">Claude Code 生态</a></td><td>怎么接入自己的工具？</td><td>用 <strong>MCP</strong> 连接工具，限制它能做的事</td></tr>
+<tr><td><strong>6</strong> · <a href="stages/06-memory-rag.zh-Hans.md">记忆与文档检索</a></td><td>怎么让回答有依据？</td><td>先找文档，再根据内容回答。这叫 <strong>RAG</strong>（Retrieval-Augmented Generation）</td></tr>
+<tr><td><strong>7</strong> · <a href="stages/07-multi-agent-production.zh-Hans.md">Agent 上线工程：可测、可看、可停、可恢复</a></td><td>摘要可以直接发出吗？</td><td>检查内容（<strong>Eval</strong>），等人批准才发送。中断后能接着做</td></tr>
+<tr><td><strong>7.5</strong> · <a href="stages/07.5-advanced-agentic-concepts.zh-Hans.md">进阶设计</a></td><td>多加一道检查有用吗？</td><td>用同一批案例，比较加上检查前后的错误</td></tr>
+<tr><td><strong>8</strong> · <a href="stages/08-agent-interfaces.zh-Hans.md">Agent 操作界面</a></td><td>怎么避免点错按钮？</td><td>让程序先核对网页和操作，符合规则才执行</td></tr>
+</tbody>
+</table>
+</div>
+
+**什么时候能开始做[结业项目（Capstone）](CAPSTONE.zh-Hans.md)？**　[记录学习进度](PROGRESS.zh-Hans.md)
+
+- **Track A** 通过共用基础、A1、A2、Stage 5 核心和 A3 的自我检查就可以。建议接着学 Stage 8。
+- **Track B** 要通过 Stage 0–8 各站的自我检查，包含 Stage 7.5。
+
+<details markdown="1">
+<summary>🔎 用“查天气”看懂各章的名词</summary>
+
+- Stage 2 · “查台北气温，用摄氏度回答”就是任务说明（**Prompt**）。不给示例、给一个、给几个，分别叫 Zero-Shot、One-Shot、Few-Shot。
+- Stage 3 · 查一次、看结果，再决定要不要继续。这是 **Agent Loop**。
+- Stage 4 先看懂 **Workflow Graph**，再用 framework 把它做出来。框架照图走，写了城市就查，没写就先问。
+- Stage 5 · 可用的工具和必须遵守的规则，都是运行环境（**Harness**）的一部分。
+- Stage 6 · 选出这次要给模型的数据，叫 **Context Engineering**。长期记忆（long-term memory）可以保存你偏好的单位。给文档片段补上地名再建立索引，是上下文检索（contextual retrieval）的一种做法。
+- Stage 7 · 发送天气通知前，先等人确认（Human-in-the-loop）。
+- Stage 7.5 · 可以先规划、执行、回看结果（Plan–Act–Reflect，简称 PAR loop），也可以请另一个 Agent 按标准评分（agent-as-judge）。
+
+查一次天气，就能用上 Prompt、Context、Harness、Loop 和 Graph。它们可以互相配合，并不是五层固定的架构。
+</details>
+
+<details markdown="1">
+<summary>⏱️ 查看时间估算（安排参考，不是截止日期）</summary>
+
+- **Track A** 约 8–10 周。
+- **Track B** 主线约 16–22 周。每周学 5–8 小时，通常要 5–7 个月。
+
+全图共 10 个学习站（8 个主题 Stage + Stage 0 准备关 + Stage 7.5 进阶阅读站）。
+
+</details>
+
+### 依你的身份继续走
+
+![你想先试哪件事？挑一个练习就好，不用等到 Stage 8。](resources/diagrams/branch-decision-tree.zh-Hans.svg)
+
+<div class="reader-route-table" role="region" tabindex="0" aria-label="你想先试哪件事？挑一个练习就好，不用等到 Stage 8。">
+<table align="center">
+<thead><tr><th scope="col">角色</th><th scope="col">第一个练习</th><th scope="col">做完检查什么？</th></tr></thead>
+<tbody>
+<tr><td>研究人员</td><td><a href="branches/for-researcher.zh-Hans.md#-这条路帮你做什么">核对文献综述中的一句话</a></td><td>这个数字在算什么？</td></tr>
+<tr><td>开发者</td><td><a href="branches/for-developer.zh-Hans.md#-第一个练习完成一次可回滚的小改">改一句项目说明</a></td><td>只改了那一句吗？</td></tr>
+<tr><td>教师</td><td><a href="branches/for-teacher.zh-Hans.md#-第一个练习做一份可检查的课堂活动草稿">设计 15 分钟的影子实验</a></td><td>科学解释正确吗？</td></tr>
+<tr><td>知识工作者</td><td><a href="branches/for-knowledge-worker.zh-Hans.md#-第一个练习把会议记录变成可核对的行动表">从会议记录列出待办事项</a></td><td>谁负责？何时完成？</td></tr>
+<tr><td>日常用户</td><td><a href="branches/for-everyday-users.zh-Hans.md#-第一个练习把虚构消息变成可核对的提醒">写一条提醒草稿</a></td><td>有没有猜测时间？</td></tr>
+</tbody>
+</table>
+</div>
+
+## 💡 怎么学才不容易卡住？
+
+1. **先看目标**。弄清楚要做出什么，再看核心词和必读资料。
+2. **跑一次**。有代码的练习，直接复制命令跑离线测试。
+3. **只改一处再试**。比较两次结果，对照完成条件再往下走。
+
+<a id="-先收藏的学习入口"></a>
+## 📚 常用学习资源
+
+星星越多，越建议先看。更多教材见[完整资源清单](RESOURCES.zh-Hans.md)。
+
+<div class="reader-reference-table" role="region" tabindex="0" aria-label="学习资源比较">
+<table align="center">
+  <thead><tr><th>用途</th><th>入口</th><th>什么时候用？</th><th>重要性</th></tr></thead>
+  <tbody>
+    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">开始</th><td><a href="resources/setup-guide.zh-Hans.md">零基础设置指南</a></td><td>第一次安装工具</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
+    <tr><td><a href="docs/HOW_TO_USE.md">如何使用这份教材</a></td><td>准备做第一个练习</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
+    <tr><td><a href="PROGRESS.zh-Hans.md">学习进度表</a></td><td>记下进度，找下一站</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
+  </tbody>
+  <tbody>
+    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">学习</th><td><a href="resources/glossary.zh-Hans.md">核心名词表</a></td><td>查不熟悉的名词</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
+    <tr><td><a href="examples/README.zh-Hans.md">可执行范例入口</a></td><td>跑离线测试</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
+    <tr><td><a href="resources/cookbook.zh-Hans.md">实作 Cookbook</a></td><td>跟着示例做一个 Skill</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
+  </tbody>
+  <tbody>
+    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">查资料</th><td><a href="resources/README.zh-Hans.md">资源工具柜</a></td><td>按任务找指南或示例</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
+    <tr><td><a href="RESOURCES.zh-Hans.md">完整资源清单</a></td><td>找官方文档、课程和社区</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
+    <tr><td><a href="resources/cli-agents-guide.zh-Hans.md">CLI Agent 选择指南</a></td><td>比较终端工具</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
+    <tr><td><a href="resources/courses.zh-Hans.md">课程与认证地图</a></td><td>分清完成证书、技能徽章和认证考试</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
+  </tbody>
+</table>
+</div>
+
+### 认识这些 AI 工具与模型
+
+<ul class="aaz-brand-links" role="list">
+<li><a href="https://code.claude.com/docs/en/overview"><img class="aaz-brand-icon" src="resources/ui/brands/claude.svg" alt="" width="24" height="24"> <strong>Anthropic · Claude Code</strong></a> · 终端编程助手。</li>
+<li><a href="https://antigravity.google/"><img class="aaz-brand-icon" src="resources/ui/brands/antigravity.svg" alt="" width="24" height="24"> <strong>Google Antigravity</strong></a> · AI 编程工作环境。</li>
+<li><a href="https://openai.com/codex/"><picture class="aaz-brand-openai"><source media="(prefers-color-scheme: dark)" srcset="resources/ui/brands/openai-dark.svg"><img class="aaz-brand-icon" src="resources/ui/brands/openai.svg" alt="" width="24" height="24"></picture> <strong>OpenAI</strong></a> · GPT 模型与 Codex。</li>
+<li><a href="https://www.deepseek.com/"><img class="aaz-brand-icon" src="resources/ui/brands/deepseek.svg" alt="" width="24" height="24"> <strong>DeepSeek</strong></a> · 可用 API 调用的语言模型。</li>
+<li><a href="https://hermes-agent.nousresearch.com/docs/"><img class="aaz-brand-icon" src="resources/ui/brands/hermes-agent.svg" alt="" width="24" height="24"> <strong>Hermes Agent</strong></a> · 可在本地运行的 AI 助手。</li>
+<li><a href="https://muse.ai/"><img class="aaz-brand-icon" src="resources/ui/brands/muse.webp" alt="" width="24" height="24" /> <strong>Meta Muse</strong></a> · 跨应用做事的个人 Agent。</li>
+<li><a href="https://grok.com/product/bot"><img class="aaz-brand-icon" src="resources/ui/brands/grok-bot.png" alt="" width="24" height="24" /> <strong>Grok Bot</strong></a> · 可接手多步工作的 Agent。</li>
+</ul>
+
+## 🤝 一起改进这张地图
+
+- 内容错误、失效链接或过时信息：请开 [Issue](https://github.com/WenyuChiou/awesome-agentic-ai-zh/issues)。
+- 想补一个项目或学习资源：请附上“它教哪个 Stage 的什么”。
+- 准备送 PR：先看 [CONTRIBUTING.zh-Hans.md](CONTRIBUTING.zh-Hans.md) 与[写作规范](resources/style-guide.zh-Hans.md)。
+- 最近更新内容：查看 [CHANGELOG.md](CHANGELOG.md)。
+
+<details markdown="1">
+<summary>🧰 展开：完整贡献方式与自动检查</summary>
+
+你可以修正文字、补三语镜像、回报缺少的主题，或长期维护一个 Stage／角色路线。新增 GitHub 项目链接时，自动检查会协助查看归档状态、License 与最近更新；是否收录仍由 maintainer 依学习价值判断。
+
+完整角色与规则见 [CONTRIBUTORS.md](CONTRIBUTORS.md)。
+
+</details>
+
+## 🙏 重要启发与相关项目
+
+- [**Datawhale Hello-Agents**](https://github.com/datawhalechina/hello-agents) — 适合需要完整章节与深度实作的读者。
+- [**Datawhale 社群**](https://github.com/datawhalechina) — 中文机器学习共学社群，提供许多可靠的学习入口。
+- [**liyupi/ai-guide**](https://github.com/liyupi/ai-guide) — 偏向广度资源库；本 repo 则负责安排学习顺序。
+
+<details markdown="1">
+<summary>📖 展开：贡献者与引用格式</summary>
+
+[![Contributors](https://contrib.rocks/image?repo=WenyuChiou/awesome-agentic-ai-zh)](https://github.com/WenyuChiou/awesome-agentic-ai-zh/graphs/contributors)
+
+```bibtex
+@misc{awesome_agentic_ai_zh_2026,
+  title = {awesome-agentic-ai-zh: A Structured Learning Roadmap for Agentic AI},
+  author = {Chiou, Wenyu},
+  year = {2026},
+  url = {https://github.com/WenyuChiou/awesome-agentic-ai-zh}
+}
+```
+
+</details>
+
+## ☕ 支持与联络
+
+这份学习地图采用 MIT 许可证，会继续免费公开。欢迎点 ⭐ Star，或开 Issue 报告教材问题。
+
+[Buy Me a Coffee](https://buymeacoffee.com/wenyuchiou)（自愿小额支持，不附带回报） · [企业赞助或有条件合作](mailto:wenyuchiou1234@gmail.com?subject=%E8%B5%9E%E5%8A%A9%E5%90%88%E4%BD%9C) · [赞助说明](resources/sponsorship.zh-Hans.md)
+
+[![Greptile: The War on Bugs](https://www.greptile.com/badge.svg)](https://www.greptile.com/?utm_source=oss_badge&utm_medium=readme&utm_campaign=greptile_for_open_source)
+
+## ⭐ Star 历史
+
+[![本项目的 GitHub Star 历史图](https://api.star-history.com/svg?repos=WenyuChiou/awesome-agentic-ai-zh&type=Date)](https://www.star-history.com/#WenyuChiou/awesome-agentic-ai-zh&Date)
+
+## License
+
+MIT。Maintained by [@WenyuChiou](https://github.com/WenyuChiou)。
