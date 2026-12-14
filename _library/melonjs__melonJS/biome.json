@@ -1,0 +1,39 @@
+{
+	"$schema": "https://biomejs.dev/schemas/2.5.9/schema.json",
+	"assist": { "actions": { "source": { "organizeImports": "on" } } },
+	"files": {
+		"includes": [
+			"**",
+			"!**/docs",
+			"!**/build",
+			"!**/dist",
+			"!**/.astro",
+			"!**/.turbo",
+			"!**/.claude",
+			"!**/examples/**/assets/**/*",
+			"!**/tiled-inflate-plugin/tests/fixtures/*.json"
+		]
+	},
+	"formatter": { "enabled": true },
+	"linter": {
+		"enabled": true,
+		"rules": {
+			"recommended": true,
+			"nursery": { "recommended": true }
+		},
+		"includes": ["**/packages/examples/**", "**/packages/debug-plugin/**"]
+	},
+	"overrides": [
+		{
+			"includes": ["**/*.astro"],
+			"linter": {
+				"rules": {
+					"correctness": {
+						"noUnusedVariables": "off",
+						"noUnusedImports": "off"
+					}
+				}
+			}
+		}
+	]
+}
