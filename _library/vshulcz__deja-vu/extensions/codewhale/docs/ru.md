@@ -1,0 +1,46 @@
+# deja-vu для CodeWhale
+
+<!-- ext-lang-switcher:start -->
+[English](../README.md) | [简体中文](zh.md) | [日本語](ja.md) | [한국어](ko.md) | Русский
+<!-- ext-lang-switcher:end -->
+
+Claude-совместимый плагин-бандл для CodeWhale: подключает MCP-сервер `deja` (`recall`, `fix`, `blame`, `how`, `orient`, `context`, `remember`, `handoff`), навык `deja-history` и команду `/deja` по сессиям из 53 инструментов ИИ-разработки.
+
+![Демонстрация deja-vu](https://raw.githubusercontent.com/vshulcz/deja-vu/main/assets/demo.gif)
+
+## Установка
+
+Требования: бинарник [`deja`](https://github.com/vshulcz/deja-vu#install) в `PATH`.
+
+Установите бандл в CodeWhale из подкаталога репозитория (`extensions/codewhale`) командой `/plugin install`.
+
+Загрузчик совместимости плагинов Claude в CodeWhale импортирует MCP-серверы, навыки и слэш-команды, но игнорирует `hooks` и `lspServers`. Если нужны ещё и нативные хуки жизненного цикла CodeWhale (`message_submit`, `tool_call_before`, `tool_call_after`, `session_end`) в `~/.codewhale/config.toml`, выполните `deja install codewhale-auto` (или `deja install --auto`; `deja install codewhale` настраивает только MCP и `tools.always_load`):
+
+```sh
+deja install codewhale-auto
+```
+
+## Содержимое бандла
+
+- `.claude-plugin/plugin.json`: метаданные плагина (`name: deja-vu`)
+- `.mcp.json`: конфигурация stdio-сервера `deja mcp`
+- `skills/deja-history/SKILL.md`: инструкции навыка для режимов `deja`
+- `commands/deja.md`: слэш-команда `/deja`
+
+## Бенчмарки
+
+| Полнота (Recall) | Расход токенов | Индексация и поиск |
+|---|---|---|
+| **97.2% R@5** на LongMemEval-S (88.9% hit@1 на 470 вопросах) | **на 58% меньше токенов** (на повторных задачах) | **13.6 с** на индекс 19,195 сессий / **0.7 мс** на поиск по 53 кодинг-агентам |
+
+## Память в репозитории и передача сессии (`handoff`)
+
+Делитесь проверенными решениями и тупиковыми ветками через git в `.deja/memory.jsonl` (`deja repo candidates`, `deja repo add <id>`). Записи очищаются от секретов при записи, хранятся отсортированными с `merge=union` для беспроблемного слияния веток и подгружаются у каждого, кто клонирует репозиторий (`{"activations":{"auto":{"repo":false}}}` в политике доверия отключает подстановку через хуки). [Подробнее](https://vshulcz.github.io/deja-vu/guide/repo-memory.html).
+
+Переключаетесь между инструментами посреди задачи? Выполните `deja handoff --to <agent>` (или вызовите `handoff` через MCP), чтобы передать цель сессии, принятые решения, затронутые файлы, пройденные проверки и оставшуюся работу другому агенту.
+
+## Лицензия
+
+[MIT](../LICENSE)
+
+<!-- source-sha256: b6304da11e466ca9 -->

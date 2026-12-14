@@ -1,0 +1,13 @@
+{
+  "name": "attention-span",
+  "version": "0.14.0",
+  "description": "ADHD-friendly output styles. Claude gets straight to the point, so you can pay attention, not tokens.",
+  "author": {
+    "name": "Alex Greenshpun",
+    "url": "https://linkedin.com/in/alexgreensh"
+  },
+  "homepage": "https://github.com/alexgreensh/attention-span",
+  "repository": "https://github.com/alexgreensh/attention-span",
+  "license": "AGPL-3.0",
+  "keywords": ["output-style", "adhd", "brevity", "readability", "tldr", "skills"]
+}
