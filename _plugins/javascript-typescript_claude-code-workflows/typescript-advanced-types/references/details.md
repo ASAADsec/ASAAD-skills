@@ -284,7 +284,7 @@ type Success<T> = {
   data: T;
 };
 
-type AsyncError = {
+type Error = {
   status: "error";
   error: string;
 };
@@ -293,7 +293,7 @@ type Loading = {
   status: "loading";
 };
 
-type AsyncState<T> = Success<T> | AsyncError | Loading;
+type AsyncState<T> = Success<T> | Error | Loading;
 
 function handleState<T>(state: AsyncState<T>): void {
   switch (state.status) {
@@ -316,13 +316,13 @@ type State =
   | { type: "success"; data: any }
   | { type: "error"; error: Error };
 
-type StateEvent =
+type Event =
   | { type: "FETCH"; requestId: string }
   | { type: "SUCCESS"; data: any }
   | { type: "ERROR"; error: Error }
   | { type: "RESET" };
 
-function reducer(state: State, event: StateEvent): State {
+function reducer(state: State, event: Event): State {
   switch (state.type) {
     case "idle":
       return event.type === "FETCH"
@@ -360,10 +360,10 @@ type PromiseType<T> = T extends Promise<infer U> ? U : never;
 type AsyncNum = PromiseType<Promise<number>>; // number
 
 // Extract function parameters
-type InferParameters<T> = T extends (...args: infer P) => unknown ? P : never;
+type Parameters<T> = T extends (...args: infer P) => any ? P : never;
 
 function foo(a: string, b: number) {}
-type FooParams = InferParameters<typeof foo>; // [string, number]
+type FooParams = Parameters<typeof foo>; // [string, number]
 ```
 
 ### 2. Type Guards

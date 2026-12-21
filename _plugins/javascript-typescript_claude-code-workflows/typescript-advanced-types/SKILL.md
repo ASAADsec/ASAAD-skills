@@ -81,13 +81,13 @@ type B = IsString<number>; // false
 **Extracting Return Types:**
 
 ```typescript
-type InferReturnType<T> = T extends (...args: never[]) => infer R ? R : never;
+type ReturnType<T> = T extends (...args: any[]) => infer R ? R : never;
 
 function getUser() {
   return { id: 1, name: "John" };
 }
 
-type User = InferReturnType<typeof getUser>;
+type User = ReturnType<typeof getUser>;
 // Type: { id: number; name: string; }
 ```
 
@@ -126,7 +126,7 @@ type T2 = TypeName<() => void>; // "function"
 **Basic Mapped Type:**
 
 ```typescript
-type MakeReadonly<T> = {
+type Readonly<T> = {
   readonly [P in keyof T]: T[P];
 };
 
@@ -135,20 +135,18 @@ interface User {
   name: string;
 }
 
-type ReadonlyUser = MakeReadonly<User>;
+type ReadonlyUser = Readonly<User>;
 // Type: { readonly id: number; readonly name: string; }
 ```
 
 **Optional Properties:**
 
 ```typescript
-type MakePartial<T> = {
+type Partial<T> = {
   [P in keyof T]?: T[P];
 };
 
-type User = { id: number; name: string };
-
-type PartialUser = MakePartial<User>;
+type PartialUser = Partial<User>;
 // Type: { id?: number; name?: string; }
 ```
 
@@ -235,13 +233,6 @@ type ConfigPath = Path<Config>;
 **Built-in Utility Types:**
 
 ```typescript
-interface User {
-  id: number;
-  name: string;
-  email: string;
-  password: string;
-}
-
 // Partial<T> - Make all properties optional
 type PartialUser = Partial<User>;
 
