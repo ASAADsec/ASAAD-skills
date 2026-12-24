@@ -1,0 +1,1 @@
+{"action": "create", "reason": "sync.sh stopped on a rebase conflict in memory/MEMORY.md (both machines appended index lines). Resolution was to keep both sides and commit. This is a repeatable procedure for this repo, so it gets a skill instead of being re-derived each time.", "evidence": "references/evidence-72134067cbd6530db8d9c5962fa901fec8997c28c96eba4bcfe70a52b9a02590.md"}
