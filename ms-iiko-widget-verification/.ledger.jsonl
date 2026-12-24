@@ -1,0 +1,1 @@
+{"action": "create", "reason": "The ms_iiko repo has a non-obvious test workflow: pytest is absent, test_web needs dist/widget.zip from build.py, and failures must be classified against master. Each re-discovery costs a full test run.", "evidence": "references/evidence-35245233e33d0dcc3fc54a011f004948ecf9d9a4b37c393ce6eb2a9cdc422d85.md"}
