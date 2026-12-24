@@ -3,7 +3,8 @@
 Load triggers: writing or changing any instrument that reads the log; a skill load where the per-skill lookup's fallback, a refusal or a first run applies; the per-skill check feels redundant after the session-start scan; the scan's guard fires or the scan is being adapted; moving the scan's print; running the scan in a bridged session, through a device shell, or where a channel caps the output; why the checkpoints are writes; adding or changing an enforcement trigger
 
 The core skill carries the scan's invocation (Session Start step 2) and
-the checkpoint rules (How to Log). This file holds the reasoning behind
+the checkpoint rules (the mandatory checkpoint ahead of the Session Start
+Protocol, the flushes under How to Log). This file holds the reasoning behind
 the scan's form, the per-skill lookup run at every skill load, the guard
 every instrument over the log carries, what a refusal means, and why the
 checkpoints are writes. The log's layout, the
@@ -37,10 +38,14 @@ cut view still shows them, and the file holds them when it did not.
 
 **The short form is a flag, never a filter.** A re-run that needs one
 answer — did an edited header still parse, did the status edits land —
-takes `--brief` (before the root): stdout carries only the finding lines,
-the counts line with its per-status tally (`open=N actioned=N declined=N
-superseded=N parked=N statusless=N`) and one line per entry, and the end
-line; every file the full scan writes is still written. A review's re-scan
+takes `--check --brief` (before the root). `--check` is the read-only
+form: the same parse and findings, no line appended to `checkpoints.log`
+or `session-starts.log`, and the headers and findings files left as the
+start scan wrote them, so a check inside a running session is never
+recorded as a second session start. `--brief` trims stdout to the finding
+lines, the counts line with its per-status tally (`open=N actioned=N
+declined=N superseded=N parked=N statusless=N`), one line per entry and
+the end line. A review's re-scan
 reads the tally for "did the edits land", never a `grep | uniq -c` over the
 entries. The session-start run itself stays the full scan: steps 3 and 6
 read its `review:` and `staged:` lines, which `--brief` leaves out.
@@ -165,7 +170,12 @@ The converse holds too: the lookup, and any checkpoint line recording the
 load, run only in the same batch as the Skill invocation, and take the
 skill name from a load that has actually happened — never from a list of
 skills you built to load, nor from a loop over one (a second `loaded` line
-from the same shell within seconds is BATCH REFUSED). A checkpoint line
+from the same shell within seconds is BATCH REFUSED). A batch that carries
+two Skill invocations carries two lookup calls beside them, never one call
+chaining both: the script cannot see Skill calls, so it refuses the second
+lookup of a chain whether or not its Skill call was made, and its message
+says only that. After such a refusal, re-run that lookup alone in its own
+call. A checkpoint line
 written without the load is a false record. Load a skill before writing a
 file it reads at run time: a state file that describes itself does not
 replace the skill that owns it.
@@ -175,8 +185,7 @@ with its checkpoint line written by hand in the same batch (the inline id
 snippet in SKILL.md is then the write path):
 
 ```bash
-find "[ABSOLUTE PATH]/skill-observations/observation-log" -maxdepth 1 \
-  -name '*.md' -exec grep -l -E "^(skill|target_file):.*<skill-name>" {} +
+find "[ABSOLUTE PATH]/skill-observations/observation-log" -maxdepth 1 -name '*.md' -exec grep -l -E "^(skill|target_file):.*<skill-name>" {} +
 ```
 
 `<skill-name>` is the bare name: drop a plugin: prefix, up to the last
@@ -188,7 +197,7 @@ glob: under zsh an unmatched glob aborts the whole command, and on an
 empty log it is unmatched in every session.
 
 Apply what the bodies say to the current work — let them change what you
-do in THIS task, with the user's consent at the point of use (`acting-on-observations.md`,
+do in THIS task, applied first and the opt-out offered after (`acting-on-observations.md`,
 "Using an open observation in this task"). Editing the skill file, or writing the rule into any
 other file a later session reads, is acting on the observation and waits
 for the review ("Log, don't act": the test is whether the action leaves a
@@ -225,7 +234,16 @@ on the `UNFILLED` line instead — a write in progress (another session's,
 or this one's a moment ago) or an abandoned one; it already holds its id,
 so it is filled or declined the same way, never reused or deleted. A
 header whose `id:` does not read as the filename prefix is named on its
-own `NOTE:` line: fix the field after reading the body, never the name. If the observation can be reconstructed — this session wrote it,
+own `NOTE:` line: fix the field after reading the body, never the name.
+One headerless file is not an interrupted write: one whose number an
+archived entry carries is text appended by path after the archival sweep
+moved that entry, and the append created the file. It shows as LOST ENTRIES
+and DUPLICATE ID together, the helper issues no id while it stands, and the
+scan adds a `STRAY APPEND REFUSED` line naming both files with the fold
+command — append the stray's text to the archived entry, check the tail with
+`cmp`, then remove the stray — and exits 2; it changes no file itself. A
+correction folded that way still reaches no queue: reopen or re-carry the
+entry when the text changes what it says. If the observation can be reconstructed — this session wrote it,
 or the slug and the session record say enough — write the body into
 that file now; otherwise give it a minimal header (`id` from the prefix,
 a `title` naming the slug, `status: declined`, `resolved:` today,
@@ -238,7 +256,8 @@ scan refuses (exit 2) a root with no `skill-observations/observation-log/`
 under it, naming the likely cause — the log's own directory passed as the
 root, a first run, a pre-3.0 `log.md` — and halts (exit 1, `SCAN TOOLS
 MISSING`) when a command it runs is off PATH, or when a count does not read
-as a number. None of the three writes the checkpoint line: a trace with
+as a number; a stray append (above) is refused after a full scan, exit 2
+with the end line naming it. None of the first three writes the checkpoint line: a trace with
 empty counts once recorded a scan that read nothing. One near-miss resolves
 instead of refusing: a root named `skill-observations/` that holds
 `observation-log/` scans its parent, with a `NOTE: root resolved:` line in
@@ -371,6 +390,19 @@ or error branch, count the real inputs that reach it today: zero means
 the input is missing or the branch is unnecessary, and a green unit test
 does not tell the two apart.
 
+**A guard proves a probe can refuse, never that it can discriminate.** An
+empty-result check shows the instrument can say no; a control shows it can
+tell yes from no, and only a pair does that: two inputs from the same object
+through the same pipeline, one that must match and a near-miss that must
+not. Before grepping an index, print its stated organising axis (what one
+entry is keyed by) beside the hit count, and probe it with a term in its
+vocabulary that does not apply to the subject: a hit on that term means the
+index matches words, not the subject. For structured data, print the file's
+shape — top-level type, a sample of keys, one record — beside any count
+taken from it. A refuter registered before the run states the result that
+would fire it; one named after the result has already been read is a
+reading, not a test.
+
 **A claim about how an external system behaves is an instrument reading,
 and gets the same guard — whatever produced it.** Whether it comes from a
 delegated agent's report, from a tool written this session, or from the
@@ -497,6 +529,13 @@ rather than a judgement about whether the moment qualifies, and it lands
 where a run has just found something worth reporting and is most likely to
 stop instead (observed: an unattended run took a permission error on its
 first external write and ended with no report and no entry).
+
+**Text the user must see is the last thing in its turn.** On some
+surfaces the text written before a tool call in the same turn is never
+shown, so a summary followed by one more call — a flush, a reminder armed,
+a message sent — reaches nobody. So the flush a final report triggers runs
+first, the report is written after it, and a turn that owes the user text
+makes no arming or messaging call after the text.
 
 **A finding met while resolving or discussing another observation gets
 its own file in the same turn.** A `resolution:` field, a summary line or

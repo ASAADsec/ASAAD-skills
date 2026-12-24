@@ -77,6 +77,11 @@ while [ $# -gt 0 ]; do
     (*) break ;;
   esac
 done
+# A child run (TASK_OBSERVER_ROLE=child, set by the launcher that started it)
+# writes nothing to the log: it reports observations in its final message.
+if [ "${TASK_OBSERVER_ROLE:-}" = child ] && [ -z "$check" ]; then
+  echo "CHILD RUN — TASK_OBSERVER_ROLE=child: set-fields.sh writes nothing in a child run; report the observation in your final message to the caller" >&2; exit 1
+fi
 [ $# -eq 2 ] || { echo "usage: set-fields.sh [--check] <workspace-root> <plan-file>" >&2; exit 2; }
 root=$1; plan=$2
 case $root in
@@ -117,7 +122,8 @@ sus='FNR==1 {sub(/^\357\273\277/, ""); fm = (/^---[[:space:]]*$/ ? 1 : 0); if (!
   fm && /'"$key"'[`@%]/ {print FILENAME "\t5\t" $0; nextfile}
   fm && /'"$key"'"([^"\\]|('"$esc_ok"'))*\\('"$esc_bad"')/ {print FILENAME "\t6\t" $0; nextfile}
   fm && /^[a-z_]+:[ ]+\[/ {v=$0; sub(/^[a-z_]+:[ ]+/,"",v); gsub(/"([^"\\]|\\.)*"/,"",v); gsub(/\047[^\047]*\047/,"",v); sub(/[[:space:]]#.*/,"",v); if (v ~ /:/) {print FILENAME "\t7\t" $0; nextfile}}
-  fm && !/^([A-Za-z_][A-Za-z0-9_-]*:|-)[[:space:]]/ && !/^([A-Za-z_][A-Za-z0-9_-]*:|-)?$/ && !/^[[:space:]#]/ {print FILENAME "\t8\t" $0; nextfile}'
+  fm && !/^([A-Za-z_][A-Za-z0-9_-]*:|-)[[:space:]]/ && !/^([A-Za-z_][A-Za-z0-9_-]*:|-)?$/ && !/^[[:space:]#]/ {print FILENAME "\t8\t" $0; nextfile}
+  fm && /^(title|siblings_checked|area|session_context|resolution|parked_until|reference):[ ]+([&!][^[:space:]]*[[:space:]]+)*[^"\047[{|>#&![:space:]].*[[:space:]]#/ {print FILENAME "\t9\t" $0; nextfile}'
 # <<< sus
 
 # --- dispositions: an actioned entry names one for every skill: member --------
@@ -194,7 +200,7 @@ cut -f 2 "$t/ops" | grep -v '^[0-9]*$' | awk '!s[$0]++' > "$t/files"   # each na
 
 # --- phase 1: build and check every new text; write nothing to the log ------
 floor=$(sed '1!d; s/[^0-9]//g' "$d/archive/.id-floor" 2>/dev/null); floor=$((10#${floor:-0}))
-hi=$(for p in "$d"/[0-9]*.md "$d"/archive/[0-9]*.md; do [ -e "$p" ] && printf '%s\n' "${p##*/}"; done | grep -oE '^[0-9]+' | sort -n | tail -1)
+hi=$(for p in "$d"/[0-9]*.md "$d"/archive/[0-9]*.md; do [ -e "$p" ] && printf '%s\n' "${p##*/}"; done | grep -vE '^[12][0-9]{3}-[01][0-9]-[0-3][0-9]-' | grep -oE '^[0-9]+' | sort -n | tail -1)   # a date-prefixed name is not an id
 hi=$((10#${hi:-0}))
 cl=$(for p in "$d"/archive/.id-claims/[0-9]*; do [ -e "$p" ] && printf '%s\n' "${p##*/}"; done | sort -n | tail -1); cl=$((10#${cl:-0}))
 [ "$cl" -gt "$hi" ] && hi=$cl   # a number another writer has claimed is never issued again

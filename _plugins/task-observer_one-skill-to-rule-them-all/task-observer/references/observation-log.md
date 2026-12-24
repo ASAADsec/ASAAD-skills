@@ -74,7 +74,8 @@ here: run this, do not work down the tree above by hand.
 
 ```bash
 d="[ABSOLUTE PATH]/skill-observations"   # the pinned path, quoted: it may contain a space; bash, not sh
-case $d in (/*|[A-Za-z]:[/\\]*) ;; (*) echo "UNFINISHED INSTALL: the pinned root is not an absolute path: '$d' — fill in the activation block's workspace path (environments.md, \"An unfilled pin is an unfinished install\")"; exit 1 ;; esac
+ok=; case $d in (/*) ok=1 ;; ([A-Za-z]:?*) case $(printf '%s' "${d:2:1}" | od -An -tu1 | tr -d ' ') in (47|92) ok=1 ;; esac ;; esac   # / or C:/ or C:<backslash>, by byte code 47 or 92
+[ -n "$ok" ] || { echo "UNFINISHED INSTALL: the pinned root is not an absolute path: '$d' — fill in the activation block's workspace path (environments.md, 'An unfilled pin is an unfinished install')"; exit 1; }
 [ -e "$d/log.md" ] && [ ! -d "$d/observation-log" ] && { echo "LEGACY log.md — run the migration (references/migration.md) before creating anything"; exit 1; }
 [ -e "$d/log.md" ] && [ -d "$d/observation-log" ] && { echo "SPLIT STORE — log.md holds $(grep -c '^### Observation ' "$d/log.md") observations not in observation-log/ (an older installed copy still writes the legacy file); migrate the remainder (references/migration.md), re-issuing ids from the directory's counter"; exit 1; }
 c=; for x in observation-log observation-log/archive last-review-date.txt cross-cutting-principles.md; do [ -e "$d/$x" ] || c="$c${c:+,}$x"; done   # what this run creates
@@ -91,10 +92,16 @@ A checkpoint line whose `created=` names `observation-log` is a new log:
 before its first write, list the sibling logs and their open entries
 (`environments.md`, "A renamed project orphans its log").
 
-The `case` line refuses a root that is not absolute — a placeholder left
-unfilled at install, above all — before anything is created: without it,
+The two guard lines refuse a root that is not absolute — a placeholder left
+unfilled at install, above all — before anything is created: without them,
 the command makes a folder named after the placeholder in the working
 directory and the install looks finished.
+A command a session runs inline at session start carries no `\\`. A
+Windows agent's Bash tool can halve every `\\` in an inline command, so
+`[/\\]` arrives as `[/\]` and the guard refuses every drive-letter pin
+(`environments.md`, "Windows hosts: what reaches the shell and the file").
+So the guard reads the character after the drive letter as a byte code:
+47 is `/`, 92 is the backslash.
 
 `mkdir -p` creates the parent, so `observation-log/` needs no separate line;
 the `[ -e ]` guards make the command safe to re-run on an existing workspace,
@@ -176,7 +183,7 @@ values, or that the scan would flag as suspect YAML, and creates no file.
 |---|---|
 | `id` | Integer: the number the snippet printed, equal to the `NNNN-` filename prefix read as a number. The prefix is four digits, zero-padded (`printf '%04d'`, as the snippet and the script write it), so a listing sorts numerically and a clash is visible in it; `63-` beside `0063-` is one id written by something other than the snippet. The field is written unpadded (`id: 63`); a padded copy of the prefix (`id: 0063`) reads as the same number and is not a defect — every check compares numerically — while a value that reads as another number is. Never reused. |
 | `title` | Short descriptive title. It is the summary every restatement check and frontmatter scan matches against, and an edit to the body does not update it: when an appended instance widens the finding, rewrite the title in the same edit, or the next restatement of the wider finding misses it and is filed as new. At most 200 characters, quotes aside: `new-observation.sh --body` and `set-fields.sh` refuse a longer one; the detail belongs in the body. |
-| `status` | `open`, `actioned`, `declined`, `superseded` (a later observation found this one's mitigation does not work; `resolution` names it) or `parked`. A missing status is read as `open`, never as nonexistent. |
+| `status` | `open`, `actioned`, `declined`, `superseded` (another entry carries this one: a later observation found its mitigation does not work, or it restates an earlier entry — a duplicate; `resolution` names the entry that carries it) or `parked`. A missing status is read as `open`, never as nonexistent. |
 | `parked` (status value) | Decided, but blocked on an external precondition: the entry is sound and no longer awaiting a judgement, so reviews drop it from the work queue and never re-escalate it. It is not resolved, so it does not archive — see Archival below. It stays in `observation-log/` until its `parked_until:` condition is met (set it back to `open`) or it is genuinely resolved. Recording a park as free text while leaving `status: open` does not work: nothing classifies on prose, so the entry stays in the queue and is re-raised at every review. |
 | `parked_until` | **Mandatory whenever status is `parked`**, empty otherwise. One line naming the condition that unparks the entry ("the X scheduled task is re-enabled"), phrased so a later review can answer yes or no without reopening the original decision. |
 | `type` | `open-source` or `internal` (see Taxonomy in the core skill). |
@@ -249,7 +256,9 @@ The scan's `suspect` count is the early warning: it reports headers that
 look invalid by shape — an unquoted `: `, text after a closing quote
 (either style), a value opening with a backtick, `@` or `%`, an escape a
 double-quoted YAML string does not define (`\x`, `\u`, `\U` need 2, 4
-and 8 hex digits) — beside the file count, for the active directory and
+and 8 hex digits), a ` #` inside an unquoted free-text value (YAML starts
+a comment there, so the header parses and the value is silently cut short;
+a comment after a status word stays unflagged) — beside the file count, for the active directory and
 for `archive/`, and its NOTE names each such file with the rule and key
 it tripped, so a log drifting into this state announces itself at
 session start rather than at the review that trips over it (the rules,
@@ -413,7 +422,7 @@ The snippet leaves the derived number in `$next_id` and the target path in
 `$f`; append `printf '%04d\n' "$next_id"` if you also want the filename
 prefix echoed.
 
-**`bash scripts/new-observation.sh [--body <file>] <slug> [workspace-root]` is
+**`bash scripts/new-observation.sh [--body <file>] [--not-a-restatement] <slug> [workspace-root]` is
 this snippet as one command.** It performs the same steps in the same order —
 sweep, id, prefix guard, noclobber create, floor write — plus one the inline
 snippet lacks: before the prefix guard it claims the number with a noclobber
@@ -427,7 +436,12 @@ retype it and a scan that meets the file mid-write reports it UNFILLED (a
 header with an empty `title:`), never LOST; `--body <file>` builds the filled
 copy beside it and renames it into place, so the file holds the skeleton or
 the whole body, never a part, and a `NOTE:` on stderr names a body whose `id:`
-is not the one issued. It takes the pinned workspace root as its second
+is not the one issued. Before any write, `--body` runs the core's
+restatement check itself: it lists the open entries whose `skill:` or
+`target_file:` shares a member with the body's (`RESTATEMENT CHECK`, file
+and title each) and creates nothing until the caller re-runs with
+`--not-a-restatement`, having read them and found none is this finding; a
+check the caller runs before the write is one it can skip. It takes the pinned workspace root as its second
 argument or from `TASK_OBSERVER_WORKSPACE`, refuses a relative root, a
 malformed slug or a missing `observation-log/archive/` (halt and re-probe;
 never recreate from a writer), and prints the created path on stdout. Where it
@@ -444,7 +458,7 @@ claimed or created. The renumber: keep the number on the file that is cited
 (weekly-review.md, Step 1), else on the earlier one (by `date:`); move the
 other out of the listing by renaming it with a leading dot, which no
 `[0-9]*.md` glob sees; set its `id:` to `__ID__`; re-create it with
-`--body <the moved file>` (a resolved entry, which the body check refuses, is
+`--body <the moved file> --not-a-restatement` (a resolved entry, which the body check refuses, is
 re-created without `--body` and filled in place); then delete the moved copy
 and note the old number in the new body. One `rename<TAB><file><TAB>next` line
 through `scripts/set-fields.sh` does the same in one step, with no delete: the
@@ -611,7 +625,7 @@ line, after the scan's counts and before the content print:
 
 ```bash
 floor=$(sed '1!d; s/[^0-9]//g' "$d/archive/.id-floor" 2>/dev/null)
-top=$(for p in "$d"/[0-9]*.md; do [ -e "$p" ] && printf '%s\n' "${p##*/}"; done | grep -oE '^[0-9]+' | sort -n | tail -1)
+top=$(for p in "$d"/[0-9]*.md; do [ -e "$p" ] && printf '%s\n' "${p##*/}"; done | grep -vE '^[12][0-9]{3}-[01][0-9]-[0-3][0-9]-' | grep -oE '^[0-9]+' | sort -n | tail -1)
 [ -n "${floor:-}" ] && [ -n "${top:-}" ] && [ "$((10#$floor))" -lt "$((10#$top))" ] && echo "NOTE: .id-floor ($floor) below highest active id ($top) — an issuer skipped the floor write"
 ```
 
@@ -686,7 +700,10 @@ uncovered remainder leaves every queue, because the entry is marked resolved.
 Core rule (How to Log); re-read first — a parallel review may have resolved it
 — and never rewrite a file you don't own. Append an instance with
 `scripts/extend-observation.sh`, never a redirect onto a remembered path: it
-finds the entry by id and refuses an archived or resolved one.
+finds the entry by id and refuses an archived or resolved one. A redirect
+onto the path of an entry the sweep has since archived creates a headerless
+file under its number; the scan refuses it with the fold command
+(`observation-scan.md`, "An empty scan over a non-empty log is a broken command").
 
 **Changing fields** (core, "Changing an existing observation") goes through
 `scripts/set-fields.sh` (its refusals: below); a `use_evidence:` line is
@@ -946,6 +963,12 @@ sequence contiguous across both directories (`weekly-review.md`).
 From the core: an id must fall inside the range across `observation-log/`,
 `archive/` and `.id-floor`; one far outside it is a line number misread as an
 id.
+
+**An id is cited only after its create printed it.** A run that plans
+several carriers creates each before writing any text that cites it — a
+`resolution:`, a reply draft, a summary, another entry's body — or cites
+it by slug until the create has printed its id: a planned id is a guess at
+the counter, and another writer can take the number first.
 
 Rules: core, Referencing Observations. In chat, every surfaced id reads
 `observation NNNN` — in a review offer, a checkpoint summary, a status
