@@ -178,10 +178,19 @@ def get_fcurve(id_data, data_path, index=0, group="", action_name=None):
     ensure_action for why sharing one silently corrupts the animation.
     """
     action = ensure_action(id_data, action_name)
+    if not hasattr(action, "fcurves"):  # Blender 5.x layered actions: no action.fcurves
+        return action.fcurve_ensure_for_datablock(id_data, data_path, index=index, group_name=group or "")
     for fc in action.fcurves:
         if fc.data_path == data_path and fc.array_index == index:
             return fc
     return action.fcurves.new(data_path=data_path, index=index, action_group=group)
+
+
+def action_fcurves(action):
+    """All F-curves of an action, for both the classic and the Blender 5.x layered API."""
+    if hasattr(action, "fcurves"):
+        return list(action.fcurves)
+    return [fc for layer in action.layers for strip in layer.strips for bag in strip.channelbags for fc in bag.fcurves]
 
 
 def key(
@@ -806,7 +815,7 @@ def follow_through(driver_obj, follower_obj, data_path, delay_frames,
     """
     src = None
     if driver_obj.animation_data and driver_obj.animation_data.action:
-        for fc in driver_obj.animation_data.action.fcurves:
+        for fc in action_fcurves(driver_obj.animation_data.action):
             if fc.data_path == data_path and fc.array_index == index:
                 src = fc
                 break
